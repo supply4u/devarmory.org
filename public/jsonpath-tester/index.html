@@ -42,7 +42,7 @@
         <h1>JSONPath Tester</h1>
         <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Query and filter JSON objects using JSONPath expressions like $.items[*].name locally.</p>
       </div>
-      <div class="tool-card da-grid"><input id="jp" class="da-input" value="$.items[*].name" /><textarea id="inp" class="da-area">{"items":[{"id":1,"name":"Alpha"},{"id":2,"name":"Beta"}]}</textarea><pre id="out" class="da-area"></pre></div>
+      <div class="tool-card da-grid"><div class="da-row da-tool-actions" style="margin-top:2px;"><button type="button" class="btn-action btn-primary" data-da-run>▶ Run</button><button type="button" class="btn-action" data-da-copy>📋 Copy Result</button><button type="button" class="btn-action" data-da-clear>Clear</button></div><input id="jp" class="da-input" value="$.items[*].name" /><textarea id="inp" class="da-area">{"items":[{"id":1,"name":"Alpha"},{"id":2,"name":"Beta"}]}</textarea><pre id="out" class="da-area"></pre></div>
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
@@ -69,6 +69,34 @@ function evalPath(root, expr) {
 }
 function run() { try { out.textContent = JSON.stringify(evalPath(JSON.parse(inp.value), jp.value.trim()), null, 2); } catch (e) { out.textContent = e.message; } }
 jp.oninput = run; inp.oninput = run; run();
+    
+      (function(){
+        var card = document.querySelector(".tool-card");
+        if (!card) return;
+        var runBtn = card.querySelector("[data-da-run]");
+        var copyBtn = card.querySelector("[data-da-copy]");
+        var clearBtn = card.querySelector("[data-da-clear]");
+        var outEl = document.getElementById("out");
+        if (runBtn) runBtn.onclick = function(){
+          if (typeof run === "function") { run(); return; }
+          card.querySelectorAll("input:not([readonly]), textarea:not([readonly]), select").forEach(function(el){
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+        };
+        if (copyBtn && outEl) copyBtn.onclick = function(){
+          var txt = ("value" in outEl && outEl.tagName !== "PRE" && outEl.tagName !== "DIV") ? outEl.value : outEl.textContent;
+          if (navigator.clipboard && txt) navigator.clipboard.writeText(txt);
+          var prev = copyBtn.textContent;
+          copyBtn.textContent = "✅ Copied";
+          setTimeout(function(){ copyBtn.textContent = prev; }, 1200);
+        };
+        if (clearBtn) clearBtn.onclick = function(){
+          card.querySelectorAll("input:not([readonly]), textarea:not([readonly])").forEach(function(el){ el.value = ""; });
+          if (outEl) { if ("value" in outEl && outEl.tagName !== "PRE" && outEl.tagName !== "DIV") outEl.value = ""; else outEl.textContent = ""; }
+        };
+      })();
+
     </script>
   </body>
 </html>

@@ -40,7 +40,7 @@
         <h1>SVG Previewer &amp; Data URI Generator</h1>
         <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Paste inline SVG code to preview it live and generate an encoded CSS/HTML data URI.</p>
       </div>
-      <div class="tool-card da-grid">
+      <div class="tool-card da-grid"><div class="da-row da-tool-actions" style="margin-top:2px;"><button type="button" class="btn-action btn-primary" data-da-run>▶ Run</button><button type="button" class="btn-action" data-da-copy>📋 Copy Result</button><button type="button" class="btn-action" data-da-clear>Clear</button></div>
           <textarea id="inp" class="da-area">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#38bdf8" stroke-width="2"&gt;&lt;polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/&gt;&lt;/svg&gt;</textarea>
           <div id="prev" style="padding:16px;background:#fff;border-radius:10px;width:fit-content;"></div>
           <input id="out" class="da-input" readonly />
@@ -59,6 +59,34 @@ function run() {
   out.value = "data:image/svg+xml;utf8," + encodeURIComponent(inp.value.trim());
 }
 inp.oninput = run; run();
+    
+      (function(){
+        var card = document.querySelector(".tool-card");
+        if (!card) return;
+        var runBtn = card.querySelector("[data-da-run]");
+        var copyBtn = card.querySelector("[data-da-copy]");
+        var clearBtn = card.querySelector("[data-da-clear]");
+        var outEl = document.getElementById("out");
+        if (runBtn) runBtn.onclick = function(){
+          if (typeof run === "function") { run(); return; }
+          card.querySelectorAll("input:not([readonly]), textarea:not([readonly]), select").forEach(function(el){
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+        };
+        if (copyBtn && outEl) copyBtn.onclick = function(){
+          var txt = ("value" in outEl && outEl.tagName !== "PRE" && outEl.tagName !== "DIV") ? outEl.value : outEl.textContent;
+          if (navigator.clipboard && txt) navigator.clipboard.writeText(txt);
+          var prev = copyBtn.textContent;
+          copyBtn.textContent = "✅ Copied";
+          setTimeout(function(){ copyBtn.textContent = prev; }, 1200);
+        };
+        if (clearBtn) clearBtn.onclick = function(){
+          card.querySelectorAll("input:not([readonly]), textarea:not([readonly])").forEach(function(el){ el.value = ""; });
+          if (outEl) { if ("value" in outEl && outEl.tagName !== "PRE" && outEl.tagName !== "DIV") outEl.value = ""; else outEl.textContent = ""; }
+        };
+      })();
+
     </script>
   </body>
 </html>
