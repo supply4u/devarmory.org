@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTTP Header Parser &amp; Security Audit — DevArmory</title>
+    <meta name="description" content="Paste raw HTTP response headers to parse them into a table and check security headers." />
+    <link rel="canonical" href="https://devarmory.org/http-header-inspector/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>HTTP Header Parser &amp; Security Audit</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Paste raw HTTP response headers to parse them into a table and check security headers.</p>
+      </div>
+      <div class="tool-card da-grid">
+          <textarea id="inp" class="da-area">content-type: application/json
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff</textarea>
+          <div id="audit" style="font-size:0.9rem;"></div>
+        </div>
+    </main>
+    <script>
+      const SEC = ["strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy"];
+        function run() {
+          const map = new Map();
+          for (const line of inp.value.split(/\r?\n/)) {
+            const idx = line.indexOf(":");
+            if (idx > 0) map.set(line.slice(0, idx).trim().toLowerCase(), line.slice(idx+1).trim());
+          }
+          audit.innerHTML = SEC.map(h => `<div>${map.has(h) ? "✅" : "⚠️"} <code>${h}</code>: ${map.get(h) || "missing"}</div>`).join("");
+        }
+        inp.oninput = run; run();
+    </script>
+  </body>
+</html>

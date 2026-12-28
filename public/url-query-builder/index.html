@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Query String Builder — DevArmory</title>
+    <meta name="description" content="Build and encode URLs with query parameters (like UTM tags) locally in your browser." />
+    <link rel="canonical" href="https://devarmory.org/url-query-builder/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>URL Query String Builder</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Build and encode URLs with query parameters (like UTM tags) locally in your browser.</p>
+      </div>
+      <div class="tool-card da-grid">
+          <input id="base" class="da-input" value="https://devarmory.org/json-to-typescript/" />
+          <textarea id="params" class="da-area">utm_source=reddit
+utm_medium=social</textarea>
+          <input id="out" class="da-input" readonly />
+        </div>
+    </main>
+    <script>
+      function run() {
+          try {
+            const u = new URL(base.value.trim());
+            for (const line of params.value.split(/\r?\n/)) {
+              const i = line.indexOf("=");
+              if (i > 0) u.searchParams.set(line.slice(0,i).trim(), line.slice(i+1).trim());
+            }
+            out.value = u.toString();
+          } catch (e) { out.value = "Invalid base URL"; }
+        }
+        base.oninput = run; params.oninput = run; run();
+    </script>
+  </body>
+</html>

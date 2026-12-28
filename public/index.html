@@ -425,8 +425,12 @@
 
         <div class="top-bar-actions">
           <button type="button" id="daShareStateBtn" class="btn-header da-float-btn" title="Copy shareable link with current tool input"><span>🔗 Share</span></button>
-          <a href="/" class="btn-header" data-top-nav="hub" style="text-decoration:none;color:inherit;" title="Browse all 30+ tools">
+          <a href="/" class="btn-header" data-top-nav="hub" style="text-decoration:none;color:inherit;" title="Browse all 115+ tools">
             <span>🏠 Hub</span>
+          </a>
+
+          <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;" title="All 115+ Developer Tools &amp; References">
+            <span>🧰 All Tools</span>
           </a>
 
           <a href="/cheatsheets/" class="btn-header" data-top-nav="cheatsheets" style="text-decoration:none;color:inherit;" title="Docker, Linux, SQL & Regex Cheatsheets">
@@ -487,7 +491,12 @@
             <h2>The Developer's Everyday Utility Armory</h2>
             <p>Instant, offline-ready engineering tools that run 100% in your browser memory with no uploads of tool inputs and no required login. Press <kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;font-family:var(--font-mono), monospace;font-size:0.8rem;">⌘K</kbd> anytime to jump anywhere.</p>
             <div class="hub-search-row">
-              <input type="text" class="text-field" id="hubSearchInput" placeholder="Search 30+ tools by name, category, or keyword (e.g. json, cidr, chmod, css, sql, docker)..." aria-label="Search all DevArmory tools">
+              <input type="text" class="text-field" id="hubSearchInput" placeholder="Search 120+ tools by name, category, or keyword (e.g. json, cidr, chmod, css, sql, docker)..." aria-label="Search all DevArmory tools">
+            </div>
+            <div style="margin-top:10px;text-align:left;">
+              <label for="daPasteDetectInput" style="display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:6px;">Paste anything — we'll pick the tool</label>
+              <input type="text" class="text-field" id="daPasteDetectInput" placeholder="Paste a JWT, JSON, cURL command, cron expression, Unix timestamp, UUID, URL, or hex color..." aria-label="Paste anything to auto-detect tool">
+              <div id="daPasteDetectResult" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
             </div>
             <div class="hub-pills" id="hubCatPills" style="min-height:40px;"></div>
           </div>
@@ -1536,6 +1545,7 @@
     </div>
   </div>
 
+  <script defer src="/paste-detect.js"></script>
   <!-- Keyboard Shortcuts Modal (?) -->
   <div class="command-palette-backdrop" id="shortcutsModalBackdrop">
     <div class="command-palette-dialog" style="max-width:480px;padding:24px;">

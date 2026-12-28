@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UUID v7 Generator (Time-Ordered) — DevArmory</title>
+    <meta name="description" content="Generate sortable RFC 9562 UUID v7 identifiers locally in your browser." />
+    <link rel="canonical" href="https://devarmory.org/uuid-v7-generator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>UUID v7 Generator (Time-Ordered)</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Generate sortable RFC 9562 UUID v7 identifiers locally in your browser.</p>
+      </div>
+      <div class="tool-card da-grid">
+          <div class="da-row"><button id="go" class="btn-action btn-primary">Generate 5 UUID v7s</button></div>
+          <textarea id="out" class="da-area" readonly></textarea>
+        </div>
+    </main>
+    <script>
+      function uuidv7() {
+          const ms = BigInt(Date.now());
+          const b = crypto.getRandomValues(new Uint8Array(16));
+          for (let i = 0; i < 6; i++) b[i] = Number((ms >> BigInt((5 - i) * 8)) & 0xffn);
+          b[6] = (b[6] & 0x0f) | 0x70;
+          b[8] = (b[8] & 0x3f) | 0x80;
+          const h = Array.from(b).map(x => x.toString(16).padStart(2, "0")).join("");
+          return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+        }
+        function run() { out.value = Array.from({length:5}, uuidv7).join("\n"); }
+        go.onclick = run; run();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Token &amp; API Secret Generator — DevArmory</title>
+    <meta name="description" content="Generate cryptographically random hex keys, URL-safe tokens, and API secrets in your browser." />
+    <link rel="canonical" href="https://devarmory.org/random-string-generator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>Random Token &amp; API Secret Generator</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Generate cryptographically random hex keys, URL-safe tokens, and API secrets in your browser.</p>
+      </div>
+      <div class="tool-card da-grid">
+          <div class="da-row">
+            <input id="len" type="number" class="da-input" style="width:110px;" value="32" min="8" max="128" />
+            <button id="go" class="btn-action btn-primary">Generate Secret</button>
+          </div>
+          <input id="hex" class="da-input" readonly />
+          <input id="b64" class="da-input" readonly />
+        </div>
+    </main>
+    <script>
+      function run() {
+          const n = Math.max(8, Math.min(128, +len.value || 32));
+          const bytes = crypto.getRandomValues(new Uint8Array(n));
+          hex.value = Array.from(bytes).map(b => b.toString(16).padStart(2,"0")).join("");
+          b64.value = btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+        }
+        go.onclick = run; run();
+    </script>
+  </body>
+</html>

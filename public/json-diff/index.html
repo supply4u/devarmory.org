@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Diff Checker — DevArmory</title>
+    <meta name="description" content="Compare two JSON objects key-by-key in your browser and highlight added, removed, and changed fields." />
+    <link rel="canonical" href="https://devarmory.org/json-diff/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>JSON Diff Checker</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Compare two JSON objects key-by-key in your browser and highlight added, removed, and changed fields.</p>
+      </div>
+      <div class="tool-card da-grid">
+          <textarea id="a" class="da-area">{"id":1,"name":"Alice","plan":"free"}</textarea>
+          <textarea id="b" class="da-area">{"id":1,"name":"Alice","plan":"pro","active":true}</textarea>
+          <div class="da-row"><button id="go" class="btn-action btn-primary">Compare JSON</button></div>
+          <pre id="out" class="da-area" style="white-space:pre-wrap;"></pre>
+        </div>
+    </main>
+    <script>
+      function diff(o1, o2, p="") {
+          const lines = [];
+          const keys = new Set([...Object.keys(o1||{}), ...Object.keys(o2||{})]);
+          for (const k of keys) {
+            const path = p ? p + "." + k : k;
+            if (!(k in (o1||{}))) lines.push("+ " + path + ": " + JSON.stringify(o2[k]));
+            else if (!(k in (o2||{}))) lines.push("- " + path + ": " + JSON.stringify(o1[k]));
+            else if (typeof o1[k]==="object" && o1[k] && typeof o2[k]==="object" && o2[k] && !Array.isArray(o1[k])) lines.push(...diff(o1[k], o2[k], path));
+            else if (JSON.stringify(o1[k]) !== JSON.stringify(o2[k])) lines.push("~ " + path + ": " + JSON.stringify(o1[k]) + " -> " + JSON.stringify(o2[k]));
+          }
+          return lines;
+        }
+        function run() {
+          try {
+            const res = diff(JSON.parse(a.value), JSON.parse(b.value));
+            out.textContent = res.length ? res.join("\n") : "No differences found.";
+          } catch (e) { out.textContent = "Invalid JSON: " + e.message; }
+        }
+        go.onclick = run; run();
+    </script>
+  </body>
+</html>
