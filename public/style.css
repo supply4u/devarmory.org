@@ -1736,6 +1736,13 @@ body.light-mode .da-floating-dock {
   box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.18) !important;
 }
 
+.da-footer-links {
+  margin-top: 28px;
+  margin-bottom: 84px;
+  padding: 18px 16px 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
 .da-faq-list {
   display: grid;
   gap: 10px;
