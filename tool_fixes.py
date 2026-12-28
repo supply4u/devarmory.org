@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fixes and samples for the wave 4-6 tools. Run after the generate_tools_wave*.py scripts.
+"""Fixes and samples for the wave 4-6 tools. Run after the generate_tools_wave*.py scripts, build_all_seo.py or
+generate_seo_pages.py.
 
 Safe to run more than once: it replaces each page's inline tool script (and a few
 bits of markup) with the versions below.
@@ -604,7 +605,7 @@ def apply():
                 html = html.replace(old, new, 1)
         if JS.get(slug):
             code = JS[slug].strip("\n")
-            html, n = re.subn(r"(</main>\s*<script>).*?(</script>)", lambda m: m[1] + "\n" + code + "\n    " + m[2], html, count=1, flags=re.S)
+            html, n = re.subn(r'(</main>\s*<script>).*?((?:\n[ \t]*\(function\(\)\{\s*var card = document\.querySelector\("\.tool-card"\).*?)?</script>)', lambda m: m[1] + "\n" + code + "\n    " + m[2], html, count=1, flags=re.S)
             assert n == 1, slug
         if slug == "px-rem-converter" and 'id="rem"' not in html:
             html, n = re.subn(r'<input id="px"[^>]*/></label>', lambda m: m[0] + '\n<label>Value (rem) <input id="rem" type="number" step="0.0625" class="da-input" style="width:110px;" /></label>', html, count=1)
@@ -626,5 +627,30 @@ def apply():
     print("pages changed:", changed)
 
 
+def fix_seo():
+    """Point the HEX alias at the HEX tool, and keep only main pages in the sitemap."""
+    page = PUBLIC / "hex-to-rgb-converter" / "index.html"
+    html = page.read_text()
+    new = html.replace("https://devarmory.org/color-contrast-checker/", "https://devarmory.org/hex-rgb-converter/")
+    if new != html:
+        page.write_text(new)
+
+    def keep(m):
+        loc = re.search(r"<loc>https://devarmory\.org/(.*?)</loc>", m[0])
+        f = PUBLIC / loc[1] / "index.html" if loc else None
+        if not f or not f.is_file():
+            return m[0]
+        c = re.search(r'<link rel="canonical" href="([^"]+)"', f.read_text())
+        return "" if c and c[1] != "https://devarmory.org/" + loc[1] else m[0]
+
+    sm = PUBLIC / "sitemap.xml"
+    xml = sm.read_text()
+    new, _ = re.subn(r"[ \t]*<url>.*?</url>\n?", keep, xml, flags=re.S)
+    if new != xml:
+        sm.write_text(new)
+    print("sitemap URLs:", new.count("<loc>"))
+
+
 if __name__ == "__main__":
     apply()
+    fix_seo()

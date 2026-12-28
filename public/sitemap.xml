@@ -189,23 +189,15 @@
   <url><loc>https://devarmory.org/contact/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://devarmory.org/es/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://devarmory.org/locked/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://devarmory.org/base64-to-text/</loc></url>
-  <url><loc>https://devarmory.org/binary-to-decimal/</loc></url>
-  <url><loc>https://devarmory.org/camelcase-converter/</loc></url>
   <url><loc>https://devarmory.org/chmod-to-symbolic/</loc></url>
-  <url><loc>https://devarmory.org/css-box-shadow-generator/</loc></url>
-  <url><loc>https://devarmory.org/css-gradient-generator/</loc></url>
   <url><loc>https://devarmory.org/env-parser/</loc></url>
   <url><loc>https://devarmory.org/extensions/</loc></url>
   <url><loc>https://devarmory.org/gitignore-generator/</loc></url>
-  <url><loc>https://devarmory.org/hex-to-decimal/</loc></url>
-  <url><loc>https://devarmory.org/hex-to-rgb-converter/</loc></url>
   <url><loc>https://devarmory.org/hmac-generator/</loc></url>
   <url><loc>https://devarmory.org/html-entity-encoder/</loc></url>
   <url><loc>https://devarmory.org/http-header-inspector/</loc></url>
   <url><loc>https://devarmory.org/json-diff/</loc></url>
   <url><loc>https://devarmory.org/jwt-builder/</loc></url>
-  <url><loc>https://devarmory.org/kebab-case-converter/</loc></url>
   <url><loc>https://devarmory.org/markdown-table-generator/</loc></url>
   <url><loc>https://devarmory.org/meta-tag-generator/</loc></url>
   <url><loc>https://devarmory.org/mime-type-lookup/</loc></url>
@@ -230,15 +222,8 @@
   <url><loc>https://devarmory.org/ref-tls-versions/</loc></url>
   <url><loc>https://devarmory.org/robots-txt-generator/</loc></url>
   <url><loc>https://devarmory.org/slug-generator/</loc></url>
-  <url><loc>https://devarmory.org/snake-case-converter/</loc></url>
-  <url><loc>https://devarmory.org/sql-beautifier/</loc></url>
   <url><loc>https://devarmory.org/string-escape/</loc></url>
   <url><loc>https://devarmory.org/svg-previewer/</loc></url>
-  <url><loc>https://devarmory.org/text-to-base64/</loc></url>
-  <url><loc>https://devarmory.org/unix-timestamp-converter/</loc></url>
-  <url><loc>https://devarmory.org/url-encoder-decoder/</loc></url>
-  <url><loc>https://devarmory.org/uuid-v4-generator/</loc></url>
-  <url><loc>https://devarmory.org/wcag-contrast-checker/</loc></url>
   <url><loc>https://devarmory.org/tools/</loc></url>
   <url><loc>https://devarmory.org/extensions/</loc></url>
   <url><loc>https://devarmory.org/bcrypt-hash-inspector/</loc></url>
