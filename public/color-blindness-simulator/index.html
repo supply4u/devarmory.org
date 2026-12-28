@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Blindness Simulator — DevArmory</title>
+    <meta name="description" content="Preview how any hex color appears under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia." />
+    <link rel="canonical" href="https://devarmory.org/color-blindness-simulator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>Color Blindness Simulator</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Preview how any hex color appears under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia.</p>
+      </div>
+      <div class="tool-card da-grid">
+       <div class="da-row">
+         <input id="pick" type="color" value="#3b82f6" style="width:52px;height:40px;border:none;background:none;cursor:pointer;" />
+         <input id="hex" class="da-input" style="width:160px;" value="#3b82f6" />
+       </div>
+       <div id="swatches" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;"></div>
+     </div>
+    </main>
+    <script>
+      const MATRICES = {
+       "Normal Vision": [1,0,0, 0,1,0, 0,0,1],
+       "Protanopia (No Red)": [0.567,0.433,0, 0.558,0.442,0, 0,0.242,0.758],
+       "Deuteranopia (No Green)": [0.625,0.375,0, 0.700,0.300,0, 0,0.300,0.700],
+       "Tritanopia (No Blue)": [0.950,0.050,0, 0,0.433,0.567, 0,0.475,0.525],
+       "Achromatopsia (Mono)": [0.299,0.587,0.114, 0.299,0.587,0.114, 0.299,0.587,0.114],
+     };
+     function hexToRgb(h) {
+       const m = h.replace("#","").match(/^([0-9a-f]{6})$/i);
+       if (!m) return null;
+       const n = parseInt(m[1], 16);
+       return [(n>>16)&255, (n>>8)&255, n&255];
+     }
+     const toHex = ([r,g,b]) => "#" + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+     function apply(rgb, m) {
+       return [
+         rgb[0]*m[0] + rgb[1]*m[1] + rgb[2]*m[2],
+         rgb[0]*m[3] + rgb[1]*m[4] + rgb[2]*m[5],
+         rgb[0]*m[6] + rgb[1]*m[7] + rgb[2]*m[8],
+       ];
+     }
+     function run(fromPick) {
+       if (fromPick) hex.value = pick.value;
+       const rgb = hexToRgb(hex.value.trim());
+       if (!rgb) return;
+       pick.value = toHex(rgb);
+       swatches.innerHTML = Object.entries(MATRICES).map(([name, mat]) => {
+         const outHex = toHex(apply(rgb, mat));
+         return `<div style="border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden;background:rgba(15,23,42,0.5);">
+           <div style="height:68px;background:${outHex};"></div>
+           <div style="padding:10px;"><div style="font-weight:700;font-size:0.9rem;">${name}</div><code style="color:var(--accent-cyan);font-size:0.85rem;">${outHex}</code></div>
+         </div>`;
+       }).join("");
+     }
+     pick.oninput = () => run(true); hex.oninput = () => run(false); run(false);
+    </script>
+  </body>
+</html>
