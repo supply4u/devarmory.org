@@ -493,9 +493,12 @@
             <div class="hub-search-row">
               <input type="text" class="text-field" id="hubSearchInput" placeholder="Search 150+ tools by name, category, or keyword (e.g. json, cidr, chmod, css, sql, docker)..." aria-label="Search all DevArmory tools">
             </div>
-            <div style="margin-top:10px;text-align:left;">
-              <label for="daPasteDetectInput" style="display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:6px;">Quick-Detect Input — drop in raw data to open the matching tool</label>
-              <input type="text" class="text-field" id="daPasteDetectInput" placeholder="Drop in a JWT, JSON, cURL command, cron expression, Unix timestamp, UUID, URL, or hex color..." aria-label="Quick-detect input to open matching tool">
+            <div style="width:100%;max-width:620px;margin:12px auto 16px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.48);border:1px solid rgba(56,189,248,0.25);text-align:left;box-sizing:border-box;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <label for="daPasteDetectInput" style="font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-cyan);">⚡ Quick-Detect Input</label>
+                <span style="font-size:0.75rem;color:var(--text-muted);">Drop in raw data to open the matching tool</span>
+              </div>
+              <input type="text" class="text-field" id="daPasteDetectInput" style="width:100%;box-sizing:border-box;padding:10px 14px;font-size:0.9rem;border-radius:8px;" placeholder="Drop in a JWT, JSON, cURL command, cron, timestamp, UUID, URL, or hex color..." aria-label="Quick-detect input to open matching tool">
               <div id="daPasteDetectResult" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
             </div>
             <div class="hub-pills" id="hubCatPills" style="min-height:40px;"></div>
