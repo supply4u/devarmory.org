@@ -7,7 +7,7 @@ import json
 import re
 
 PUBLIC = Path("/Volumes/AndroidStudio/AndroidWorkspace/Apps/DevArmory/Website/public")
-SKIP = {"about", "contact", "cookies", "privacy", "s4u-apps", "tools"}
+SKIP = {"about", "contact", "cookies", "privacy", "s4u-apps", "terms", "tools"}
 
 NEW_SLUGS = set()
 for script_name in ("generate_tools_wave5.py", "generate_tools_wave6.py"):
