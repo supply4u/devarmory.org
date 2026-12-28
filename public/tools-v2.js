@@ -104,7 +104,7 @@
       : HUB_TOOLS;
 
     let activeCat = 'All';
-    const cats = ['All', 'New', 'Code & Data', 'Web & API', 'DevOps & Network', 'Design & CSS', 'Security & Crypto', 'Cheatsheets'];
+    const cats = ['All', 'New', 'Formatters & Validators', 'Converters & Codegen', 'Encoders & Security', 'Text & Diff', 'Web, API & DevOps', 'CSS, Color & Media', 'Cheatsheets & Refs'];
     const catOrder = new Map(cats.slice(2).map((c, i) => [c, i]));
 
     const TOOL_SLUGS = {
@@ -150,11 +150,10 @@
           if (!!a.isNew !== !!b.isNew) return a.isNew ? -1 : 1;
           return a.name.localeCompare(b.name);
         }
-        // 'category' default: category order -> newest first -> A-Z
+        // 'category' default: category order -> A-Z
         const ca = catOrder.has(a.cat) ? catOrder.get(a.cat) : 99;
         const cb = catOrder.has(b.cat) ? catOrder.get(b.cat) : 99;
         if (ca !== cb) return ca - cb;
-        if (!!a.isNew !== !!b.isNew) return a.isNew ? -1 : 1;
         return a.name.localeCompare(b.name);
       });
 
