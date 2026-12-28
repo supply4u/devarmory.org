@@ -257,4 +257,44 @@
   <url><loc>https://devarmory.org/url-query-builder/</loc></url>
   <url><loc>https://devarmory.org/uuid-v7-generator/</loc></url>
   <url><loc>https://devarmory.org/word-byte-counter/</loc></url>
+  <url><loc>https://devarmory.org/aspect-ratio-calculator/</loc></url>
+  <url><loc>https://devarmory.org/bcrypt-cost-calculator/</loc></url>
+  <url><loc>https://devarmory.org/binary-to-text/</loc></url>
+  <url><loc>https://devarmory.org/cron-next-runs/</loc></url>
+  <url><loc>https://devarmory.org/csv-viewer/</loc></url>
+  <url><loc>https://devarmory.org/data-anonymizer/</loc></url>
+  <url><loc>https://devarmory.org/dockerfile-linter/</loc></url>
+  <url><loc>https://devarmory.org/favicon-generator/</loc></url>
+  <url><loc>https://devarmory.org/graphql-formatter/</loc></url>
+  <url><loc>https://devarmory.org/hex-to-ascii/</loc></url>
+  <url><loc>https://devarmory.org/html-to-markdown/</loc></url>
+  <url><loc>https://devarmory.org/invisible-char-inspector/</loc></url>
+  <url><loc>https://devarmory.org/ip-cidr-contains/</loc></url>
+  <url><loc>https://devarmory.org/json-escape-unescape/</loc></url>
+  <url><loc>https://devarmory.org/jsonpath-tester/</loc></url>
+  <url><loc>https://devarmory.org/jwt-expiration-checker/</loc></url>
+  <url><loc>https://devarmory.org/k8s-yaml-validator/</loc></url>
+  <url><loc>https://devarmory.org/lorem-ipsum-generator/</loc></url>
+  <url><loc>https://devarmory.org/markdown-to-html/</loc></url>
+  <url><loc>https://devarmory.org/morse-code-converter/</loc></url>
+  <url><loc>https://devarmory.org/ref-bash-shortcuts/</loc></url>
+  <url><loc>https://devarmory.org/ref-git-stash-rebase/</loc></url>
+  <url><loc>https://devarmory.org/ref-http-status-4xx/</loc></url>
+  <url><loc>https://devarmory.org/ref-http-status-5xx/</loc></url>
+  <url><loc>https://devarmory.org/ref-mime-media-types/</loc></url>
+  <url><loc>https://devarmory.org/ref-oauth2-grant-types/</loc></url>
+  <url><loc>https://devarmory.org/ref-sql-joins/</loc></url>
+  <url><loc>https://devarmory.org/ref-tailwind-breakpoints/</loc></url>
+  <url><loc>https://devarmory.org/ref-tmux-cheatsheet/</loc></url>
+  <url><loc>https://devarmory.org/ref-typescript-utility-types/</loc></url>
+  <url><loc>https://devarmory.org/ref-vim-cheatsheet/</loc></url>
+  <url><loc>https://devarmory.org/ref-webhook-security/</loc></url>
+  <url><loc>https://devarmory.org/ref-zod-methods/</loc></url>
+  <url><loc>https://devarmory.org/rot13-caesar-cipher/</loc></url>
+  <url><loc>https://devarmory.org/semver-comparator/</loc></url>
+  <url><loc>https://devarmory.org/sql-to-json/</loc></url>
+  <url><loc>https://devarmory.org/ssh-key-inspector/</loc></url>
+  <url><loc>https://devarmory.org/ssl-cert-decoder/</loc></url>
+  <url><loc>https://devarmory.org/xml-formatter/</loc></url>
+  <url><loc>https://devarmory.org/xml-to-json/</loc></url>
 </urlset>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Favicon &amp; App Icon Resizer — DevArmory</title>
+    <meta name="description" content="Load any image or SVG and export 16x16, 32x32, 180x180, and 512x512 PNGs locally." />
+    <link rel="canonical" href="https://devarmory.org/favicon-generator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>Favicon &amp; App Icon Resizer</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Load any image or SVG and export 16x16, 32x32, 180x180, and 512x512 PNGs locally.</p>
+      </div>
+      <div class="tool-card da-grid"><input id="file" type="file" accept="image/*" class="da-input" /><div id="links" class="da-row"></div></div>
+    </main>
+    <script>
+      file.onchange = () => {
+       const f = file.files[0]; if (!f) return;
+       const img = new Image();
+       img.onload = () => {
+         links.innerHTML = "";
+         for (const sz of [16, 32, 180, 512]) {
+           const c = document.createElement("canvas"); c.width = c.height = sz;
+           c.getContext("2d").drawImage(img, 0, 0, sz, sz);
+           const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `icon-${sz}.png`;
+           a.className = "btn-action btn-primary"; a.style.textDecoration = "none"; a.textContent = `Download ${sz}x${sz}`;
+           links.appendChild(a);
+         }
+       };
+       img.src = URL.createObjectURL(f);
+     };
+    </script>
+  </body>
+</html>

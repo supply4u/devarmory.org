@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invisible Character Inspector — DevArmory</title>
+    <meta name="description" content="Detect hidden zero-width spaces (ZWSP), NBSP, BOM, and smart quotes in pasted text." />
+    <link rel="canonical" href="https://devarmory.org/invisible-char-inspector/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>Invisible Character Inspector</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Detect hidden zero-width spaces (ZWSP), NBSP, BOM, and smart quotes in pasted text.</p>
+      </div>
+      <div class="tool-card da-grid"><textarea id="inp" class="da-area">const s = "hello​world";</textarea><pre id="out" class="da-area"></pre></div>
+    </main>
+    <script>
+      const NAMES = { 0x00a0: "NBSP", 0x200b: "ZWSP", 0x200c: "ZWNJ", 0x200d: "ZWJ", 0xfeff: "BOM", 0x201c: "LEFT_QUOTE", 0x201d: "RIGHT_QUOTE", 0x2018: "LEFT_SQUOTE", 0x2019: "RIGHT_SQUOTE" };
+     function run() {
+       const found = [];
+       [...inp.value].forEach((ch, idx) => {
+         const cp = ch.codePointAt(0);
+         if (cp in NAMES || (cp < 32 && cp !== 10 && cp !== 9 && cp !== 13)) {
+           found.push(`Index ${idx}: U+${cp.toString(16).toUpperCase().padStart(4,"0")} (${NAMES[cp] || "CTRL"})`);
+         }
+       });
+       out.textContent = found.length ? found.join("\n") : "No hidden/special characters found.";
+     }
+     inp.oninput = run; run();
+    </script>
+  </body>
+</html>

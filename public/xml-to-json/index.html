@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XML to JSON Converter — DevArmory</title>
+    <meta name="description" content="Parse XML strings into structured JSON using your browser&#x27;s native DOMParser." />
+    <link rel="canonical" href="https://devarmory.org/xml-to-json/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>XML to JSON Converter</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Parse XML strings into structured JSON using your browser&#x27;s native DOMParser.</p>
+      </div>
+      <div class="tool-card da-grid"><textarea id="inp" class="da-area">&lt;order id="42"&gt;&lt;item&gt;Keyboard&lt;/item&gt;&lt;qty&gt;2&lt;/qty&gt;&lt;/order&gt;</textarea><textarea id="out" class="da-area" readonly></textarea></div>
+    </main>
+    <script>
+      function nodeToJson(n) {
+       if (n.nodeType === 3) return n.nodeValue.trim();
+       const obj = {};
+       if (n.attributes) for (const a of n.attributes) obj["@" + a.name] = a.value;
+       const kids = Array.from(n.childNodes).filter(c => c.nodeType !== 3 || c.nodeValue.trim());
+       if (kids.length === 1 && kids[0].nodeType === 3 && !Object.keys(obj).length) return kids[0].nodeValue.trim();
+       for (const c of kids) {
+         if (c.nodeType === 3) { obj["#text"] = c.nodeValue.trim(); continue; }
+         const v = nodeToJson(c);
+         if (c.nodeName in obj) {
+           if (!Array.isArray(obj[c.nodeName])) obj[c.nodeName] = [obj[c.nodeName]];
+           obj[c.nodeName].push(v);
+         } else obj[c.nodeName] = v;
+       }
+       return obj;
+     }
+     function run() {
+       const doc = new DOMParser().parseFromString(inp.value, "application/xml");
+       const err = doc.querySelector("parsererror");
+       out.value = err ? "Invalid XML" : JSON.stringify({ [doc.documentElement.nodeName]: nodeToJson(doc.documentElement) }, null, 2);
+     }
+     inp.oninput = run; run();
+    </script>
+  </body>
+</html>

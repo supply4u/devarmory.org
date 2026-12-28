@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSONPath Tester — DevArmory</title>
+    <meta name="description" content="Query and filter JSON objects using JSONPath expressions like $.items[*].name locally." />
+    <link rel="canonical" href="https://devarmory.org/jsonpath-tester/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
+    <style>
+      body { display: block !important; }
+      .top-bar { width: 100%; }
+      .da-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }
+      .da-grid { display: grid; gap: 14px; }
+      .da-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .da-area { width: 100%; min-height: 150px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      .da-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--text-main); font-family: var(--font-mono), monospace; font-size: 0.9rem; }
+      table.da-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.da-table th, table.da-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+      table.da-table th { color: var(--accent-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      code { font-family: var(--font-mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
+    <main class="da-wrap">
+      <div class="tool-header" style="margin-bottom:20px;">
+        <h1>JSONPath Tester</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Query and filter JSON objects using JSONPath expressions like $.items[*].name locally.</p>
+      </div>
+      <div class="tool-card da-grid"><input id="jp" class="da-input" value="$.items[*].name" /><textarea id="inp" class="da-area">{"items":[{"id":1,"name":"Alpha"},{"id":2,"name":"Beta"}]}</textarea><pre id="out" class="da-area"></pre></div>
+    </main>
+    <script>
+      function evalPath(obj, expr) {
+       const parts = expr.replace(/^\$\.?/, "").split(".").filter(Boolean);
+       let cur = [obj];
+       for (const part of parts) {
+         const m = part.match(/^([^\[]+)\[(\*|\d+)\]$/);
+         if (m) {
+           cur = cur.flatMap(x => Array.isArray(x?.[m[1]]) ? (m[2]==="*" ? x[m[1]] : [x[m[1]][+m[2]]]) : []);
+         } else {
+           cur = cur.map(x => x?.[part]).filter(v => v !== undefined);
+         }
+       }
+       return cur;
+     }
+     function run() { try { out.textContent = JSON.stringify(evalPath(JSON.parse(inp.value), jp.value.trim()), null, 2); } catch (e) { out.textContent = e.message; } }
+     jp.oninput = run; inp.oninput = run; run();
+    </script>
+  </body>
+</html>
