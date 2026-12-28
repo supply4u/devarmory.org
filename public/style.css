@@ -1736,6 +1736,68 @@ body.light-mode .da-floating-dock {
   box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.18) !important;
 }
 
+.da-faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.da-faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  padding: 13px 16px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.da-faq-item[open] {
+  border-color: rgba(56, 189, 248, 0.40);
+  background: rgba(15, 23, 42, 0.70);
+}
+
+.da-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.da-faq-item summary::-webkit-details-marker { display: none; }
+
+.da-faq-item summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.da-faq-item[open] summary::after {
+  content: "−";
+}
+
+.da-faq-item p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+body.light-mode .da-faq-item {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-mode .da-faq-item[open] {
+  border-color: rgba(2, 132, 199, 0.45) !important;
+  background: #f8fafc !important;
+}
+
 body.light-mode .da-card-watermark { color: #0f172a; opacity: 0.05; }
 
 /* Floating Bottom-Right Quick Dock (never clipped) */
