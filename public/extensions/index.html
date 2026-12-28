@@ -9,211 +9,155 @@
       content="Install DevArmory offline extensions and tools for Chrome, VS Code, Xcode, and the terminal."
     />
     <link rel="canonical" href="https://devarmory.org/extensions/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css?v=2.20" />
     <style>
-      :root {
-        --bg: #090d16;
-        --surface: #111827;
-        --border: rgba(255, 255, 255, 0.1);
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
-        --primary: #2563eb;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap {
-        max-width: 1080px;
+      .ext-shell {
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 28px 20px 64px;
+        padding: 20px 20px 56px;
       }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 32px;
-      }
-      .brand {
-        font-weight: 800;
-        font-size: 1.2rem;
-        color: var(--text);
-        text-decoration: none;
-      }
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 9px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-        font-weight: 600;
-      }
-      .btn:hover {
-        border-color: var(--accent);
-      }
-      .btn-primary {
-        background: var(--primary);
-        border-color: var(--primary);
-      }
-      h1 {
-        font-size: 2rem;
-        margin: 0 0 8px;
-        letter-spacing: -0.02em;
-      }
-      .lead {
-        margin: 0 0 28px;
-        color: var(--muted);
-        font-size: 1.05rem;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 18px;
-      }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 22px;
+      .ext-card {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
-      .card h2 {
+      .ext-desc {
         margin: 0;
-        font-size: 1.15rem;
-      }
-      .card p {
-        margin: 0;
-        color: var(--muted);
+        color: var(--text-muted);
         font-size: 0.94rem;
+        line-height: 1.55;
         flex: 1;
       }
-      .links {
+      .ext-meta {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.78rem;
+        color: var(--accent-cyan);
+      }
+      .ext-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 8px;
+        margin-top: 4px;
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <a class="brand" href="/">⚡ DevArmory</a>
-        <nav>
-          <a class="btn" href="/">🏠 Hub</a>
-          <a class="btn" href="/cheatsheets/">📘 Cheats</a>
-          <a class="btn btn-primary" href="/extensions/">🧩 Extensions</a>
-        </nav>
-      </header>
+    <header class="top-bar" style="position:sticky;top:0;z-index:20;">
+      <div class="top-bar-left" style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="font-weight:800;font-size:1.1rem;color:var(--text-main);text-decoration:none;">⚡ DevArmory</a>
+        <span class="privacy-badge">100% Client-Side</span>
+      </div>
+      <div class="top-bar-actions">
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
+        <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;border-color:var(--accent-cyan);"><span>🧩 Extensions</span></a>
+      </div>
+    </header>
 
-      <h1>Extensions &amp; Editor Tools</h1>
-      <p class="lead">
-        Run DevArmory tools offline inside Chrome, VS Code, Xcode, and your terminal—zero tracking, zero server uploads.
-      </p>
+    <main class="ext-shell">
+      <div class="tool-header" style="margin-bottom:24px;">
+        <h1>Extensions &amp; Editor Tools</h1>
+        <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">
+          Use DevArmory offline inside Chrome, VS Code, Xcode, and your terminal—zero tracking, zero server uploads.
+        </p>
+      </div>
 
-      <div class="grid">
-        <article class="card">
-          <h2>Chrome Extension (MV3)</h2>
-          <p>
-            DevArmory — Offline Developer Tools. Format JSON, inspect JWTs, test regex, and run converters right inside Chrome's side panel.
+      <div class="grid-cards">
+        <section class="tool-card ext-card">
+          <div class="card-title">🧩 Chrome Extension (MV3)</div>
+          <div class="ext-meta">Chrome Web Store · Side Panel</div>
+          <p class="ext-desc">
+            <strong>DevArmory — Offline Developer Tools.</strong> Format JSON, inspect JWTs, test regex, and run converters right inside Chrome's side panel.
           </p>
-          <div class="links">
+          <div class="ext-actions">
             <a
-              class="btn btn-primary"
+              class="btn-action btn-primary"
               href="https://chromewebstore.google.com/detail/devarmory-%E2%80%94-offline-devel/bifmkpggpkdkpgfcalalbpieeipakmgi"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >Chrome Web Store ↗</a
             >
             <a
-              class="btn"
+              class="btn-action"
               href="https://github.com/supply4u/devarmory-chrome-extension"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >GitHub ↗</a
             >
           </div>
-        </article>
+        </section>
 
-        <article class="card">
-          <h2>VS Code Extension</h2>
-          <p>
-            DevArmory: JSON to Zod, TypeScript, Pydantic &amp; Go. Paste or convert JSON straight into typed schemas, interfaces, structs, or SQL tables.
+        <section class="tool-card ext-card">
+          <div class="card-title">💻 VS Code Extension</div>
+          <div class="ext-meta">VS Code Marketplace · Zod / TS / Go / SQL</div>
+          <p class="ext-desc">
+            <strong>DevArmory: JSON to Zod, TypeScript, Pydantic &amp; Go.</strong> Paste or convert JSON straight into typed schemas, interfaces, structs, or SQL tables.
           </p>
-          <div class="links">
+          <div class="ext-actions">
             <a
-              class="btn btn-primary"
+              class="btn-action btn-primary"
               href="https://marketplace.visualstudio.com/items?itemName=supply4u.devarmory-json-to-code"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >VS Code Marketplace ↗</a
             >
             <a
-              class="btn"
+              class="btn-action"
               href="https://github.com/supply4u/devarmory-json-to-code"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >GitHub ↗</a
             >
           </div>
-        </article>
+        </section>
 
-        <article class="card">
-          <h2>Xcode &amp; Swift Tools</h2>
-          <p>
-            SwiftStarterKit with Xcode Source Editor Extension commands for JSON-to-Swift struct generation, import sorting, doc comments, and more.
+        <section class="tool-card ext-card">
+          <div class="card-title">🛠️ Xcode &amp; Swift Tools</div>
+          <div class="ext-meta">SwiftStarterKit · Source Editor Extension</div>
+          <p class="ext-desc">
+            <strong>SwiftStarterKit</strong> with Xcode Source Editor Extension commands for JSON-to-Swift struct generation, import sorting, doc comments, and more.
           </p>
-          <div class="links">
+          <div class="ext-actions">
             <a
-              class="btn btn-primary"
+              class="btn-action btn-primary"
               href="https://github.com/supply4u/SwiftStarterKit"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >GitHub (SwiftStarterKit) ↗</a
             >
           </div>
-        </article>
+        </section>
 
-        <article class="card">
-          <h2>JSON-to-Code CLI</h2>
-          <p>
-            Zero-dependency Node.js CLI to pipe JSON from files or curl into TypeScript interfaces, Zod schemas, Pydantic models, Go structs, or SQL tables.
+        <section class="tool-card ext-card">
+          <div class="card-title">⌨️ JSON-to-Code CLI</div>
+          <div class="ext-meta">Node.js CLI · Zero Dependencies</div>
+          <p class="ext-desc">
+            Pipe JSON from files or <code>curl</code> into TypeScript interfaces, Zod schemas (<code>z.infer</code>), Pydantic models, Go structs, or SQL tables.
           </p>
-          <div class="links">
+          <div class="ext-actions">
             <a
-              class="btn btn-primary"
+              class="btn-action btn-primary"
               href="https://github.com/supply4u/devarmory-json-cli"
               target="_blank"
               rel="noopener noreferrer"
+              style="text-decoration:none;"
               >GitHub (devarmory-json-cli) ↗</a
             >
-            <a class="btn" href="/json-to-typescript/">Try in Browser ↗</a>
+            <a
+              class="btn-action"
+              href="/json-to-typescript/"
+              style="text-decoration:none;"
+              >Try in Browser ↗</a
+            >
           </div>
-        </article>
+        </section>
       </div>
-    </div>
+    </main>
   </body>
 </html>
