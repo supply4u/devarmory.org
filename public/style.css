@@ -1584,47 +1584,58 @@ body.light-mode .top-bar {
 /* 3D Floating Bento Tool Cards + Icons + Watermark Graphics */
 .hub-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)) !important;
-  gap: 20px !important;
-  margin-top: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 16px;
 }
 
 .hub-tool-card, .hub-card {
   position: relative;
   overflow: hidden;
-  padding: 20px 20px 22px !important;
-  border-radius: 18px !important;
+  padding: 12px 14px 13px !important;
+  border-radius: 12px !important;
   background: linear-gradient(160deg, rgba(24, 33, 52, 0.94), rgba(13, 18, 30, 0.94)) !important;
   border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  border-bottom: 4px solid rgba(15, 23, 42, 0.95) !important;
+  border-bottom: 3px solid rgba(15, 23, 42, 0.95) !important;
   box-shadow:
-    0 18px 34px -14px rgba(0, 0, 0, 0.78),
-    0 6px 0 -2px rgba(7, 10, 19, 0.95),
+    0 12px 24px -12px rgba(0, 0, 0, 0.72),
+    0 4px 0 -2px rgba(7, 10, 19, 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   transform-style: preserve-3d;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
+.hub-card-top { margin-bottom: 5px !important; }
+.hub-tool-card h4 { font-size: 0.9rem !important; margin-bottom: 3px !important; }
+.hub-tool-card p {
+  font-size: 0.75rem !important;
+  line-height: 1.35 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .hub-tool-card:hover, .hub-card:hover {
   box-shadow:
-    0 26px 46px -14px rgba(37, 99, 235, 0.42),
-    0 10px 0 -2px rgba(15, 23, 42, 0.95),
+    0 18px 34px -12px rgba(37, 99, 235, 0.42),
+    0 6px 0 -2px rgba(15, 23, 42, 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 .da-card-3d-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: #ffffff;
-  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.38);
   transform: translateZ(14px);
 }
 
-.da-card-3d-icon svg { width: 21px; height: 21px; }
+.da-card-3d-icon svg { width: 15px; height: 15px; }
 
 .da-card-cyan .da-card-3d-icon { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255,255,255,0.4); }
 .da-card-indigo .da-card-3d-icon { background: linear-gradient(135deg, #6366f1, #4338ca); box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255,255,255,0.4); }
