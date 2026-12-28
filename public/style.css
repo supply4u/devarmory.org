@@ -42,6 +42,14 @@ body {
   overflow: hidden;
 }
 
+body:not(:has(.app-layout)) {
+  display: block !important;
+  height: auto !important;
+  min-height: 100vh;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
 /* App Container */
 .app-layout {
   display: flex;
@@ -1669,11 +1677,63 @@ body.light-mode .top-bar {
   transform: rotate(-6deg) scale(1.08);
 }
 
-body.light-mode .hub-tool-card, .hub-card {
+body.light-mode .hub-tool-card,
+body.light-mode .hub-card {
   background: linear-gradient(160deg, #ffffff, #f8fafc) !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
-  border-bottom: 4px solid #cbd5e1 !important;
-  box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.16) !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.14) !important;
+}
+
+body.light-mode .hub-hero {
+  background: linear-gradient(135deg, #ffffff, #eff6ff) !important;
+  border-color: rgba(14, 165, 233, 0.28) !important;
+  box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-mode .da-quick-detect-card {
+  background: #f8fafc !important;
+  border-color: rgba(14, 165, 233, 0.30) !important;
+}
+
+body.light-mode .text-field,
+body.light-mode select.text-field,
+body.light-mode textarea.text-field {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+body.light-mode .hub-cat-pill {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+body.light-mode .hub-cat-pill.active {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+}
+
+body.light-mode .hub-card-cat {
+  background: rgba(2, 132, 199, 0.10) !important;
+  color: #0369a1 !important;
+}
+
+body.light-mode .btn-header {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-mode .hub-hero kbd {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .da-floating-dock {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.18) !important;
 }
 
 body.light-mode .da-card-watermark { color: #0f172a; opacity: 0.05; }

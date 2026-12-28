@@ -18,7 +18,7 @@ SHELL = """<!doctype html>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/style.css?v=2.20" />
     <style>
-      body {{ display: block !important; }}
+      body {{ display: block !important; height: auto !important; min-height: 100vh; overflow-y: auto !important; overflow-x: hidden !important; }}
       .top-bar {{ width: 100%; }}
       .da-wrap {{ max-width: 1060px; margin: 0 auto; padding: 24px 20px 64px; }}
       .da-grid {{ display: grid; gap: 14px; }}
@@ -38,10 +38,11 @@ SHELL = """<!doctype html>
         <span class="privacy-badge">100% Client-Side</span>
       </div>
       <div class="top-bar-actions">
-        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Hub</span></a>
+        <a href="/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🏠 Home</span></a>
         <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧰 All Tools</span></a>
         <a href="/cheatsheets/" class="btn-header" style="text-decoration:none;color:inherit;"><span>📘 Cheats</span></a>
         <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;"><span>🧩 Extensions</span></a>
+        <a href="/about/" class="btn-header" style="text-decoration:none;color:inherit;"><span>ℹ️ About &amp; FAQs</span></a>
       </div>
     </header>
     <main class="da-wrap">

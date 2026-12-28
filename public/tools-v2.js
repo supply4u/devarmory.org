@@ -213,6 +213,28 @@
     if (search) search.addEventListener('input', renderGrid);
     if (sortSelect) sortSelect.addEventListener('change', renderGrid);
     renderGrid();
+
+    // Populate left sidebar with all 159 tools grouped by category
+    const sidebarNav = document.getElementById('sidebarNav');
+    if (sidebarNav && Array.isArray(window.DEVARMORY_ALL_TOOLS) && window.DEVARMORY_ALL_TOOLS.length) {
+      const pinned = document.getElementById('pinnedSection');
+      const hubItem = sidebarNav.querySelector('[data-tool="hub"]')?.parentElement;
+      const groupsHtml = cats.slice(2).map(cat => {
+        const list = ALL_TOOLS.filter(t => t.cat === cat).sort((a, b) => a.name.localeCompare(b.name));
+        if (!list.length) return '';
+        const itemsHtml = list.map(t => `
+          <a href="${t.href}" class="nav-item" data-tool="${t.slug}" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <span style="opacity:0.65;font-size:0.75rem;">•</span>
+              <span>${t.name}</span>
+            </div>
+          </a>
+        `).join('');
+        return `<div><div class="nav-group-title">${cat} (${list.length})</div>${itemsHtml}</div>`;
+      }).join('');
+      const preserved = [pinned ? pinned.outerHTML : '', hubItem ? hubItem.outerHTML : ''].join('');
+      sidebarNav.innerHTML = preserved + groupsHtml;
+    }
   }
 
   // 4. CIDR / Subnet IP Calculator

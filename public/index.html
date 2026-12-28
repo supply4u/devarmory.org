@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Format JSON, compare code, convert cURL to JavaScript or Python, and generate TypeScript types. Free developer tools that process input in your browser.">
   <meta name="twitter:image" content="https://devarmory.org/og-banner.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/style.css?v=2.23">
+  <link rel="stylesheet" href="/style.css?v=2.24">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <script src="/consent.js?v=1.2" defer></script>
@@ -426,7 +426,7 @@
         <div class="top-bar-actions">
           <button type="button" id="daShareStateBtn" class="btn-header da-float-btn" title="Copy shareable link with current tool input"><span>🔗 Share</span></button>
           <a href="/" class="btn-header" data-top-nav="hub" style="text-decoration:none;color:inherit;" title="Browse all 150+ tools">
-            <span>🏠 Hub</span>
+            <span>🏠 Home</span>
           </a>
 
           <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;" title="All 150+ Developer Tools &amp; References">
@@ -442,7 +442,7 @@
           </a>
 
           <a href="/about/" class="btn-header" style="text-decoration:none;color:inherit;" title="About DevArmory &amp; Frequently Asked Questions">
-            <span>❓ About &amp; FAQs</span>
+            <span>ℹ️ About &amp; FAQs</span>
           </a>
 
           <button class="btn-header" id="daThemeToggleBtn" title="Toggle Dark / Light Mode">
@@ -453,8 +453,8 @@
             <strong id="adImpressionCount">1</strong>
           </div>
 
-          <button class="btn-header" id="shortcutsBtn" title="Keyboard Shortcuts (?)">
-            <span>⌨️ ?</span>
+          <button class="btn-header" id="shortcutsBtn" title="Keyboard Shortcuts">
+            <span>⌨️ Keys</span>
           </button>
 
           <button class="btn-header" id="installPwaBtn" style="display:none;">
@@ -494,7 +494,7 @@
             </div>
             <h2>The Developer's Everyday Utility Armory</h2>
             <p>Instant, offline-ready engineering tools that run 100% in your browser memory with no uploads of tool inputs and no required login. Press <kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;font-family:var(--font-mono), monospace;font-size:0.8rem;">⌘K</kbd> anytime to jump anywhere.</p>
-            <div style="width:100%;max-width:780px;margin:20px auto 20px;padding:14px 18px 16px;border-radius:14px;background:rgba(15,23,42,0.52);border:1px solid rgba(56,189,248,0.28);text-align:left;box-sizing:border-box;">
+            <div class="da-quick-detect-card" style="width:100%;max-width:780px;margin:20px auto 20px;padding:14px 18px 16px;border-radius:14px;background:rgba(15,23,42,0.52);border:1px solid rgba(56,189,248,0.28);text-align:left;box-sizing:border-box;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
                 <label for="daPasteDetectInput" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-cyan);">⚡ Quick-Detect Input</label>
                 <span style="font-size:0.78rem;color:var(--text-muted);">Drop in raw data to open the matching tool</span>
@@ -1595,7 +1595,7 @@
   <script src="/qr-code.js" defer></script>
   <script src="/app.js?v=3.7" defer></script>
   <script src="/tools-catalog.js?v=1.1" defer></script>
-  <script src="/tools-v2.js?v=2.7" defer></script>
+  <script src="/tools-v2.js?v=2.8" defer></script>
   <script src="/enhancements.js?v=7" defer></script>
   <script>
     if (navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
