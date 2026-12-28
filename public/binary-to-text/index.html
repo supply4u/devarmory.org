@@ -46,11 +46,13 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       const bits = inp.value.trim().split(/\s+/).filter(Boolean);
-       out.value = bits.map(b => String.fromCharCode(parseInt(b, 2) || 0)).join("");
-     }
-     inp.oninput = run; run();
+function run() {
+  const v = inp.value.trim();
+  if (/[^01\s]/.test(v)) { out.value = "Use only 0, 1 and spaces."; return; }
+  const bytes = v.split(/\s+/).flatMap(g => g.match(/.{1,8}/g) || []).map(b => parseInt(b, 2));
+  out.value = new TextDecoder().decode(new Uint8Array(bytes));
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

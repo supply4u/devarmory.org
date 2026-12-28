@@ -46,14 +46,20 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      const toInt = s => s.split(".").reduce((a,o) => (a<<8) + (+o&255), 0) >>> 0;
-     function run() {
-       const [net, bits] = cidr.value.trim().split("/");
-       const mask = bits === "0" ? 0 : (~0 << (32 - (+bits||0))) >>> 0;
-       const ok = (toInt(ip.value.trim()) & mask) === (toInt(net) & mask);
-       out.value = ok ? "✅ IP is inside CIDR range" : "❌ IP is outside CIDR range";
-     }
-     ip.oninput = run; cidr.oninput = run; run();
+function toInt(s) {
+  const p = s.split(".");
+  if (p.length !== 4 || p.some(o => !/^\d{1,3}$/.test(o) || +o > 255)) return null;
+  return p.reduce((a, o) => ((a << 8) | +o) >>> 0, 0);
+}
+function run() {
+  const [net, bits] = cidr.value.trim().split("/");
+  const a = toInt(ip.value.trim()), n = toInt(net);
+  if (a === null) { out.value = "Enter a valid IPv4 address"; return; }
+  if (n === null || !/^\d{1,2}$/.test(bits || "") || +bits > 32) { out.value = "Enter a CIDR block such as 10.0.0.0/16"; return; }
+  const mask = +bits === 0 ? 0 : (~0 << (32 - +bits)) >>> 0;
+  out.value = ((a & mask) >>> 0) === ((n & mask) >>> 0) ? "✅ IP is inside CIDR range" : "❌ IP is outside CIDR range";
+}
+ip.oninput = run; cidr.oninput = run; run();
     </script>
   </body>
 </html>

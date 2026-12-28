@@ -46,16 +46,33 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       out.value = inp.value
-         .replace(/<h1[^>]*>(.*?)<\/h1>/gi, "# $1\n\n")
-         .replace(/<h2[^>]*>(.*?)<\/h2>/gi, "## $1\n\n")
-         .replace(/<strong[^>]*>(.*?)<\/strong>/gi, "**$1**")
-         .replace(/<a[^>]*href=["']([^"']+)["'][^>]*>(.*?)<\/a>/gi, "[$2]($1)")
-         .replace(/<p[^>]*>(.*?)<\/p>/gi, "$1\n\n")
-         .replace(/<[^>]+>/g, "").trim();
-     }
-     inp.oninput = run; run();
+function md(node, list) {
+  if (node.nodeType === 3) return node.nodeValue.replace(/\s+/g, " ");
+  if (node.nodeType !== 1) return "";
+  const tag = node.tagName.toLowerCase();
+  if (tag === "script" || tag === "style") return "";
+  if (tag === "pre") return "\n\n```\n" + node.textContent.replace(/\n$/, "") + "\n```\n\n";
+  const inner = [...node.childNodes].map(c => md(c, tag === "ul" || tag === "ol" ? tag : list)).join("");
+  if (/^h[1-6]$/.test(tag)) return "\n\n" + "#".repeat(+tag[1]) + " " + inner.trim() + "\n\n";
+  if (tag === "strong" || tag === "b") return "**" + inner + "**";
+  if (tag === "em" || tag === "i") return "*" + inner + "*";
+  if (tag === "code") return "`" + inner + "`";
+  if (tag === "a") return node.getAttribute("href") ? "[" + inner + "](" + node.getAttribute("href") + ")" : inner;
+  if (tag === "img") return "![" + (node.getAttribute("alt") || "") + "](" + (node.getAttribute("src") || "") + ")";
+  if (tag === "br") return "\n";
+  if (tag === "li") {
+    const n = list === "ol" ? [...node.parentNode.children].indexOf(node) + 1 + "." : "-";
+    return "\n" + n + " " + inner.trim().replace(/\n+/g, "\n  ");
+  }
+  if (tag === "blockquote") return "\n\n> " + inner.trim().replace(/\n/g, "\n> ") + "\n\n";
+  if (/^(p|div|ul|ol|section|article|table|tr)$/.test(tag)) return "\n\n" + inner.trim() + "\n\n";
+  return inner;
+}
+function run() {
+  const doc = new DOMParser().parseFromString(inp.value, "text/html");
+  out.value = md(doc.body).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

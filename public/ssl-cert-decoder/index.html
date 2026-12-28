@@ -42,7 +42,27 @@
         <h1>PEM / X.509 Certificate Inspector</h1>
         <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Inspect a Base64 PEM certificate block&#x27;s byte size, SHA-256 fingerprint, and readable fields locally.</p>
       </div>
-      <div class="tool-card da-grid"><textarea id="inp" class="da-area" placeholder="Paste -----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----"></textarea><pre id="out" class="da-area"></pre></div>
+      <div class="tool-card da-grid"><textarea id="inp" class="da-area" placeholder="Paste -----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----">-----BEGIN CERTIFICATE-----
+MIIDiTCCAnGgAwIBAgIUUYI27elnZLCE1z+DApfGPiOppEkwDQYJKoZIhvcNAQEL
+BQAwRzELMAkGA1UEBhMCVVMxGTAXBgNVBAoMEERldkFybW9yeSBTYW1wbGUxHTAb
+BgNVBAMMFHNhbXBsZS5kZXZhcm1vcnkub3JnMB4XDTI2MTIyODAzMzg0OFoXDTM2
+MTIyNTAzMzg0OFowRzELMAkGA1UEBhMCVVMxGTAXBgNVBAoMEERldkFybW9yeSBT
+YW1wbGUxHTAbBgNVBAMMFHNhbXBsZS5kZXZhcm1vcnkub3JnMIIBIjANBgkqhkiG
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsodaTLSGoJqP18p8+9Q2QgP2EsCMBe6sZYkW
+M0E8LzK/rlQeO9eezmK2GHs7RAOZzeXzxV0L9ARQbutVx255IgkS8iJ+hmwY4Iyt
+k76QxuLubnfaAMen/WsThZOIWgqyAQ/ejN1JAJ+BJR9/MA8pigT1Dtb4X6bX2wS0
+cKFObSMHaj0KJ2ttDjtterSDtjm5gNzkJGw2dPFWDT3neoLLmkdVupF5QxA/YGtG
+oq94Mi7Ek69FlUPyZdrBtn7y5ZeS+j+0WV11mC8aqU9d8lU9w4xK7BVPuBz0LOxS
+JdjbS9fUOFPc8ZmYGyn+KrmljbjyqpRJ8ZNHR2A0ndeaEPh7vQIDAQABo20wazAd
+BgNVHQ4EFgQUNYZMNKzNOlHtcXIviHh4F3aikd4wDwYDVR0TAQH/BAUwAwEB/zA5
+BgNVHREEMjAwghRzYW1wbGUuZGV2YXJtb3J5Lm9yZ4IYd3d3LnNhbXBsZS5kZXZh
+cm1vcnkub3JnMA0GCSqGSIb3DQEBCwUAA4IBAQArb5QK4nP2nnSDlJColGlAGiF6
+Qx5U4av3jNy0YSqOm3r8/mZ3A1DGulh+7/IIzMXrxEovNlXA9chJpjD8e01+TY2F
+tHZo0wVj8Zh5NrqO6EAA7H8w34vNso0ApZQj/8cDv2ac6LDbVY/dxGJe9r4myOt8
+OH5eH9bC2pLVdAVO+UlS1PWTh+43/oMvnoPWDPjZEretmAV15GYBfCrpf2V3W2wo
+5eEY4Zbg/Cvt/Zwffd3I/8KSOB6d39CsyKHaaFENf/gi5eAlcbfAeXgbRhRwpnM4
+6O3LvjScZeGwEmjUkkruhcegJ4TAGOZc7Ar0AIQzBT3/nVSeIglx4wCueNxV
+-----END CERTIFICATE-----</textarea><pre id="out" class="da-area"></pre></div>
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>

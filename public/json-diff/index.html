@@ -49,25 +49,27 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function diff(o1, o2, p="") {
-          const lines = [];
-          const keys = new Set([...Object.keys(o1||{}), ...Object.keys(o2||{})]);
-          for (const k of keys) {
-            const path = p ? p + "." + k : k;
-            if (!(k in (o1||{}))) lines.push("+ " + path + ": " + JSON.stringify(o2[k]));
-            else if (!(k in (o2||{}))) lines.push("- " + path + ": " + JSON.stringify(o1[k]));
-            else if (typeof o1[k]==="object" && o1[k] && typeof o2[k]==="object" && o2[k] && !Array.isArray(o1[k])) lines.push(...diff(o1[k], o2[k], path));
-            else if (JSON.stringify(o1[k]) !== JSON.stringify(o2[k])) lines.push("~ " + path + ": " + JSON.stringify(o1[k]) + " -> " + JSON.stringify(o2[k]));
-          }
-          return lines;
-        }
-        function run() {
-          try {
-            const res = diff(JSON.parse(a.value), JSON.parse(b.value));
-            out.textContent = res.length ? res.join("\n") : "No differences found.";
-          } catch (e) { out.textContent = "Invalid JSON: " + e.message; }
-        }
-        go.onclick = run; run();
+const kind = v => Array.isArray(v) ? "array" : v === null ? "null" : typeof v;
+function diff(a, b, p) {
+  if (kind(a) === kind(b) && (kind(a) === "object" || kind(a) === "array")) {
+    const lines = [];
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const path = p ? p + "." + k : k;
+      if (!Object.prototype.hasOwnProperty.call(a, k)) lines.push("+ " + path + ": " + JSON.stringify(b[k]));
+      else if (!Object.prototype.hasOwnProperty.call(b, k)) lines.push("- " + path + ": " + JSON.stringify(a[k]));
+      else lines.push(...diff(a[k], b[k], path));
+    }
+    return lines;
+  }
+  return JSON.stringify(a) === JSON.stringify(b) ? [] : ["~ " + (p || "(root)") + ": " + JSON.stringify(a) + " -> " + JSON.stringify(b)];
+}
+function run() {
+  try {
+    const res = diff(JSON.parse(a.value), JSON.parse(b.value), "");
+    out.textContent = res.length ? res.join("\n") : "No differences found.";
+  } catch (e) { out.textContent = "Invalid JSON: " + e.message; }
+}
+go.onclick = run; run();
     </script>
   </body>
 </html>

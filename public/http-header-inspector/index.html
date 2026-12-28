@@ -44,21 +44,26 @@
           <textarea id="inp" class="da-area">content-type: application/json
 strict-transport-security: max-age=31536000
 x-content-type-options: nosniff</textarea>
-          <div id="audit" style="font-size:0.9rem;"></div>
+          <div style="overflow-x:auto"><table id="parsed" class="da-table"></table></div><div id="audit" style="font-size:0.9rem;"></div>
         </div>
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      const SEC = ["strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy"];
-        function run() {
-          const map = new Map();
-          for (const line of inp.value.split(/\r?\n/)) {
-            const idx = line.indexOf(":");
-            if (idx > 0) map.set(line.slice(0, idx).trim().toLowerCase(), line.slice(idx+1).trim());
-          }
-          audit.innerHTML = SEC.map(h => `<div>${map.has(h) ? "✅" : "⚠️"} <code>${h}</code>: ${map.get(h) || "missing"}</div>`).join("");
-        }
-        inp.oninput = run; run();
+const SEC = ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"];
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function run() {
+  const map = new Map(), rows = [];
+  for (const line of inp.value.split(/\r?\n/)) {
+    const i = line.indexOf(":");
+    if (i > 0) {
+      const k = line.slice(0, i).trim(), v = line.slice(i + 1).trim();
+      map.set(k.toLowerCase(), v); rows.push(`<tr><td><code>${esc(k)}</code></td><td>${esc(v)}</td></tr>`);
+    }
+  }
+  parsed.innerHTML = rows.length ? "<thead><tr><th>Header</th><th>Value</th></tr></thead><tbody>" + rows.join("") + "</tbody>" : "";
+  audit.innerHTML = SEC.map(h => `<div>${map.has(h) ? "✅" : "⚠️"} <code>${h}</code>: ${map.has(h) ? esc(map.get(h)) : "missing"}</div>`).join("");
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

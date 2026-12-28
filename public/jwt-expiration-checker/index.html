@@ -42,19 +42,25 @@
         <h1>JWT Expiration (exp) Checker</h1>
         <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Decode a JWT payload locally and see its exact issued/expiration dates and remaining time.</p>
       </div>
-      <div class="tool-card da-grid"><textarea id="inp" class="da-area">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE4OTM0NTYwMDB9.sig</textarea><pre id="out" class="da-area"></pre></div>
+      <div class="tool-card da-grid"><textarea id="inp" class="da-area">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJpYXQiOjE3OTgzMjk2MDAsImV4cCI6MTg5MzQ1NjAwMH0.sig</textarea><pre id="out" class="da-area"></pre></div>
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       try {
-         const p = JSON.parse(atob(inp.value.trim().split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
-         if (!p.exp) { out.textContent = "No exp claim in token."; return; }
-         const ms = p.exp * 1000, diff = Math.round((ms - Date.now()) / 1000);
-         out.textContent = `Expires: ${new Date(ms).toISOString()}\nStatus: ${diff > 0 ? "Valid (" + diff + "s left)" : "Expired (" + Math.abs(diff) + "s ago)"}`;
-       } catch (e) { out.textContent = "Invalid JWT"; }
-     }
-     inp.oninput = run; run();
+function run() {
+  try {
+    const p = JSON.parse(atob(inp.value.trim().split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    const when = s => new Date(s * 1000).toISOString();
+    const lines = [];
+    if (p.iat) lines.push("Issued: " + when(p.iat));
+    if (!p.exp) lines.push("No exp claim in token.");
+    else {
+      const left = Math.round(p.exp - Date.now() / 1000);
+      lines.push("Expires: " + when(p.exp), "Status: " + (left > 0 ? "Valid (" + left + "s left)" : "Expired (" + -left + "s ago)"));
+    }
+    out.textContent = lines.join("\n");
+  } catch (e) { out.textContent = "Invalid JWT"; }
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

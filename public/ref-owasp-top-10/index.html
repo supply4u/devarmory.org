@@ -37,7 +37,7 @@
     </header>
     <main class="da-wrap">
       <div class="tool-header" style="margin-bottom:20px;">
-        <h1>OWASP Top 10 Security Checklist</h1>
+        <h1>OWASP Top 10 (2025) Security Checklist</h1>
         <p style="margin:6px 0 0;color:var(--text-muted);font-size:0.98rem;">Core web application security risks and mitigations.</p>
       </div>
       <div class="tool-card da-grid">
@@ -47,7 +47,16 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      const ROWS = [["Broken Access Control", "Enforce server-side authz on every route"], ["Cryptographic Failures", "Use TLS + strong password hashing (Argon2/bcrypt)"], ["Injection", "Use parameterized SQL queries and schema validation"], ["XSS", "Escape untrusted HTML and enforce CSP"], ["Security Misconfiguration", "Disable debug endpoints and set security headers"]];
+      const ROWS = [["A01 Broken Access Control", "Enforce server-side authorization on every route"],
+["A02 Security Misconfiguration", "Disable debug endpoints and set security headers"],
+["A03 Software Supply Chain Failures", "Pin, audit and verify dependencies and build pipelines"],
+["A04 Cryptographic Failures", "Use TLS and strong password hashing (Argon2 or bcrypt)"],
+["A05 Injection", "Use parameterized queries and escape output (includes XSS)"],
+["A06 Insecure Design", "Threat-model features before building them"],
+["A07 Authentication Failures", "Use MFA, rate limits and secure session handling"],
+["A08 Software or Data Integrity Failures", "Verify signatures on updates and serialized data"],
+["A09 Security Logging and Alerting Failures", "Log security events and alert on them"],
+["A10 Mishandling of Exceptional Conditions", "Fail closed and handle errors without leaking details"]];
     function run() {
       const f = q.value.toLowerCase();
       tb.innerHTML = ROWS.filter(r => r.join(" ").toLowerCase().includes(f)).map(([k,v]) => `<tr><td><code>${k}</code></td><td>${v}</td></tr>`).join("");

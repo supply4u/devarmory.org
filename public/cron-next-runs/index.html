@@ -46,23 +46,43 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function matchField(expr, val) {
-       if (expr === "*") return true;
-       if (expr.startsWith("*/")) return val % (+expr.slice(2) || 1) === 0;
-       return expr.split(",").map(Number).includes(val);
-     }
-     function run() {
-       const [min, hr] = inp.value.trim().split(/\s+/);
-       if (!min || !hr) { out.textContent = "Enter 5-field cron"; return; }
-       const d = new Date(); d.setUTCSeconds(0, 0);
-       const hits = [];
-       for (let i = 0; i < 2880 && hits.length < 5; i++) {
-         d.setUTCMinutes(d.getUTCMinutes() + 1);
-         if (matchField(min, d.getUTCMinutes()) && matchField(hr, d.getUTCHours())) hits.push(d.toISOString());
-       }
-       out.textContent = hits.length ? hits.join("\n") : "No matches in next 48h";
-     }
-     inp.oninput = run; run();
+const NAMES = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6 };
+function field(expr, lo, hi) {
+  const set = new Set();
+  for (const part of expr.toLowerCase().split(",")) {
+    const m = part.match(/^(\*|[a-z0-9]+(?:-[a-z0-9]+)?)(?:\/(\d+))?$/);
+    if (!m) throw new Error("Cannot read \"" + part + "\"");
+    const num = v => /^\d+$/.test(v) ? +v : (v in NAMES ? NAMES[v] : NaN);
+    let [a, b] = m[1] === "*" ? [lo, hi] : m[1].split("-").map(num);
+    if (b === undefined) b = m[2] ? hi : a;
+    const step = +(m[2] || 1);
+    if (!(a >= lo && b <= hi && a <= b && step > 0)) throw new Error("\"" + part + "\" is out of range " + lo + "-" + hi);
+    for (let v = a; v <= b; v += step) set.add(v);
+  }
+  return set;
+}
+function run() {
+  const p = inp.value.trim().split(/\s+/);
+  if (p.length !== 5) { out.textContent = "Enter 5 fields: minute hour day month weekday"; return; }
+  try {
+    const mins = field(p[0], 0, 59), hrs = field(p[1], 0, 23), dom = field(p[2], 1, 31), mon = field(p[3], 1, 12), dow = field(p[4], 0, 7);
+    if (dow.has(7)) dow.add(0);
+    const anyDom = p[2].startsWith("*"), anyDow = p[4].startsWith("*");
+    const now = Date.now(), day = new Date(); day.setUTCHours(0, 0, 0, 0);
+    const hits = [], sorted = s => [...s].sort((a, b) => a - b);
+    for (let i = 0; i < 1830 && hits.length < 5; i++, day.setUTCDate(day.getUTCDate() + 1)) {
+      if (!mon.has(day.getUTCMonth() + 1)) continue;
+      const d = dom.has(day.getUTCDate()), w = dow.has(day.getUTCDay());
+      if (!(anyDom || anyDow ? d && w : d || w)) continue;
+      for (const h of sorted(hrs)) for (const m of sorted(mins)) {
+        const t = day.getTime() + h * 3600000 + m * 60000;
+        if (t > now && hits.length < 5) hits.push(new Date(t).toISOString().replace(":00.000Z", " UTC").replace("T", " "));
+      }
+    }
+    out.textContent = hits.length ? hits.join("\n") : "This schedule has no run in the next 5 years.";
+  } catch (e) { out.textContent = e.message; }
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

@@ -46,16 +46,30 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       let ind = 0, res = "";
-       for (const ch of inp.value.replace(/\s+/g, " ").trim()) {
-         if (ch === "{") { res += " {\n" + "  ".repeat(++ind); }
-         else if (ch === "}") { res = res.trimEnd() + "\n" + "  ".repeat(Math.max(0, --ind)) + "}\n" + "  ".repeat(ind); }
-         else res += ch;
-       }
-       out.value = res.replace(/\n\s*\n/g, "\n").trim();
-     }
-     inp.oninput = run; run();
+function run() {
+  const tokens = inp.value.match(/"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|#[^\n]*|\.\.\.|-?\d[\w.+-]*|\w+|[^\s\w,]/g) || [];
+  let res = "", depth = 0, paren = 0, prev = "";
+  const nl = () => { res = res.replace(/\s+$/, "") + "\n" + "  ".repeat(depth); };
+  const word = t => /^[\w"-]/.test(t);
+  for (const t of tokens) {
+    if (t.startsWith("#")) { nl(); res += t; nl(); prev = "\n"; continue; }
+    if (t === "{" && !paren) { res = res.replace(/\s+$/, ""); res += (res ? " " : "") + "{"; depth++; nl(); }
+    else if (t === "}" && !paren) { depth = Math.max(0, depth - 1); nl(); res += "}"; if (!depth) res += "\n\n"; }
+    else {
+      if (t === "(" || t === "[" || (t === "{" && paren)) paren++;
+      if (t === ")" || t === "]" || (t === "}" && paren)) paren--;
+      const newField = depth && !paren && (word(t) || t === "...") && (word(prev) || prev === ")" || prev === "}") && prev !== "on" && t !== "on";
+      if (newField) nl();
+      else if (res && !/\s$/.test(res) && (
+        (word(t) && (word(prev) || /^[:)\]!}|&=]$/.test(prev))) || (t === "$" && /^[\w:}]/.test(prev)) ||
+        t === "@" || t === "=" || (prev === "..." && t === "on") || (prev === "=") || (t === "{" && prev === ":") || (t === "..." && paren))) res += " ";
+      res += t;
+    }
+    prev = t;
+  }
+  out.value = res.trim();
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

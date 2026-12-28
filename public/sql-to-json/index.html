@@ -46,17 +46,38 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       const m = inp.value.match(/\(([^)]+)\)\s*VALUES\s*([\s\S]+);?/i);
-       if (!m) { out.value = "Expected INSERT INTO tbl (col1, col2) VALUES (...)"; return; }
-       const cols = m[1].split(",").map(s => s.trim().replace(/["`]/g,""));
-       const tuples = [...m[2].matchAll(/\(([^)]+)\)/g)].map(t => {
-         const vals = t[1].split(",").map(v => v.trim().replace(/^'|'$/g,""));
-         return Object.fromEntries(cols.map((c, i) => [c, isNaN(vals[i]) ? vals[i] : Number(vals[i])]));
-       });
-       out.value = JSON.stringify(tuples, null, 2);
-     }
-     inp.oninput = run; run();
+function values(text) {
+  const rows = []; let row = null, cell = "", quoted = false, wasStr = false, depth = 0;
+  const done = () => {
+    const v = cell.trim();
+    row.push(wasStr ? cell : /^null$/i.test(v) ? null : /^(true|false)$/i.test(v) ? v.toLowerCase() === "true" : /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : v);
+    cell = ""; wasStr = false;
+  };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === "'" && text[i + 1] === "'") { cell += "'"; i++; }
+      else if (c === "'") quoted = false;
+      else cell += c;
+    } else if (!row) { if (c === "(") row = []; else if (c === ";") break; }
+    else if (c === "'" && !cell.trim()) { quoted = wasStr = true; cell = ""; }
+    else if (c === "(") { depth++; cell += c; }
+    else if (c === ")" && depth) { depth--; cell += c; }
+    else if (c === ")") { done(); rows.push(row); row = null; }
+    else if (c === "," && !depth) done();
+    else if (!wasStr) cell += c;
+  }
+  return rows;
+}
+function run() {
+  const all = [];
+  for (const m of inp.value.matchAll(/INSERT\s+INTO\s+[^(]+\(([^)]*)\)\s*VALUES\s*/gi)) {
+    const cols = m[1].split(",").map(s => s.trim().replace(/["`\[\]]/g, ""));
+    for (const r of values(inp.value.slice(m.index + m[0].length))) all.push(Object.fromEntries(cols.map((c, i) => [c, r[i] === undefined ? null : r[i]])));
+  }
+  out.value = all.length ? JSON.stringify(all, null, 2) : "Expected INSERT INTO tbl (col1, col2) VALUES (...)";
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

@@ -46,28 +46,31 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function nodeToJson(n) {
-       if (n.nodeType === 3) return n.nodeValue.trim();
-       const obj = {};
-       if (n.attributes) for (const a of n.attributes) obj["@" + a.name] = a.value;
-       const kids = Array.from(n.childNodes).filter(c => c.nodeType !== 3 || c.nodeValue.trim());
-       if (kids.length === 1 && kids[0].nodeType === 3 && !Object.keys(obj).length) return kids[0].nodeValue.trim();
-       for (const c of kids) {
-         if (c.nodeType === 3) { obj["#text"] = c.nodeValue.trim(); continue; }
-         const v = nodeToJson(c);
-         if (c.nodeName in obj) {
-           if (!Array.isArray(obj[c.nodeName])) obj[c.nodeName] = [obj[c.nodeName]];
-           obj[c.nodeName].push(v);
-         } else obj[c.nodeName] = v;
-       }
-       return obj;
-     }
-     function run() {
-       const doc = new DOMParser().parseFromString(inp.value, "application/xml");
-       const err = doc.querySelector("parsererror");
-       out.value = err ? "Invalid XML" : JSON.stringify({ [doc.documentElement.nodeName]: nodeToJson(doc.documentElement) }, null, 2);
-     }
-     inp.oninput = run; run();
+function nodeToJson(n) {
+  const obj = {};
+  for (const a of n.attributes) obj["@" + a.name] = a.value;
+  const kids = Array.from(n.childNodes).filter(c => c.nodeType === 1 || ((c.nodeType === 3 || c.nodeType === 4) && c.nodeValue.trim()));
+  if (!kids.some(c => c.nodeType === 1)) {
+    const text = kids.map(c => c.nodeValue).join("").trim();
+    if (!Object.keys(obj).length) return text;
+    if (text) obj["#text"] = text;
+    return obj;
+  }
+  for (const c of kids) {
+    if (c.nodeType !== 1) { obj["#text"] = ((obj["#text"] || "") + " " + c.nodeValue.trim()).trim(); continue; }
+    const v = nodeToJson(c);
+    if (Object.prototype.hasOwnProperty.call(obj, c.nodeName)) {
+      if (!Array.isArray(obj[c.nodeName])) obj[c.nodeName] = [obj[c.nodeName]];
+      obj[c.nodeName].push(v);
+    } else obj[c.nodeName] = v;
+  }
+  return obj;
+}
+function run() {
+  const doc = new DOMParser().parseFromString(inp.value, "application/xml");
+  out.value = doc.querySelector("parsererror") ? "Invalid XML" : JSON.stringify({ [doc.documentElement.nodeName]: nodeToJson(doc.documentElement) }, null, 2);
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

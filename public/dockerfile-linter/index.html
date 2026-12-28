@@ -49,15 +49,25 @@ CMD ["node","index.js"]</textarea><pre id="out" class="da-area"></pre></div>
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function run() {
-       const txt = inp.value, warns = [];
-       if (/^FROM\s+[^\s:]+(:latest)?\s*$/im.test(txt)) warns.push("⚠️ Pin an explicit base image tag instead of :latest");
-       if (/apt-get install/i.test(txt) && !/--no-install-recommends/.test(txt)) warns.push("⚠️ Add --no-install-recommends to apt-get install");
-       if (!/^USER\s+/im.test(txt)) warns.push("⚠️ Consider adding a non-root USER instruction");
-       if (/^ADD\s+/im.test(txt)) warns.push("⚠️ Prefer COPY over ADD for local files");
-       out.textContent = warns.length ? warns.join("\n") : "✅ No common Dockerfile issues found.";
-     }
-     inp.oninput = run; run();
+function run() {
+  const txt = inp.value.replace(/\\\r?\n/g, " "), warns = [], stages = new Set();
+  for (const m of txt.matchAll(/^\s*FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?/gim)) {
+    const image = m[1];
+    if (image !== "scratch" && !stages.has(image) && !image.includes("@") && !image.startsWith("$")) {
+      const tag = image.split("/").pop().split(":")[1];
+      if (!tag || tag === "latest") warns.push("⚠️ Pin an explicit version tag for " + image);
+    }
+    if (m[2]) stages.add(m[2]);
+  }
+  if (/apt-get\s+install/i.test(txt)) {
+    if (!/--no-install-recommends/.test(txt)) warns.push("⚠️ Add --no-install-recommends to apt-get install");
+    if (!/rm\s+-rf\s+\/var\/lib\/apt\/lists/.test(txt)) warns.push("⚠️ Clean up after apt-get: rm -rf /var/lib/apt/lists/*");
+  }
+  if (!/^\s*USER\s+/im.test(txt)) warns.push("⚠️ Consider adding a non-root USER instruction");
+  if (/^\s*ADD\s+/im.test(txt)) warns.push("⚠️ Prefer COPY over ADD for local files");
+  out.textContent = warns.length ? warns.join("\n") : "✅ No common Dockerfile issues found.";
+}
+inp.oninput = run; run();
     </script>
   </body>
 </html>

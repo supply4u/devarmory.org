@@ -46,21 +46,29 @@
       <div class="da-footer-links" style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-subtle);"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"><a href="/about/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">About &amp; FAQs</a><a href="/contact/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Us</a><a href="/tools/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">All Tools</a><a href="/errors/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Developer Error Fixes</a><a href="/extensions/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Extensions &amp; CLI</a><a href="/cheatsheets/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cheatsheets</a><a href="/privacy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Privacy Policy</a><a href="/terms/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Terms of Service</a><a href="/cookies/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Cookie Policy</a></div></div>
     </main>
     <script>
-      function evalPath(obj, expr) {
-       const parts = expr.replace(/^\$\.?/, "").split(".").filter(Boolean);
-       let cur = [obj];
-       for (const part of parts) {
-         const m = part.match(/^([^\[]+)\[(\*|\d+)\]$/);
-         if (m) {
-           cur = cur.flatMap(x => Array.isArray(x?.[m[1]]) ? (m[2]==="*" ? x[m[1]] : [x[m[1]][+m[2]]]) : []);
-         } else {
-           cur = cur.map(x => x?.[part]).filter(v => v !== undefined);
-         }
-       }
-       return cur;
-     }
-     function run() { try { out.textContent = JSON.stringify(evalPath(JSON.parse(inp.value), jp.value.trim()), null, 2); } catch (e) { out.textContent = e.message; } }
-     jp.oninput = run; inp.oninput = run; run();
+function evalPath(root, expr) {
+  if (!expr.startsWith("$")) throw new Error("A path starts with $");
+  const re = /(\.\.)?(?:\.?\[\s*(\*|-?\d+|'[^']*'|"[^"]*")\s*\]|\.?(\*|[^.\[\]]+))/y;
+  re.lastIndex = 1;
+  let cur = [root], end = 1, m;
+  const kids = x => x && typeof x === "object" ? Object.values(x) : [];
+  const all = x => [x, ...kids(x).flatMap(all)];
+  while ((m = re.exec(expr))) {
+    end = re.lastIndex;
+    if (m[1]) cur = cur.flatMap(all);
+    const key = m[2] !== undefined ? m[2] : m[3];
+    cur = cur.flatMap(x => {
+      if (key === "*") return kids(x);
+      if (Array.isArray(x) && /^-?\d+$/.test(key)) return x.at(+key) === undefined ? [] : [x.at(+key)];
+      const k = key.replace(/^(['"])(.*)\1$/, "$2");
+      return x && typeof x === "object" && Object.prototype.hasOwnProperty.call(x, k) ? [x[k]] : [];
+    });
+  }
+  if (end !== expr.length) throw new Error("This part is not supported: " + expr.slice(end));
+  return cur;
+}
+function run() { try { out.textContent = JSON.stringify(evalPath(JSON.parse(inp.value), jp.value.trim()), null, 2); } catch (e) { out.textContent = e.message; } }
+jp.oninput = run; inp.oninput = run; run();
     </script>
   </body>
 </html>
