@@ -1,0 +1,8 @@
+Try the free cURL-to-Python converter 👇
+https://devarmory.org/curl-to-python/
+
+Paste a cURL command, get Python requests code, and copy it into your project. It runs right in your browser.
+
+Music is an edited excerpt of “Monkeys Spinning Monkeys” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.
+Track https://freemusicarchive.org/music/Kevin_MacLeod/Best_of_2014_1461/Monkeys_Spinning_Monkeys/
+License https://creativecommons.org/licenses/by/3.0/

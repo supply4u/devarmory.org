@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+.run/
+__pycache__/
+chrome-extension/
+*.zip
+*.mp4
+*.env*
+node_modules/

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIDR /24 vs /16 Subnet Sizing — Quick Developer Guide | DevArmory</title>
+  <meta name="description" content="A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets).">
+  <meta name="google-adsense-account" content="ca-pub-5958114804850433">
+  <link rel="canonical" href="https://devarmory.org/guides/cidr-slash-24-vs-slash-16/">
+  <!-- Open Graph & Social Preview Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevArmory">
+  <meta property="og:title" content="CIDR /24 vs /16 Subnet Sizing — Quick Developer Guide | DevArmory">
+  <meta property="og:description" content="A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets). Allocate a /16 to your VPC and carve /24 public and private subnets per availability zone. Test it interactively offline in DevArmory.">
+  <meta property="og:url" content="https://devarmory.org/guides/cidr-slash-24-vs-slash-16/">
+  <meta property="og:image" content="https://devarmory.org/og-banner.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CIDR /24 vs /16 Subnet Sizing — Quick Developer Guide | DevArmory">
+  <meta name="twitter:description" content="A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets). Allocate a /16 to your VPC and carve /24 public and private subnets per availability zone. Test it interactively offline in DevArmory.">
+  <meta name="twitter:image" content="https://devarmory.org/og-banner.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css?v=2.20">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script src="/consent.js?v=1.2"></script>
+  <!-- Google AdSense Official Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5958114804850433" crossorigin="anonymous"></script>
+  <script src="/adsense-slots.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DevArmory CIDR /24 vs /16 Subnet Sizing",
+      "operatingSystem": "All",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Supply4u Studio",
+        "url": "https://supply4uapps.com"
+      },
+      "url": "https://devarmory.org/guides/cidr-slash-24-vs-slash-16/",
+      "description": "A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets). Allocate a /16 to your VPC and carve /24 public and private subnets per availability zone. Test it interactively offline in DevArmory."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DevArmory",
+          "item": "https://devarmory.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Guides",
+          "item": "https://devarmory.org/cheatsheets/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CIDR /24 vs /16 Subnet Sizing",
+          "item": "https://devarmory.org/guides/cidr-slash-24-vs-slash-16/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the main difference in CIDR /24 vs /16 Subnet Sizing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test this interactively without sending data to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Use the live client-side DevArmory tool right above this guide—everything executes locally in browser memory."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>window.__DA_PRESET__ = {"tool": "cidr", "cidrPreset": "10.0.0.0/24"};</script>
+<link rel="stylesheet" href="/s4u-apps/apps.css?v=3">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand" id="brandLink" title="DevArmory Home Hub">
+          <div class="brand-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">DevArmory</span>
+          </div>
+        </a>
+        <span class="version-pill">v2.0</span>
+      </div>
+
+      <!-- Quick Search Filter / Command Palette Trigger -->
+      <div class="search-box" id="searchBoxTrigger" title="Press ⌘K or Ctrl+K to open Command Palette">
+        <svg class="search-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" id="toolSearch" readonly placeholder="Quick search (⌘K)..." aria-label="Quick search tools">
+        <span class="kbd-shortcut">⌘K</span>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Pinned Section -->
+        <div id="pinnedSection" style="display:none;">
+          <div class="nav-group-title">★ Pinned Favorites</div>
+          <div id="pinnedItemsList"></div>
+        </div>
+
+        <div>
+          <a href="/" class="nav-item" data-tool="hub" style="text-decoration:none;color:inherit;margin-bottom:6px;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>All Tools Hub</span>
+            </div>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Code & Formatters</div>
+          <a href="/json-formatter/" class="nav-item" data-tool="json" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>JSON Formatter</span>
+            </div>
+            <span class="star-btn" data-tool="json" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/diff-checker/" class="nav-item" data-tool="diff" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Code & Text Diff</span>
+            </div>
+            <span class="star-btn" data-tool="diff" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/curl-to-code/" class="nav-item" data-tool="curl" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>cURL to Code</span>
+            </div>
+            <span class="star-btn" data-tool="curl" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/sql-formatter/" class="nav-item" data-tool="sql" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              <span>SQL Formatter</span>
+            </div>
+            <span class="star-btn" data-tool="sql" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/markdown-studio/" class="nav-item" data-tool="markdown" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+              <span>Markdown Studio</span>
+            </div>
+            <span class="star-btn" data-tool="markdown" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/base64-encoder/" class="nav-item" data-tool="base64" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>Base64 & URL</span>
+            </div>
+            <span class="star-btn" data-tool="base64" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/json-to-typescript/" class="nav-item" data-tool="ts" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>JSON to TypeScript</span>
+            </div>
+            <span class="star-btn" data-tool="ts" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/json-csv-converter/" class="nav-item" data-tool="csv" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>JSON ↔ CSV / YAML</span>
+            </div>
+            <span class="star-btn" data-tool="csv" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/text-case-converter/" class="nav-item" data-tool="textcase" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+              <span>Text Case &amp; Slugify</span>
+            </div>
+            <span class="star-btn" data-tool="textcase" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Data & Design</div>
+          <a href="/css-generator/" class="nav-item" data-tool="cssgen" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+              <span>CSS Gradient &amp; Shadow</span>
+            </div>
+            <span class="star-btn" data-tool="cssgen" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/number-base-converter/" class="nav-item" data-tool="numbase" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>Number Base Conv</span>
+            </div>
+            <span class="star-btn" data-tool="numbase" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/mock-data-generator/" class="nav-item" data-tool="mock" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <span>Mock Data Gen</span>
+            </div>
+            <span class="star-btn" data-tool="mock" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/color-contrast-checker/" class="nav-item" data-tool="colors" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4 8 8 0 0116 0 4 4 0 01-4 4 4 4 0 01-4-4 4 4 0 00-4-4"/></svg>
+              <span>Color & Contrast</span>
+            </div>
+            <span class="star-btn" data-tool="colors" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/epoch-converter/" class="nav-item" data-tool="epoch" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Unix Timestamp</span>
+            </div>
+            <span class="star-btn" data-tool="epoch" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cron-explainer/" class="nav-item" data-tool="cron" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Cron Explainer</span>
+            </div>
+            <span class="star-btn" data-tool="cron" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/image-compressor/" class="nav-item" data-tool="img" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Image Compressor</span>
+            </div>
+            <span class="star-btn" data-tool="img" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Security & Network</div>
+          <a href="/jwt-inspector/" class="nav-item" data-tool="jwt" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>JWT Inspector</span>
+            </div>
+            <span class="star-btn" data-tool="jwt" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/uuid-hash-generator/" class="nav-item" data-tool="hash" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span>UUID & Hash Gen</span>
+            </div>
+            <span class="star-btn" data-tool="hash" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/qr-code-generator/" class="nav-item" data-tool="qr" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>QR & Wi-Fi Share</span>
+            </div>
+            <span class="star-btn" data-tool="qr" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/password-generator/" class="nav-item" data-tool="pass" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>Password & Key Gen</span>
+            </div>
+            <span class="star-btn" data-tool="pass" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cidr-calculator/" class="nav-item active" data-tool="cidr" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+              <span>CIDR / Subnet Calc</span>
+            </div>
+            <span class="star-btn" data-tool="cidr" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/url-parser/" class="nav-item" data-tool="urlparse" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              <span>URL &amp; Query Parser</span>
+            </div>
+            <span class="star-btn" data-tool="urlparse" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/http-status-codes/" class="nav-item" data-tool="httpstatus" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+              <span>HTTP Status Codes</span>
+            </div>
+            <span class="star-btn" data-tool="httpstatus" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">DevOps & Cheats</div>
+          <a href="/chmod-calculator/" class="nav-item" data-tool="chmod" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span>Chmod Calculator</span>
+            </div>
+            <span class="star-btn" data-tool="chmod" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cheatsheets/" class="nav-item" data-tool="cheatsheets" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Dev Cheatsheets</span>
+            </div>
+            <span class="star-btn" data-tool="cheatsheets" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/regex-tester/" class="nav-item" data-tool="regex" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span>Regex Sandbox</span>
+            </div>
+            <span class="star-btn" data-tool="regex" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/git-cheat-sheet/" class="nav-item" data-tool="git" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+              <span>Git Cheat Sheet</span>
+            </div>
+            <span class="star-btn" data-tool="git" title="Pin favorite">★</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Native Tech Ad Unit -->
+      <div class="sidebar-ad-card" id="sidebarAd">
+        <div class="ad-badge">
+          <span>Supply4u Studio</span>
+          <span style="opacity:0.6;">Featured App</span>
+        </div>
+        <a href="https://supply4uapps.com/instantinvoice" target="_blank" rel="noopener" class="ad-content" id="sidebarAdLink">
+          <div class="ad-thumb" id="sidebarAdThumb">📄</div>
+          <div class="ad-text" id="sidebarAdText">
+            <strong>Instant Invoice</strong> — Create &amp; send professional PDF invoices and estimates in 60 seconds on iOS &amp; Android.
+          </div>
+        </a>
+      </div>
+
+      <!-- Sidebar Footer Legal & Contact Links -->
+      <div class="sidebar-footer">
+        <a href="/errors/" class="sidebar-footer-link">Error Fixes</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/about/" class="sidebar-footer-link" data-tool="about">About</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/privacy/" class="sidebar-footer-link" data-tool="privacy">Privacy</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/terms/" class="sidebar-footer-link" data-tool="terms">Terms</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/contact/" class="sidebar-footer-link" title="Contact DevArmory">Contact</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="workspace">
+      <!-- Top App Bar -->
+      <div class="top-bar">
+        <div class="current-tool-info">
+          <h1 class="current-tool-title" id="activeToolHeading">CIDR /24 vs /16 Subnet Sizing</h1>
+          <span class="privacy-badge">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
+            100% Client-Side
+          </span>
+        </div>
+
+        <div class="top-bar-actions">
+          <a href="/" class="btn-header" data-top-nav="hub" style="text-decoration:none;color:inherit;" title="Browse all 30+ tools">
+            <span>🏠 Hub</span>
+          </a>
+
+          <a href="/cheatsheets/" class="btn-header" data-top-nav="cheatsheets" style="text-decoration:none;color:inherit;" title="Docker, Linux, SQL & Regex Cheatsheets">
+            <span>📘 Cheats</span>
+          </a>
+
+          <button class="btn-header" id="daThemeToggleBtn" title="Toggle Dark / Light Mode">
+            ☀️ Light
+          </button>
+
+          <div class="ad-refresh-pill" id="adRefreshStatus" style="display:none;">
+            <strong id="adImpressionCount">1</strong>
+          </div>
+
+          <button class="btn-header" id="shortcutsBtn" title="Keyboard Shortcuts (?)">
+            <span>⌨️ ?</span>
+          </button>
+
+          <button class="btn-header" id="installPwaBtn" style="display:none;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Install
+          </button>
+
+          <button class="btn-header" id="cycleAdBtn" title="Rotate sponsor banner">
+            <span>🔄</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Leaderboard Ad Unit -->
+      <div class="banner-ad-container">
+        <div class="leaderboard-ad" id="topAdBanner">
+          <div class="ad-sponsor-left">
+            <div class="sponsor-logo" id="adLogo">S4U</div>
+            <div class="sponsor-copy">
+              <h4 id="adTitle">Supply4u Studio — Focused Mobile Apps &amp; Web Tools That Respect Your Time</h4>
+              <p id="adDescription">Explore Instant Invoice, LandlordProof, SlipStash, and SubWire Pro on iOS, Android, and Web.</p>
+            </div>
+          </div>
+          <div>
+            <button class="btn-ad-cta" id="adCtaBtn" data-open-url="https://supply4uapps.com">Explore Apps</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Viewport -->
+      <div class="tool-viewport">
+        <!-- 0. All Tools Home Hub -->
+        
+
+        <!-- 1. JSON Formatter Panel -->
+        
+
+        <!-- 2. Code & Text Diff Tool -->
+        
+
+        <!-- 3. cURL to Code Converter (NEW) -->
+        
+
+        <!-- 4. SQL Formatter & Beautifier (NEW) -->
+        
+
+        <!-- 5. Markdown Studio & Table Builder (NEW) -->
+        
+
+        <!-- 6. Mock Data & Dummy JSON Generator (NEW) -->
+        
+
+        <!-- 7. QR Code & Wi-Fi Sharing Generator (NEW) -->
+        
+
+        <!-- 8. Color & Contrast Studio -->
+        
+
+        <!-- 9. Unix Epoch Timestamp Panel -->
+        
+
+        <!-- 10. Base64 & URL Encoder/Decoder -->
+        
+
+        <!-- 6b. JSON to TypeScript Interface Generator -->
+        
+
+        <!-- 11. Cron Expression Explainer -->
+        
+
+        <!-- 12. JWT Inspector -->
+        
+
+        <!-- 13. UUID & Hash Generator -->
+        
+
+        <!-- 14. Regex Sandbox -->
+        
+
+        <!-- 15. Git Cheat Sheet -->
+        
+
+        <!-- 16. JSON <-> CSV / YAML Converter -->
+        
+
+        <!-- 17. Image Compressor & WebP/PNG Converter -->
+        
+
+        <!-- 18. Password & API Key Generator -->
+        
+
+        <!-- 19. About DevArmory & Contact -->
+        
+
+        <!-- 17. Privacy Policy -->
+        
+
+        <!-- 18. Terms of Service -->
+        
+
+        <!-- 19. CIDR / Subnet IP Calculator -->
+        <div class="tool-panel active" id="panel-cidr">
+          <div class="tool-card">
+            <div class="card-title">CIDR / IPv4 Subnet Calculator</div>
+            <div class="tool-controls-row" style="gap:10px;">
+              <input type="text" class="text-field" id="cidrInput" value="192.168.1.0/24" placeholder="e.g. 10.0.0.0/16 or 192.168.1.0/24" style="max-width:340px;" aria-label="CIDR notation">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-action btn-sm" data-cidr-preset="192.168.1.0/24">/24 LAN</button>
+                <button class="btn-action btn-sm" data-cidr-preset="10.0.0.0/16">/16 VPC</button>
+                <button class="btn-action btn-sm" data-cidr-preset="172.16.0.0/20">/20 Subnet</button>
+                <button class="btn-action btn-sm" data-cidr-preset="192.168.10.4/30">/30 P2P</button>
+              </div>
+            </div>
+            <div class="v2-kv-grid" id="cidrOutput"></div>
+          </div>
+        
+          <div class="seo-article-card">
+            <nav aria-label="Breadcrumb" style="font-size:0.8rem;color:var(--text-dim);margin-bottom:10px;"><a href="/" style="color:var(--accent-cyan);text-decoration:none;">DevArmory</a> &rsaquo; <a href="/cheatsheets/" style="color:var(--accent-cyan);text-decoration:none;">Developer Guides</a> &rsaquo; <span>CIDR /24 vs /16 Subnet Sizing</span></nav>
+            <h2>CIDR /24 vs /16 Subnet Sizing: Key Differences &amp; Best Practices</h2>
+            
+              <p><strong>TL;DR:</strong> A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets).</p>
+              
+          <h3>Side-by-Side Comparison</h3>
+          <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th></th><th>/24</th><th>/16</th></tr></thead><tbody><tr><td>Subnet mask</td><td>255.255.255.0</td><td>255.255.0.0</td></tr><tr><td>Total addresses</td><td>256</td><td>65,536</td></tr><tr><td>Usable hosts</td><td>254</td><td>65,534</td></tr><tr><td>Typical use</td><td>One subnet / LAN</td><td>Whole VPC split into /24s</td></tr></tbody></table></div>
+
+              <h3>When to Use Which</h3>
+              <p>Allocate a /16 to your VPC and carve /24 public and private subnets per availability zone.</p>
+              <div class="faq-grid">
+                <div class="faq-item">
+                  <h4>What is the main difference in CIDR /24 vs /16 Subnet Sizing?</h4>
+                  <p>A /24 holds 254 usable hosts (great for single subnets/LANs). A /16 holds 65,534 hosts (ideal for an entire cloud VPC containing up to 256 /24 subnets).</p>
+                </div>
+                <div class="faq-item">
+                  <h4>Can I test this interactively without sending data to a server?</h4>
+                  <p>Yes! Use the live client-side DevArmory tool right above this guide—everything executes locally in browser memory.</p>
+                </div>
+              </div>
+            
+            
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <h3 style="margin-bottom:10px;">More Developer Comparison Guides</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="/guides/utc-vs-unix-epoch/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">UTC ISO-8601 vs Unix Epoch Timestamps</a><a href="/guides/unix-timestamp-seconds-vs-milliseconds/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">Unix Timestamp: 10-Digit Seconds vs 13-Digit Milliseconds</a><a href="/guides/private-ipv4-ranges-rfc1918/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">RFC 1918 Private IPv4 Ranges Explained</a><a href="/guides/regex-greedy-vs-lazy/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">RegEx Greedy (.*) vs Lazy (.*?) Quantifiers</a><a href="/guides/sql-inner-join-vs-left-join/" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.22);color:var(--accent-cyan);font-size:0.82rem;font-weight:600;text-decoration:none;">SQL INNER JOIN vs LEFT JOIN</a></div>
+          </div>
+          </div>
+</div>
+
+        <!-- 20. Linux Chmod Permissions Calculator -->
+        
+
+        <!-- 21. CSS Gradient & Box-Shadow Generator -->
+        
+
+        <!-- 22. URL Parser & Query String Inspector -->
+        
+
+        <!-- 23. Text Case, Slugify & Line Dedupe Studio -->
+        
+
+        <!-- 24. HTTP Status Code Explorer -->
+        
+
+        <!-- 25. Number Base Converter -->
+        
+
+        <!-- 26. Interactive Developer Cheatsheets -->
+        
+
+        <!-- Developer Desk Gear (Amazon Associates) -->
+        <div style="margin-top:24px;padding:18px;border-radius:14px;background:rgba(255,255,255,0.025);border:1px solid var(--border-subtle);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-emerald);">Recommended Developer Desk Gear</span>
+            <span style="font-size:0.72rem;color:var(--text-dim);">As an Amazon Associate, DevArmory earns from qualifying purchases.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;font-size:0.82rem;">
+            <a href="https://www.amazon.com/s?k=thunderbolt+4+usb+c+docking+station+dual+monitor&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🔌 Thunderbolt / USB-C Dock</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=mechanical+keyboard+wireless+mac+windows+developer&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>⌨️ Mechanical Keyboard</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=4k+usb+c+monitor+programming+27+inch&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🖥️ 4K USB-C Dev Monitor</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=yubikey+5c+nfc+hardware+security+key&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🔐 Hardware Security Key</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=ergonomic+vertical+wireless+mouse+developer&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🖱️ Ergonomic Dev Mouse</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=aluminum+laptop+stand+macbook+pro&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>💻 Aluminum Laptop Stand</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=noise+cancelling+headphones+wireless+coding&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🎧 ANC Focus Headphones</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=nvme+external+ssd+2tb+usb+c&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>💾 Fast USB-C NVMe SSD</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUPPLY4U_ECOSYSTEM_BAR -->
+<div class="s4u-apps s4u-apps-9 no-print" role="navigation" aria-label="Apps from Supply4u Studio" style="--s4u-ink:var(--text-main);--s4u-end:120px">
+  <p class="s4u-apps-title">More from Supply4u Studio</p>
+  <ul class="s4u-apps-list">
+    <li><a class="s4u-app" href="https://supply4uapps.com/instantinvoice/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/instantinvoice.webp?v=3" alt="Instant Invoice icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Instant Invoice</b><small>PDF invoices and estimates</small></span></a></li>
+    <li><a class="s4u-app" href="https://landlordproof.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/landlordproof.webp?v=3" alt="LandlordProof icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>LandlordProof</b><small>Rental condition photos</small></span></a></li>
+    <li><a class="s4u-app" href="https://slipstashapp.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/slipstash.webp?v=3" alt="SlipStash icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>SlipStash</b><small>Receipt and return tracker</small></span></a></li>
+    <li><a class="s4u-app" href="https://subwirepro.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/subwirepro.webp?v=3" alt="SubWire Pro icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>SubWire Pro</b><small>Subwoofer wiring diagrams</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/housewire/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/housewire.webp?v=3" alt="HouseWire icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>HouseWire</b><small>Home wiring guide</small></span></a></li>
+    <li><a class="s4u-app" href="https://serenityai.chat" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/serenity.webp?v=3" alt="Serenity AI icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Serenity AI</b><small>Mood journal and calm</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/wrenchguide/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/wrenchguide.webp?v=3" alt="WrenchGuide icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>WrenchGuide</b><small>Car repair and OBD2 codes</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/dailyverse/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/dailyverse.webp?v=3" alt="Daily Verse icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Daily Verse</b><small>A Bible verse for each day</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/supply4u.webp?v=3" alt="Supply4u Studio icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Supply4u Studio</b><small>See every app and tool</small></span></a></li>
+  </ul>
+  <div class="s4u-channel">
+    <a class="s4u-app" href="https://appreleasebench.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/appreleasebench.webp?v=3" alt="App Release Bench icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>App Release Bench</b><small>Video tutorials for publishing Android and iPhone apps</small></span></a>
+    <a class="s4u-sub" href="https://www.youtube.com/@AppReleaseBench?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to App Release Bench on YouTube"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#c00"/></svg><span>Subscribe</span></a>
+  </div>
+</div>
+<!-- /SUPPLY4U_ECOSYSTEM_BAR -->
+    </div>
+    </main>
+  </div>
+
+  <!-- Raycast / Spotlight Style Command Palette Modal -->
+  <div class="command-palette-backdrop" id="commandPaletteBackdrop">
+    <div class="command-palette-dialog">
+      <div class="palette-input-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--text-dim);">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="palette-search-input" id="paletteSearchInput" placeholder="Type a tool name or action (e.g. curl, sql, markdown, diff)..." autocomplete="off" aria-label="Search DevArmory tools">
+        <span style="font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono), monospace;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;">ESC to close</span>
+      </div>
+
+      <div class="palette-results-list" id="paletteResultsList"></div>
+
+      <div class="palette-footer">
+        <span>Use <strong>↑</strong> <strong>↓</strong> to navigate</span>
+        <span>Press <strong>Enter</strong> to open tool</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal (?) -->
+  <div class="command-palette-backdrop" id="shortcutsModalBackdrop">
+    <div class="command-palette-dialog" style="max-width:480px;padding:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="color:#fff;font-size:1.15rem;">Keyboard Shortcuts</h3>
+        <button id="closeShortcutsBtn" style="background:none;border:none;color:var(--text-dim);font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Open Command Palette</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">⌘K / Ctrl+K</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Execute / Format Tool</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">⌘Enter / Ctrl+Enter</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Show Shortcuts Guide</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">?</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+          <span>Close Active Modal</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">Escape</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" style="color:var(--accent-emerald);">
+      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+    </svg>
+    <span id="toastMsg">Copied to clipboard!</span>
+  </div>
+
+  <script src="/qr-code.js"></script>
+  <script src="/app.js?v=3.7"></script>
+  <script src="/tools-v2.js?v=2.5"></script>
+</body>
+</html>

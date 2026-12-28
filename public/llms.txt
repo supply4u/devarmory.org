@@ -1,0 +1,21 @@
+# DevArmory
+> 100% client-side, offline-ready developer utility suite built by Jarrod Avery (Supply4u Studio). Zero server uploads, zero clipboard tracking, instant Cmd+K palette.
+
+## Core Tools & Converters
+- [All Tools Hub](https://devarmory.org/)
+- [JSON Formatter & Validator](https://devarmory.org/json-formatter/)
+- [JSON to TypeScript](https://devarmory.org/json-to-typescript/) & [JSON to Zod Schema](https://devarmory.org/json-to-zod/)
+- [YAML to JSON](https://devarmory.org/yaml-to-json/), [JSON to YAML](https://devarmory.org/json-to-yaml/) & [JSON ↔ CSV Converter](https://devarmory.org/json-csv-converter/)
+- [Code & Text Diff Checker](https://devarmory.org/diff-checker/)
+- [cURL to Code](https://devarmory.org/curl-to-code/) ([Python](https://devarmory.org/curl-to-python/), [Fetch](https://devarmory.org/curl-to-fetch/), [Axios](https://devarmory.org/curl-to-axios/), [Go](https://devarmory.org/curl-to-go/), [Rust](https://devarmory.org/curl-to-rust/), [PHP](https://devarmory.org/curl-to-php/))
+- [SQL Formatter](https://devarmory.org/sql-formatter/)
+- [JWT Token Inspector](https://devarmory.org/jwt-inspector/)
+- [Locked JWT & JSON Tools](https://devarmory.org/locked/): same tools on one page whose Content-Security-Policy blocks outgoing connections
+- [Cron Expression Explainer](https://devarmory.org/cron-explainer/) (40+ pre-loaded schedule guides)
+- [Linux chmod Calculator](https://devarmory.org/chmod-calculator/) (24+ octal mode guides)
+- [RegEx Sandbox & Pattern Library](https://devarmory.org/regex-tester/) (30+ copy-ready patterns)
+- [HTTP Status Code Explorer](https://devarmory.org/http-status-codes/) (45+ status code debugging guides)
+- [CIDR / Subnet Calculator](https://devarmory.org/cidr-calculator/), [Base64 & URL Encoder](https://devarmory.org/base64-encoder/), [Base64URL Encoder](https://devarmory.org/base64url-encoder/), [Epoch Converter](https://devarmory.org/epoch-converter/), [UUID & Hash Generator](https://devarmory.org/uuid-hash-generator/), [Password & API Key Generator](https://devarmory.org/password-generator/), [Image Compressor](https://devarmory.org/image-compressor/), [Color & WCAG Contrast Studio](https://devarmory.org/color-contrast-checker/), [Developer Cheatsheets](https://devarmory.org/cheatsheets/).
+
+## Sitemap
+- https://devarmory.org/sitemap.xml (163 URLs, updated 2026-12-22)

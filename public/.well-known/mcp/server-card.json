@@ -1,0 +1,14 @@
+{
+  "name": "devarmory",
+  "title": "DevArmory Browser Developer Tools",
+  "version": "2.0.0",
+  "description": "30+ client-side developer utilities running 100% in the browser with zero server uploads.",
+  "homepage": "https://devarmory.org/",
+  "endpoint": "https://devarmory.org/",
+  "transport": "webmcp",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  }
+}

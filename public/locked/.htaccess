@@ -1,0 +1,6 @@
+# Made by locked-page/build.mjs. Upload together with index.html.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-73KlnFGC34QG4/aYnYDWp4X2CbhmdR6qCnktg79i8SQ='; style-src 'sha256-Sz1nk/ih/4nhWtIWDeoFhc6vYBasqMuadW+1MST6ESY='; worker-src blob:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Frame-Options "DENY"
+</IfModule>

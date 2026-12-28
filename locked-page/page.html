@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="{{META_CSP}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Locked JWT Decoder &amp; JSON Tools, No Connections Allowed | DevArmory</title>
+  <meta name="description" content="Decode a JWT or format JSON on a page your browser stops from connecting out. A strict Content-Security-Policy blocks requests, and you can check it yourself.">
+  <link rel="canonical" href="https://devarmory.org/locked/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevArmory">
+  <meta property="og:title" content="Locked JWT Decoder &amp; JSON Tools | DevArmory">
+  <meta property="og:description" content="JWT and JSON tools on a page your browser stops from connecting out. Check it yourself in DevTools.">
+  <meta property="og:url" content="https://devarmory.org/locked/">
+  <meta property="og:image" content="https://devarmory.org/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ICON}}">
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <a class="btn-header" href="/">🏠 Home</a>
+      <h1>Locked JWT &amp; JSON Tools</h1>
+      <span class="badge">Connections blocked</span>
+    </div>
+    <button class="btn-header" id="theme" type="button">☀️ Light</button>
+  </header>
+
+  <main>
+    <p class="note">For live tokens and private payloads. Your browser blocks this page from making requests, and nothing you paste is saved. <a href="#check">Check it yourself</a></p>
+
+    <div class="tabs" role="tablist" aria-label="Tool">
+      <button class="btn-action" type="button" role="tab" id="tabJwt" aria-controls="panelJwt" aria-selected="true">JWT decoder</button>
+      <button class="btn-action" type="button" role="tab" id="tabJson" aria-controls="panelJson" aria-selected="false" tabindex="-1">JSON tools</button>
+    </div>
+
+    <section class="panel" id="panelJwt" role="tabpanel" aria-labelledby="tabJwt">
+      <div class="card">
+        <label class="card-title" for="jwtInput">Paste a JSON Web Token</label>
+        <textarea id="jwtInput" placeholder="Paste eyJhbGciOi..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false"></textarea>
+        <p class="note" id="jwtInputNote" hidden></p>
+        <div class="row spread">
+          <span class="status" id="jwtStatus" role="status">Ready</span>
+          <div class="row">
+            <button class="btn-action" type="button" id="jwtSample">Load sample</button>
+            <button class="btn-action" type="button" id="jwtOpen">Open file</button>
+            <button class="btn-action" type="button" id="jwtClear">Clear</button>
+            <input type="file" id="jwtFile" hidden>
+          </div>
+        </div>
+        <p class="note" id="jwtTimes"></p>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <div class="box-head"><span>Header</span><button class="btn-action" type="button" data-copy="jwtHeader" aria-label="Copy header">Copy</button></div>
+          <textarea id="jwtHeader" readonly spellcheck="false" autocomplete="off" aria-label="Decoded header"></textarea>
+          <p class="note" id="jwtHeaderNote" hidden></p>
+        </div>
+        <div class="box">
+          <div class="box-head payload"><span>Payload</span><button class="btn-action" type="button" data-copy="jwtPayload" aria-label="Copy payload">Copy</button></div>
+          <textarea id="jwtPayload" readonly spellcheck="false" autocomplete="off" aria-label="Decoded payload"></textarea>
+          <p class="note" id="jwtPayloadNote" hidden></p>
+        </div>
+      </div>
+      <p class="note">This reads the token. It does not check the signature, so never treat a decoded token as proof that it is genuine.</p>
+    </section>
+
+    <section class="panel" id="panelJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+      <div class="card">
+        <label class="card-title" for="jsonInput">Paste JSON</label>
+        <textarea id="jsonInput" placeholder="Paste JSON or drop a file here..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false"></textarea>
+        <p class="note" id="jsonInputNote" hidden></p>
+        <div class="row spread">
+          <div class="row">
+            <label class="note" for="jsonMode">Turn into</label>
+            <select id="jsonMode" autocomplete="off">
+              <option value="format">Formatted JSON</option>
+              <option value="minify">Minified JSON</option>
+              <option value="ts">TypeScript</option>
+              <option value="zod">Zod schema</option>
+            </select>
+            <span class="status" id="jsonStatus" role="status">Ready</span>
+          </div>
+          <div class="row">
+            <button class="btn-action" type="button" id="jsonSample">Load sample</button>
+            <button class="btn-action" type="button" id="jsonOpen">Open file</button>
+            <button class="btn-action" type="button" id="jsonClear">Clear</button>
+            <input type="file" id="jsonFile" hidden>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-head output"><span>Result</span><button class="btn-action" type="button" data-copy="jsonOutput" aria-label="Copy result">Copy</button></div>
+        <textarea id="jsonOutput" readonly spellcheck="false" autocomplete="off" aria-label="Result"></textarea>
+        <p class="note" id="jsonOutputNote" hidden></p>
+      </div>
+    </section>
+
+    <section class="card about" id="check">
+      <h2>Don't take our word for it</h2>
+      <p>This button makes the page try to connect out four ways. Your browser should refuse every one. No pasted text is used in the test.</p>
+      <div class="row"><button class="btn-action" type="button" id="lockTest">Try to connect out</button></div>
+      <ul id="lockResults" aria-live="polite"></ul>
+      <h3>Check it in DevTools</h3>
+      <ol>
+        <li>Open DevTools, choose the Network tab and reload this page.</li>
+        <li>Click <code>locked/</code> and find <code>Content-Security-Policy</code> in the response headers.</li>
+        <li>Paste something and watch the list. No new requests should appear.</li>
+      </ol>
+      <p>This is the rule your browser enforces:</p>
+      <pre>{{SHOWN_CSP}}</pre>
+      <h3>What it does</h3>
+      <ul>
+        <li><strong>One file.</strong> The code is inside the page. The only script allowed to run is the one that matches the fingerprint in the rule above.</li>
+        <li><strong>Blocked connections.</strong> Fetch, XHR, WebSocket, beacons, outside images and form submissions are all refused.</li>
+        <li><strong>Nothing saved.</strong> Your text stays in this tab's memory. Clear it or close the tab and it is gone.</li>
+        <li><strong>Quick with big files.</strong> Parsing runs in a Web Worker, away from the part of the page you click on.</li>
+      </ul>
+      <h3>What it can't do</h3>
+      <p>A page can't protect you from browser extensions that are allowed to read what you type, or from other software on your computer. Loading the page is also a normal visit to our web server. For a production token, the safest habit is still to use one that has expired or been revoked.</p>
+    </section>
+
+    <footer>
+      <span>DevArmory by <a href="https://supply4uapps.com">Supply4u Studio</a></span>
+      <a href="/">All tools</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

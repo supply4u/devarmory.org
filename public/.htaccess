@@ -1,0 +1,242 @@
+# DevArmory Apache / LiteSpeed Server Optimization
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Serve one HTTPS hostname for every page.
+  RewriteCond %{HTTP_HOST} ^www\.devarmory\.org$ [NC]
+  RewriteRule ^(.*)$ https://devarmory.org/$1 [R=301,L,NE]
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://devarmory.org/$1 [R=301,L,NE]
+  # Serve Markdown/plain-text summary when an AI agent requests text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ /llms.txt [L,T=text/markdown]
+</IfModule>
+<IfModule mod_headers.c>
+  Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+</IfModule>
+
+# BEGIN DA-MERGED-PAGES
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^cron\-explainer/every\-minute/?$ /cron-explainer/minute-intervals/#every-minute [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-2\-minutes/?$ /cron-explainer/minute-intervals/#every-2-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-5\-minutes/?$ /cron-explainer/minute-intervals/#every-5-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-10\-minutes/?$ /cron-explainer/minute-intervals/#every-10-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-15\-minutes/?$ /cron-explainer/minute-intervals/#every-15-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-20\-minutes/?$ /cron-explainer/minute-intervals/#every-20-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-30\-minutes/?$ /cron-explainer/minute-intervals/#every-30-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-weekday\-every\-15\-minutes/?$ /cron-explainer/minute-intervals/#every-weekday-every-15-minutes [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-hour/?$ /cron-explainer/hourly-intervals/#every-hour [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/weekdays\-every\-hour/?$ /cron-explainer/hourly-intervals/#weekdays-every-hour [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-2\-hours/?$ /cron-explainer/hourly-intervals/#every-2-hours [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-3\-hours/?$ /cron-explainer/hourly-intervals/#every-3-hours [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-4\-hours/?$ /cron-explainer/hourly-intervals/#every-4-hours [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-6\-hours/?$ /cron-explainer/hourly-intervals/#every-6-hours [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-12\-hours/?$ /cron-explainer/hourly-intervals/#every-12-hours [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/twice\-a\-day/?$ /cron-explainer/hourly-intervals/#twice-a-day [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-midnight/?$ /cron-explainer/daily-schedules/#every-day-at-midnight [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-1am/?$ /cron-explainer/daily-schedules/#every-day-at-1am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-2am/?$ /cron-explainer/daily-schedules/#every-day-at-2am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-3am/?$ /cron-explainer/daily-schedules/#every-day-at-3am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-6am/?$ /cron-explainer/daily-schedules/#every-day-at-6am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-8am/?$ /cron-explainer/daily-schedules/#every-day-at-8am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-9am/?$ /cron-explainer/daily-schedules/#every-day-at-9am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-noon/?$ /cron-explainer/daily-schedules/#every-day-at-noon [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-5pm/?$ /cron-explainer/daily-schedules/#every-day-at-5pm [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-6pm/?$ /cron-explainer/daily-schedules/#every-day-at-6pm [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-day\-at\-11pm/?$ /cron-explainer/daily-schedules/#every-day-at-11pm [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/weekdays\-at\-8am/?$ /cron-explainer/weekly-and-weekday-schedules/#weekdays-at-8am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/weekdays\-at\-9am/?$ /cron-explainer/weekly-and-weekday-schedules/#weekdays-at-9am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/weekdays\-at\-5pm/?$ /cron-explainer/weekly-and-weekday-schedules/#weekdays-at-5pm [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-monday\-at\-8am/?$ /cron-explainer/weekly-and-weekday-schedules/#every-monday-at-8am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-monday\-at\-9am/?$ /cron-explainer/weekly-and-weekday-schedules/#every-monday-at-9am [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-friday\-at\-5pm/?$ /cron-explainer/weekly-and-weekday-schedules/#every-friday-at-5pm [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-sunday\-at\-midnight/?$ /cron-explainer/weekly-and-weekday-schedules/#every-sunday-at-midnight [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/weekends\-at\-midnight/?$ /cron-explainer/weekly-and-weekday-schedules/#weekends-at-midnight [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/first\-day\-of\-month/?$ /cron-explainer/monthly-and-yearly-schedules/#first-day-of-month [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/15th\-of\-every\-month/?$ /cron-explainer/monthly-and-yearly-schedules/#15th-of-every-month [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-quarter/?$ /cron-explainer/monthly-and-yearly-schedules/#every-quarter [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/every\-6\-months/?$ /cron-explainer/monthly-and-yearly-schedules/#every-6-months [R=301,L,NE,NC]
+  RewriteRule ^cron\-explainer/once\-a\-year/?$ /cron-explainer/monthly-and-yearly-schedules/#once-a-year [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/email\-validation/?$ /regex-tester/contact-and-identity-patterns/#email-validation [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/phone\-number\-us/?$ /regex-tester/contact-and-identity-patterns/#phone-number-us [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/us\-zip\-code/?$ /regex-tester/contact-and-identity-patterns/#us-zip-code [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/username\-alphanumeric/?$ /regex-tester/contact-and-identity-patterns/#username-alphanumeric [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/mention\-handle/?$ /regex-tester/contact-and-identity-patterns/#mention-handle [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/hashtag\-extractor/?$ /regex-tester/contact-and-identity-patterns/#hashtag-extractor [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/social\-security\-number\-format/?$ /regex-tester/contact-and-identity-patterns/#social-security-number-format [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/credit\-card\-number/?$ /regex-tester/contact-and-identity-patterns/#credit-card-number [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/url\-matching/?$ /regex-tester/web-and-network-patterns/#url-matching [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/slug\-url\-friendly/?$ /regex-tester/web-and-network-patterns/#slug-url-friendly [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/youtube\-video\-id/?$ /regex-tester/web-and-network-patterns/#youtube-video-id [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/markdown\-link/?$ /regex-tester/web-and-network-patterns/#markdown-link [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/html\-tag/?$ /regex-tester/web-and-network-patterns/#html-tag [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/file\-extension/?$ /regex-tester/web-and-network-patterns/#file-extension [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/ipv4\-address/?$ /regex-tester/web-and-network-patterns/#ipv4-address [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/ipv6\-address/?$ /regex-tester/web-and-network-patterns/#ipv6-address [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/mac\-address/?$ /regex-tester/web-and-network-patterns/#mac-address [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/digits\-only/?$ /regex-tester/numbers-dates-and-ids/#digits-only [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/floating\-point\-number/?$ /regex-tester/numbers-dates-and-ids/#floating-point-number [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/currency\-usd/?$ /regex-tester/numbers-dates-and-ids/#currency-usd [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/iso\-date\-yyyy\-mm\-dd/?$ /regex-tester/numbers-dates-and-ids/#iso-date-yyyy-mm-dd [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/us\-date\-mm\-dd\-yyyy/?$ /regex-tester/numbers-dates-and-ids/#us-date-mm-dd-yyyy [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/time\-24\-hour/?$ /regex-tester/numbers-dates-and-ids/#time-24-hour [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/uuid\-v4/?$ /regex-tester/numbers-dates-and-ids/#uuid-v4 [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/semver\-version/?$ /regex-tester/numbers-dates-and-ids/#semver-version [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/hex\-color\-code/?$ /regex-tester/numbers-dates-and-ids/#hex-color-code [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/strong\-password/?$ /regex-tester/security-and-text-cleanup/#strong-password [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/jwt\-token/?$ /regex-tester/security-and-text-cleanup/#jwt-token [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/base64\-string/?$ /regex-tester/security-and-text-cleanup/#base64-string [R=301,L,NE,NC]
+  RewriteRule ^regex\-tester/whitespace\-trim/?$ /regex-tester/security-and-text-cleanup/#whitespace-trim [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/600/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-600 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/400/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-400 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/440/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-440 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/444/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-444 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/500/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-500 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/550/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-550 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/555/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-555 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/000/?$ /chmod-calculator/private-and-read-only-permissions/#chmod-000 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/644/?$ /chmod-calculator/shared-file-permissions/#chmod-644 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/640/?$ /chmod-calculator/shared-file-permissions/#chmod-640 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/660/?$ /chmod-calculator/shared-file-permissions/#chmod-660 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/664/?$ /chmod-calculator/shared-file-permissions/#chmod-664 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/666/?$ /chmod-calculator/shared-file-permissions/#chmod-666 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/622/?$ /chmod-calculator/shared-file-permissions/#chmod-622 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/642/?$ /chmod-calculator/shared-file-permissions/#chmod-642 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/655/?$ /chmod-calculator/shared-file-permissions/#chmod-655 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/755/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-755 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/750/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-750 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/700/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-700 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/775/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-775 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/777/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-777 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/744/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-744 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/751/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-751 [R=301,L,NE,NC]
+  RewriteRule ^chmod\-calculator/711/?$ /chmod-calculator/directory-and-executable-permissions/#chmod-711 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-0/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-0 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-1/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-1 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-2/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-2 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-3/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-3 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-4/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-4 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-5/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-5 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-6/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-6 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-7/?$ /cidr-calculator/routing-blocks-slash-0-to-7/#slash-7 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-8/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-8 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-9/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-9 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-10/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-10 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-11/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-11 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-12/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-12 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-13/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-13 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-14/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-14 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-15/?$ /cidr-calculator/large-networks-slash-8-to-15/#slash-15 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-16/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-16 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-17/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-17 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-18/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-18 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-19/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-19 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-20/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-20 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-21/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-21 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-22/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-22 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-23/?$ /cidr-calculator/vpc-and-campus-slash-16-to-23/#slash-23 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-24/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-24 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-25/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-25 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-26/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-26 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-27/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-27 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-28/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-28 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-29/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-29 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-30/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-30 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-31/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-31 [R=301,L,NE,NC]
+  RewriteRule ^cidr\-calculator/slash\-32/?$ /cidr-calculator/lan-and-small-subnets-slash-24-to-32/#slash-32 [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/100\-continue/?$ /http-status-codes/1xx-informational/#100-continue [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/101\-switching\-protocols/?$ /http-status-codes/1xx-informational/#101-switching-protocols [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/102\-processing/?$ /http-status-codes/1xx-informational/#102-processing [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/103\-early\-hints/?$ /http-status-codes/1xx-informational/#103-early-hints [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/200\-ok/?$ /http-status-codes/2xx-success/#200-ok [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/201\-created/?$ /http-status-codes/2xx-success/#201-created [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/202\-accepted/?$ /http-status-codes/2xx-success/#202-accepted [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/204\-no\-content/?$ /http-status-codes/2xx-success/#204-no-content [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/206\-partial\-content/?$ /http-status-codes/2xx-success/#206-partial-content [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/301\-moved\-permanently/?$ /http-status-codes/3xx-redirects/#301-moved-permanently [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/302\-found/?$ /http-status-codes/3xx-redirects/#302-found [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/303\-see\-other/?$ /http-status-codes/3xx-redirects/#303-see-other [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/304\-not\-modified/?$ /http-status-codes/3xx-redirects/#304-not-modified [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/307\-temporary\-redirect/?$ /http-status-codes/3xx-redirects/#307-temporary-redirect [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/308\-permanent\-redirect/?$ /http-status-codes/3xx-redirects/#308-permanent-redirect [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/400\-bad\-request/?$ /http-status-codes/4xx-common-client-errors/#400-bad-request [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/401\-unauthorized/?$ /http-status-codes/4xx-common-client-errors/#401-unauthorized [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/403\-forbidden/?$ /http-status-codes/4xx-common-client-errors/#403-forbidden [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/404\-not\-found/?$ /http-status-codes/4xx-common-client-errors/#404-not-found [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/405\-method\-not\-allowed/?$ /http-status-codes/4xx-common-client-errors/#405-method-not-allowed [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/408\-request\-timeout/?$ /http-status-codes/4xx-common-client-errors/#408-request-timeout [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/409\-conflict/?$ /http-status-codes/4xx-common-client-errors/#409-conflict [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/410\-gone/?$ /http-status-codes/4xx-common-client-errors/#410-gone [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/422\-unprocessable\-entity/?$ /http-status-codes/4xx-common-client-errors/#422-unprocessable-entity [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/429\-too\-many\-requests/?$ /http-status-codes/4xx-common-client-errors/#429-too-many-requests [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/402\-payment\-required/?$ /http-status-codes/4xx-less-common-client-errors/#402-payment-required [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/406\-not\-acceptable/?$ /http-status-codes/4xx-less-common-client-errors/#406-not-acceptable [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/413\-payload\-too\-large/?$ /http-status-codes/4xx-less-common-client-errors/#413-payload-too-large [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/414\-uri\-too\-long/?$ /http-status-codes/4xx-less-common-client-errors/#414-uri-too-long [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/415\-unsupported\-media\-type/?$ /http-status-codes/4xx-less-common-client-errors/#415-unsupported-media-type [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/418\-im\-a\-teapot/?$ /http-status-codes/4xx-less-common-client-errors/#418-im-a-teapot [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/425\-too\-early/?$ /http-status-codes/4xx-less-common-client-errors/#425-too-early [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/426\-upgrade\-required/?$ /http-status-codes/4xx-less-common-client-errors/#426-upgrade-required [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/428\-precondition\-required/?$ /http-status-codes/4xx-less-common-client-errors/#428-precondition-required [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/431\-request\-header\-fields\-too\-large/?$ /http-status-codes/4xx-less-common-client-errors/#431-request-header-fields-too-large [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/451\-unavailable\-for\-legal\-reasons/?$ /http-status-codes/4xx-less-common-client-errors/#451-unavailable-for-legal-reasons [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/500\-internal\-server\-error/?$ /http-status-codes/5xx-server-errors/#500-internal-server-error [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/501\-not\-implemented/?$ /http-status-codes/5xx-server-errors/#501-not-implemented [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/502\-bad\-gateway/?$ /http-status-codes/5xx-server-errors/#502-bad-gateway [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/503\-service\-unavailable/?$ /http-status-codes/5xx-server-errors/#503-service-unavailable [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/504\-gateway\-timeout/?$ /http-status-codes/5xx-server-errors/#504-gateway-timeout [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/505\-http\-version\-not\-supported/?$ /http-status-codes/5xx-server-errors/#505-http-version-not-supported [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/507\-insufficient\-storage/?$ /http-status-codes/5xx-server-errors/#507-insufficient-storage [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/508\-loop\-detected/?$ /http-status-codes/5xx-server-errors/#508-loop-detected [R=301,L,NE,NC]
+  RewriteRule ^http\-status\-codes/511\-network\-authentication\-required/?$ /http-status-codes/5xx-server-errors/#511-network-authentication-required [R=301,L,NE,NC]
+  RewriteRule ^errors/cors\-policy\-blocked\-no\-access\-control\-allow\-origin/?$ /errors/cors-no-access-control-allow-origin-header/ [R=301,L,NE,NC]
+  RewriteRule ^errors/docker\-permission\-denied\-var\-run\-docker\-sock/?$ /errors/docker-permission-denied-docker-sock/ [R=301,L,NE,NC]
+  RewriteRule ^errors/node\-heap\-out\-of\-memory/?$ /errors/javascript-heap-out-of-memory/ [R=301,L,NE,NC]
+  RewriteRule ^errors/pip\-externally\-managed\-environment/?$ /errors/pip-error-externally-managed-environment/ [R=301,L,NE,NC]
+</IfModule>
+# END DA-MERGED-PAGES
+
+# Enable GZIP Compression for Fast Load Speeds
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Hardened HTTP Security Headers (A+ Security Score)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# BEGIN Static Asset Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|mjs|png|jpg|jpeg|webp|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(woff|woff2|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+# END Static Asset Caching
+
+# Never show raw folder listings
+Options -Indexes

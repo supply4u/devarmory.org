@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Developer Tools in Your Browser | DevArmory</title>
+  <meta name="description" content="Format JSON, compare code, convert cURL to JavaScript or Python, and generate TypeScript types. Free developer tools that process input in your browser.">
+  <meta name="google-adsense-account" content="ca-pub-5958114804850433">
+  <link rel="canonical" href="https://devarmory.org/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="DevArmory LLM Summary">
+  <!-- S4U_LANG -->
+  <link rel="alternate" hreflang="en" href="https://devarmory.org/">
+  <link rel="alternate" hreflang="es" href="https://devarmory.org/es/">
+  <link rel="alternate" hreflang="x-default" href="https://devarmory.org/">
+  <!-- /S4U_LANG -->
+  <!-- Open Graph & Social Preview Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevArmory">
+  <meta property="og:title" content="Free Developer Tools in Your Browser | DevArmory">
+  <meta property="og:description" content="Format JSON, compare code, convert cURL to JavaScript or Python, and generate TypeScript types. Free developer tools that process input in your browser.">
+  <meta property="og:url" content="https://devarmory.org/">
+  <meta property="og:image" content="https://devarmory.org/og-banner.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Developer Tools in Your Browser | DevArmory">
+  <meta name="twitter:description" content="Format JSON, compare code, convert cURL to JavaScript or Python, and generate TypeScript types. Free developer tools that process input in your browser.">
+  <meta name="twitter:image" content="https://devarmory.org/og-banner.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css?v=2.20">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script src="/consent.js?v=1.2" defer></script>
+  <!-- Google AdSense Official Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5958114804850433" crossorigin="anonymous"></script>
+  <script src="/adsense-slots.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://supply4uapps.com/#organization",
+        "name": "Supply4u Studio",
+        "url": "https://supply4uapps.com/",
+        "logo": "https://devarmory.org/icon-192.png",
+        "email": "info@supply4uapps.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@supply4uapps.com",
+          "contactType": "customer support"
+        },
+        "sameAs": [
+          "https://supply4uapps.com/",
+          "https://appreleasebench.com/",
+          "https://www.youtube.com/@AppReleaseBench"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "DevArmory",
+        "url": "https://devarmory.org/",
+        "operatingSystem": "All",
+        "applicationCategory": "DeveloperApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://supply4uapps.com/#organization"
+        },
+        "description": "30+ offline, privacy-first developer utilities running 100% in your browser with zero server uploads."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does DevArmory upload my JSON, JWT, or code to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every DevArmory formatter, converter, and decoder runs 100% locally in your browser memory with zero server uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use DevArmory offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After your first visit, DevArmory works offline and can be installed as a Progressive Web App from your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is DevArmory free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All 30+ browser developer tools and cheatsheets are free to use with no account or sign-up required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="/s4u-apps/apps.css?v=3">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand" id="brandLink" title="DevArmory Home Hub">
+          <div class="brand-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">DevArmory</span>
+          </div>
+        </a>
+        <span class="version-pill">v2.0</span>
+      </div>
+
+      <!-- Quick Search Filter / Command Palette Trigger -->
+      <div class="search-box" id="searchBoxTrigger" title="Press ⌘K or Ctrl+K to open Command Palette">
+        <svg class="search-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" id="toolSearch" readonly placeholder="Quick search (⌘K)..." aria-label="Quick search tools">
+        <span class="kbd-shortcut">⌘K</span>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Pinned Section -->
+        <div id="pinnedSection" style="display:none;">
+          <div class="nav-group-title">★ Pinned Favorites</div>
+          <div id="pinnedItemsList"></div>
+        </div>
+
+        <div>
+          <a href="/" class="nav-item active" data-tool="hub" style="text-decoration:none;color:inherit;margin-bottom:6px;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>All Tools Hub</span>
+            </div>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Code & Formatters</div>
+          <a href="/json-formatter/" class="nav-item" data-tool="json" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>JSON Formatter</span>
+            </div>
+            <span class="star-btn" data-tool="json" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/diff-checker/" class="nav-item" data-tool="diff" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Code & Text Diff</span>
+            </div>
+            <span class="star-btn" data-tool="diff" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/curl-to-code/" class="nav-item" data-tool="curl" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>cURL to Code</span>
+            </div>
+            <span class="star-btn" data-tool="curl" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/sql-formatter/" class="nav-item" data-tool="sql" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              <span>SQL Formatter</span>
+            </div>
+            <span class="star-btn" data-tool="sql" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/markdown-studio/" class="nav-item" data-tool="markdown" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+              <span>Markdown Studio</span>
+            </div>
+            <span class="star-btn" data-tool="markdown" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/base64-encoder/" class="nav-item" data-tool="base64" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>Base64 & URL</span>
+            </div>
+            <span class="star-btn" data-tool="base64" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/json-to-typescript/" class="nav-item" data-tool="ts" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>JSON to TypeScript</span>
+            </div>
+            <span class="star-btn" data-tool="ts" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/json-csv-converter/" class="nav-item" data-tool="csv" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>JSON ↔ CSV / YAML</span>
+            </div>
+            <span class="star-btn" data-tool="csv" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/text-case-converter/" class="nav-item" data-tool="textcase" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+              <span>Text Case &amp; Slugify</span>
+            </div>
+            <span class="star-btn" data-tool="textcase" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Data & Design</div>
+          <a href="/css-generator/" class="nav-item" data-tool="cssgen" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+              <span>CSS Gradient &amp; Shadow</span>
+            </div>
+            <span class="star-btn" data-tool="cssgen" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/number-base-converter/" class="nav-item" data-tool="numbase" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>Number Base Conv</span>
+            </div>
+            <span class="star-btn" data-tool="numbase" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/mock-data-generator/" class="nav-item" data-tool="mock" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <span>Mock Data Gen</span>
+            </div>
+            <span class="star-btn" data-tool="mock" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/color-contrast-checker/" class="nav-item" data-tool="colors" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4 8 8 0 0116 0 4 4 0 01-4 4 4 4 0 01-4-4 4 4 0 00-4-4"/></svg>
+              <span>Color & Contrast</span>
+            </div>
+            <span class="star-btn" data-tool="colors" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/epoch-converter/" class="nav-item" data-tool="epoch" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Unix Timestamp</span>
+            </div>
+            <span class="star-btn" data-tool="epoch" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cron-explainer/" class="nav-item" data-tool="cron" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Cron Explainer</span>
+            </div>
+            <span class="star-btn" data-tool="cron" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/image-compressor/" class="nav-item" data-tool="img" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Image Compressor</span>
+            </div>
+            <span class="star-btn" data-tool="img" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">Security & Network</div>
+          <a href="/jwt-inspector/" class="nav-item" data-tool="jwt" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>JWT Inspector</span>
+            </div>
+            <span class="star-btn" data-tool="jwt" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/uuid-hash-generator/" class="nav-item" data-tool="hash" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span>UUID & Hash Gen</span>
+            </div>
+            <span class="star-btn" data-tool="hash" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/qr-code-generator/" class="nav-item" data-tool="qr" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>QR & Wi-Fi Share</span>
+            </div>
+            <span class="star-btn" data-tool="qr" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/password-generator/" class="nav-item" data-tool="pass" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>Password & Key Gen</span>
+            </div>
+            <span class="star-btn" data-tool="pass" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cidr-calculator/" class="nav-item" data-tool="cidr" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+              <span>CIDR / Subnet Calc</span>
+            </div>
+            <span class="star-btn" data-tool="cidr" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/url-parser/" class="nav-item" data-tool="urlparse" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              <span>URL &amp; Query Parser</span>
+            </div>
+            <span class="star-btn" data-tool="urlparse" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/http-status-codes/" class="nav-item" data-tool="httpstatus" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+              <span>HTTP Status Codes</span>
+            </div>
+            <span class="star-btn" data-tool="httpstatus" title="Pin favorite">★</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="nav-group-title">DevOps & Cheats</div>
+          <a href="/chmod-calculator/" class="nav-item" data-tool="chmod" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span>Chmod Calculator</span>
+            </div>
+            <span class="star-btn" data-tool="chmod" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/cheatsheets/" class="nav-item" data-tool="cheatsheets" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Dev Cheatsheets</span>
+            </div>
+            <span class="star-btn" data-tool="cheatsheets" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/regex-tester/" class="nav-item" data-tool="regex" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span>Regex Sandbox</span>
+            </div>
+            <span class="star-btn" data-tool="regex" title="Pin favorite">★</span>
+          </a>
+
+          <a href="/git-cheat-sheet/" class="nav-item" data-tool="git" style="text-decoration:none;color:inherit;">
+            <div class="nav-item-left">
+              <svg class="tool-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+              <span>Git Cheat Sheet</span>
+            </div>
+            <span class="star-btn" data-tool="git" title="Pin favorite">★</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Native Tech Ad Unit -->
+      <div class="sidebar-ad-card" id="sidebarAd">
+        <div class="ad-badge">
+          <span>Supply4u Studio</span>
+          <span style="opacity:0.6;">Featured App</span>
+        </div>
+        <a href="https://supply4uapps.com/instantinvoice" target="_blank" rel="noopener" class="ad-content" id="sidebarAdLink">
+          <div class="ad-thumb" id="sidebarAdThumb">📄</div>
+          <div class="ad-text" id="sidebarAdText">
+            <strong>Instant Invoice</strong> — Create &amp; send professional PDF invoices and estimates in 60 seconds on iOS &amp; Android.
+          </div>
+        </a>
+      </div>
+
+      <!-- Sidebar Footer Legal & Contact Links -->
+      <div class="sidebar-footer">
+        <a href="/errors/" class="sidebar-footer-link">Error Fixes</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/about/" class="sidebar-footer-link" data-tool="about">About</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/privacy/" class="sidebar-footer-link" data-tool="privacy">Privacy</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/terms/" class="sidebar-footer-link" data-tool="terms">Terms</a>
+        <span style="color:var(--border-subtle);">&bull;</span>
+        <a href="/contact/" class="sidebar-footer-link" title="Contact DevArmory">Contact</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="workspace">
+      <!-- Top App Bar -->
+      <div class="top-bar">
+        <div class="current-tool-info">
+          <button type="button" id="daDrawerBtn" class="btn-header da-float-btn" title="Open Tools Menu"><span>☰ Tools</span></button>
+          <a href="/" id="daTopHomeBtn" class="btn-header da-float-btn da-home-pill" title="Back to Main Screen"><span>🏠 Home</span></a>
+          <h1 class="current-tool-title" id="activeToolHeading">Free Developer Tools</h1>
+          <span class="privacy-badge">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
+            100% Client-Side
+          </span>
+        </div>
+
+        <div class="top-bar-actions">
+          <button type="button" id="daShareStateBtn" class="btn-header da-float-btn" title="Copy shareable link with current tool input"><span>🔗 Share</span></button>
+          <a href="/" class="btn-header" data-top-nav="hub" style="text-decoration:none;color:inherit;" title="Browse all 30+ tools">
+            <span>🏠 Hub</span>
+          </a>
+
+          <a href="/cheatsheets/" class="btn-header" data-top-nav="cheatsheets" style="text-decoration:none;color:inherit;" title="Docker, Linux, SQL & Regex Cheatsheets">
+            <span>📘 Cheats</span>
+          </a>
+
+          <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;" title="Chrome, VS Code & Xcode Extensions">
+            <span>🧩 Extensions</span>
+          </a>
+
+          <button class="btn-header" id="daThemeToggleBtn" title="Toggle Dark / Light Mode">
+            ☀️ Light
+          </button>
+
+          <div class="ad-refresh-pill" id="adRefreshStatus" style="display:none;">
+            <strong id="adImpressionCount">1</strong>
+          </div>
+
+          <button class="btn-header" id="shortcutsBtn" title="Keyboard Shortcuts (?)">
+            <span>⌨️ ?</span>
+          </button>
+
+          <button class="btn-header" id="installPwaBtn" style="display:none;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Install
+          </button>
+
+          <button class="btn-header" id="cycleAdBtn" title="Rotate sponsor banner">
+            <span>🔄</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Leaderboard Ad Unit -->
+      <div class="banner-ad-container">
+        <div class="leaderboard-ad" id="topAdBanner">
+          <div class="ad-sponsor-left">
+            <div class="sponsor-logo" id="adLogo">S4U</div>
+            <div class="sponsor-copy">
+              <p id="adTitle" style="font-weight:700;margin:0 0 4px;">Supply4u Studio — Focused Mobile Apps &amp; Web Tools That Respect Your Time</p>
+              <p id="adDescription">Explore Instant Invoice, LandlordProof, SlipStash, and SubWire Pro on iOS, Android, and Web.</p>
+            </div>
+          </div>
+          <div>
+            <button class="btn-ad-cta" id="adCtaBtn" data-open-url="https://supply4uapps.com">Explore Apps</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Viewport -->
+      <div class="tool-viewport">
+        <!-- 0. All Tools Home Hub -->
+        <div class="tool-panel active" id="panel-hub">
+          <div class="hub-hero">
+            <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,0.14);border:1px solid rgba(99,102,241,0.35);color:var(--accent-cyan);font-size:0.75rem;font-weight:700;margin-bottom:12px;">
+              ⚡ DevArmory v2.0 • 30+ Tools &amp; Cheatsheets • 100% Client-Side
+            </div>
+            <h2>The Developer's Everyday Utility Armory</h2>
+            <p>Instant, offline-ready engineering tools that run 100% in your browser memory with no uploads of tool inputs and no required login. Press <kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;font-family:var(--font-mono), monospace;font-size:0.8rem;">⌘K</kbd> anytime to jump anywhere.</p>
+            <div class="hub-search-row">
+              <input type="text" class="text-field" id="hubSearchInput" placeholder="Search 30+ tools by name, category, or keyword (e.g. json, cidr, chmod, css, sql, docker)..." aria-label="Search all DevArmory tools">
+            </div>
+            <div class="hub-pills" id="hubCatPills" style="min-height:40px;"></div>
+          </div>
+          <section class="da-web-ad" id="devArmoryWebAd" aria-label="DevArmory advertising">
+            <div class="da-web-ad-slot"></div>
+          </section>
+          <div class="hub-grid" id="hubToolsGrid" style="min-height:1100px;"></div>
+        
+          <section class="seo-article-card">
+<h2>Free Online Developer Tools That Run in Your Browser</h2>
+<p>DevArmory is a set of everyday developer utilities that work entirely on your device. Nothing you paste is uploaded to a server, so it is safe to format production JSON, decode a real JWT or compare private config files.</p>
+<h3>Code and data formatting</h3>
+<p>Use the <a href="/json-formatter/">JSON Formatter</a> to validate and pretty-print API responses, the <a href="/sql-formatter/">SQL Formatter</a> to clean up long queries, and the <a href="/diff-checker/">Diff Checker</a> to see exactly what changed between two versions of a file. <a href="/json-to-typescript/">JSON to TypeScript</a> turns a sample payload into interfaces, and the <a href="/json-csv-converter/">JSON to CSV Converter</a> moves data between JSON, CSV and YAML.</p>
+<h3>Encoding, security and networking</h3>
+<p>Decode tokens with the <a href="/jwt-inspector/">JWT Inspector</a>, convert text with the <a href="/base64-encoder/">Base64 Encoder</a>, create strong secrets with the <a href="/password-generator/">Password Generator</a> and generate UUIDs and SHA hashes with the <a href="/uuid-hash-generator/">UUID &amp; Hash Generator</a>. For infrastructure work there is a <a href="/cidr-calculator/">CIDR Calculator</a>, a <a href="/chmod-calculator/">chmod Calculator</a> and a <a href="/cron-explainer/">Cron Explainer</a>.</p>
+<h3>Front-end helpers</h3>
+<p>Check WCAG contrast with the <a href="/color-contrast-checker/">Color Contrast Checker</a>, build shadows and gradients in the <a href="/css-generator/">CSS Generator</a>, shrink images with the <a href="/image-compressor/">Image Compressor</a> and make codes with the <a href="/qr-code-generator/">QR Code Generator</a>.</p>
+<h3>Works offline</h3>
+<p>DevArmory can be installed as an app from your browser. After the first visit, the tools keep working without an internet connection.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Does DevArmory upload my JSON, JWT, or code to a server?</h3>
+<p>No. Every DevArmory formatter, converter, and decoder runs 100% locally in your browser memory with zero server uploads.</p>
+<h3>Can I use DevArmory offline?</h3>
+<p>Yes. After your first visit, DevArmory works offline and can be installed as a Progressive Web App from your browser.</p>
+<h3>Is DevArmory free to use?</h3>
+<p>Yes. All 30+ browser developer tools and cheatsheets are free to use with no account or sign-up required. Questions? Email <a href="mailto:info@supply4uapps.com">info@supply4uapps.com</a>.</p>
+<p><strong>Related tools:</strong> <a href="/json-formatter/">JSON Formatter</a>, <a href="/regex-tester/">Regex Tester</a>, <a href="/cheatsheets/">Developer Cheat Sheets</a>.</p>
+          </section>
+        </div>
+
+        <!-- 1. JSON Formatter Panel -->
+        <div class="tool-panel" id="panel-json">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnFormatJson">Format JSON</button>
+              <button class="btn-action" id="btnMinifyJson">Minify</button>
+              <button class="btn-action" id="btnSampleJson">Load Sample</button>
+              <button class="btn-action" id="btnClearJson">Clear</button>
+              <button class="btn-action" id="btnShareJson" title="Copy shareable link with this JSON">🔗 Share Link</button>
+            </div>
+            <div class="controls-right">
+              <select class="select-input" id="jsonIndent" aria-label="JSON indentation">
+                <option value="2">2 Spaces</option>
+                <option value="4">4 Spaces</option>
+                <option value="tab">Tabs</option>
+              </select>
+              <button class="btn-action" id="btnCopyJson">📋 Copy Result</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Input JSON (or raw data)</span>
+                <button type="button" class="btn-action" style="padding:3px 10px;font-size:0.75rem;" data-click-id="btnSampleJson">✨ Try a sample</button>
+              </div>
+              <textarea class="code-textarea" id="jsonInput" placeholder="Paste unformatted JSON here..." aria-label="JSON input"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Formatted Output</span>
+                <span id="jsonStatus" style="font-weight:normal;color:var(--accent-emerald);">Ready</span>
+              </div>
+              <textarea class="code-textarea" id="jsonOutput" readonly placeholder="Formatted output will appear here..." aria-label="Formatted JSON output"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Code & Text Diff Tool -->
+        <div class="tool-panel" id="panel-diff">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnRunDiff">Compare Diff</button>
+              <button class="btn-action" id="btnSampleDiff">Load Sample Diff</button>
+              <button class="btn-action" id="btnClearDiff">Clear</button>
+              <button class="btn-action" id="btnShareDiff" title="Copy shareable link with this diff">🔗 Share Diff</button>
+            </div>
+            <div class="controls-right">
+              <span id="diffSummary" style="font-size:0.85rem;color:var(--text-dim);">Ready to compare</span>
+            </div>
+          </div>
+
+          <div class="editor-split" style="min-height:220px;flex:0 0 auto;">
+            <div class="editor-box">
+              <div class="editor-header">Original (Before)</div>
+              <textarea class="code-textarea" id="diffOriginal" placeholder="Paste original text or code here..." aria-label="Original text or code"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">Modified (After)</div>
+              <textarea class="code-textarea" id="diffModified" placeholder="Paste modified text or code here..." aria-label="Modified text or code"></textarea>
+            </div>
+          </div>
+
+          <div class="diff-container">
+            <div style="font-size:0.85rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">
+              Visual Comparison (+ Additions in Green, - Deletions in Red)
+            </div>
+            <div class="diff-output-box" id="diffOutput">
+              <div style="padding:24px;text-align:center;color:var(--text-dim);">
+                Click "Compare Diff" or "Load Sample Diff" to view line-by-line visual differences.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. cURL to Code Converter (NEW) -->
+        <div class="tool-panel" id="panel-curl">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnConvertCurl">Convert cURL</button>
+              <button class="btn-action" id="btnSampleCurl">Load Sample cURL</button>
+              <button class="btn-action" id="btnClearCurl">Clear</button>
+              <button class="btn-action" id="btnShareCurl" title="Copy shareable link with this cURL">🔗 Share cURL</button>
+            </div>
+            <div class="controls-right">
+              <select class="select-input" id="curlTargetLang" aria-label="Target programming language">
+                <option value="fetch">JavaScript (fetch)</option>
+                <option value="python">Python (requests)</option>
+                <option value="go">Go (net/http)</option>
+                <option value="node">Node.js (axios)</option>
+                <option value="rust">Rust (reqwest)</option>
+                <option value="php">PHP (cURL)</option>
+              </select>
+              <button class="btn-action" id="btnCopyCurl">📋 Copy Code</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">Input cURL Command</div>
+              <textarea class="code-textarea" id="curlInput" placeholder="Paste cURL request here (e.g. curl 'https://api.github.com/users/octocat' -H 'Accept: application/json')..." aria-label="cURL command input"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">
+                <span id="curlOutputTitle">Generated JavaScript (fetch)</span>
+                <span style="font-size:0.75rem;color:var(--accent-emerald);">Ready</span>
+              </div>
+              <textarea class="code-textarea" id="curlOutput" readonly placeholder="Executable code will appear here..." aria-label="Converted code output"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4. SQL Formatter & Beautifier (NEW) -->
+        <div class="tool-panel" id="panel-sql">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnFormatSql">Format SQL</button>
+              <button class="btn-action" id="btnMinifySql">Minify</button>
+              <button class="btn-action" id="btnSampleSql">Load Sample SQL</button>
+              <button class="btn-action" id="btnClearSql">Clear</button>
+              <button class="btn-action" id="btnShareSql" title="Copy shareable link with this SQL">🔗 Share SQL</button>
+            </div>
+            <div class="controls-right">
+              <button class="btn-action" id="btnCopySql">📋 Copy SQL</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">Input SQL Query</div>
+              <textarea class="code-textarea" id="sqlInput" placeholder="Paste unformatted SQL query here (e.g. select u.id, u.name from users u where u.active = 1)..." aria-label="SQL query input"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Formatted SQL</span>
+                <span style="font-size:0.75rem;color:var(--accent-emerald);">Keywords Capitalized</span>
+              </div>
+              <textarea class="code-textarea" id="sqlOutput" readonly placeholder="Beautified SQL will appear here..." aria-label="Formatted SQL output"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Markdown Studio & Table Builder (NEW) -->
+        <div class="tool-panel" id="panel-markdown">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnInsertTable">Insert Table</button>
+              <button class="btn-action" id="btnSampleMarkdown">Load Sample</button>
+              <button class="btn-action" id="btnClearMarkdown">Clear</button>
+            </div>
+            <div class="controls-right">
+              <button class="btn-action" id="btnCopyMarkdown">📋 Copy Markdown</button>
+              <button class="btn-action" id="btnCopyHtml">📋 Copy HTML</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">Markdown Input</div>
+              <textarea class="code-textarea" id="markdownInput" placeholder="Write markdown here... Supports # Headers, **bold**, `code`, tables, lists" aria-label="Markdown input"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">Live HTML Render</div>
+              <div class="markdown-preview" id="markdownPreview"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Mock Data & Dummy JSON Generator (NEW) -->
+        <div class="tool-panel" id="panel-mock">
+          <div class="tool-card">
+            <div class="card-title">Generate Realistic Mock Datasets</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+              <div class="form-group" style="flex:1;min-width:140px;">
+                <label class="form-label">Data Schema</label>
+                <select class="select-input" id="mockSchema" aria-label="Mock data schema">
+                  <option value="users">Users (ID, Name, Email, Role, Avatar)</option>
+                  <option value="products">Products (SKU, Title, Price, Stock, Category)</option>
+                  <option value="orders">Orders (Order ID, Customer, Amount, Status, Date)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="width:120px;">
+                <label class="form-label">Quantity</label>
+                <select class="select-input" id="mockCount" aria-label="Mock record count">
+                  <option value="5">5 records</option>
+                  <option value="10" selected>10 records</option>
+                  <option value="25">25 records</option>
+                  <option value="50">50 records</option>
+                </select>
+              </div>
+
+              <button class="btn-action btn-primary" id="btnGenMock">Generate Mock Data</button>
+              <button class="btn-action" id="btnCopyMock">📋 Copy JSON</button>
+              <button class="btn-action" id="btnDownloadMock">⬇ Download .json</button>
+            </div>
+          </div>
+
+          <div class="editor-box" style="flex:1;min-height:380px;">
+            <div class="editor-header">
+              <span>Generated Mock Data (JSON)</span>
+              <span id="mockMetaBadge" style="color:var(--accent-cyan);font-size:0.75rem;">10 records</span>
+            </div>
+            <textarea class="code-textarea" id="mockOutput" readonly aria-label="Generated mock data output"></textarea>
+          </div>
+        </div>
+
+        <!-- 7. QR Code & Wi-Fi Sharing Generator (NEW) -->
+        <div class="tool-panel" id="panel-qr">
+          <div class="grid-cards">
+            <div class="tool-card">
+              <div class="card-title">QR Code Content</div>
+              <div class="form-group">
+                <label class="form-label">Mode</label>
+                <select class="select-input" id="qrMode" aria-label="QR code mode">
+                  <option value="url">URL / Web Link</option>
+                  <option value="text">Plain Text / Notes</option>
+                  <option value="wifi">Wi-Fi Network Share</option>
+                </select>
+              </div>
+
+              <div id="qrInputStandard">
+                <div class="form-group">
+                  <label class="form-label">Content (URL or Text)</label>
+                  <input type="text" class="text-field" id="qrText" value="https://devarmory.org" placeholder="https://..." aria-label="QR code content">
+                </div>
+              </div>
+
+              <div id="qrInputWifi" style="display:none;flex-direction:column;gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Network Name (SSID)</label>
+                  <input type="text" class="text-field" id="wifiSsid" placeholder="Home_Guest_5G" aria-label="Wi-Fi network name SSID">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input type="text" class="text-field" id="wifiPass" placeholder="wifi_password" aria-label="Wi-Fi password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Encryption</label>
+                  <select class="select-input" id="wifiEnc" aria-label="Wi-Fi encryption type">
+                    <option value="WPA">WPA/WPA2/WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None (Open)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn-action btn-primary" id="btnRenderQr">Generate QR Code</button>
+              <div style="display:flex;gap:10px;">
+                <button class="btn-action" id="btnDownloadQr">⬇ Download SVG</button>
+                <button class="btn-action" id="btnCopyQr">📋 Copy SVG</button>
+              </div>
+            </div>
+
+            <div class="tool-card" style="align-items:center;justify-content:center;">
+              <div class="card-title" style="align-self:flex-start;">Live QR Preview</div>
+              <div class="qr-preview-box" id="qrContainer"></div>
+              <div style="font-size:0.8rem;color:var(--text-dim);margin-top:8px;">Scan with any phone camera</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Color & Contrast Studio -->
+        <div class="tool-panel" id="panel-colors">
+          <div class="grid-cards">
+            <div class="tool-card">
+              <div class="card-title">Color Format Converter</div>
+              <div style="display:flex;align-items:center;gap:16px;">
+                <input type="color" id="nativeColorPicker" value="#38bdf8" style="width:64px;height:48px;border:none;background:transparent;cursor:pointer;" aria-label="Color picker">
+                <div style="flex:1;">
+                  <div style="font-size:0.82rem;color:var(--text-muted);">Pick visual color or type below:</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">HEX Code</label>
+                <input type="text" class="text-field" id="colorHex" value="#38bdf8" aria-label="HEX color code">
+              </div>
+              <div class="form-group">
+                <label class="form-label">RGB Code</label>
+                <input type="text" class="text-field" id="colorRgb" value="rgb(56, 189, 248)" aria-label="RGB color code">
+              </div>
+              <div class="form-group">
+                <label class="form-label">HSL Code</label>
+                <input type="text" class="text-field" id="colorHsl" value="hsl(198, 93%, 60%)" aria-label="HSL color code">
+              </div>
+
+              <div class="color-preview-card" id="colorSwatchPreview" style="background:#38bdf8;color:#0b0f17;">
+                #38bdf8
+              </div>
+            </div>
+
+            <div class="tool-card">
+              <div class="card-title">WCAG 2.1 Accessibility Contrast Checker</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);">
+                Validates text readability on dark and light surfaces according to official web standards.
+              </div>
+
+              <div style="background:#07090e;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.85rem;color:#94a3b8;">Against Dark Background (#07090e):</span>
+                  <strong id="contrastDarkRatio" style="color:#fff;font-family:var(--font-mono), monospace;font-size:1.1rem;">11.8 : 1</strong>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <span class="contrast-badge pass" id="badgeDarkAA">AA Normal ✓</span>
+                  <span class="contrast-badge pass" id="badgeDarkAALarge">AA Large ✓</span>
+                  <span class="contrast-badge pass" id="badgeDarkAAA">AAA Enhanced ✓</span>
+                </div>
+              </div>
+
+              <div style="background:#ffffff;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.85rem;color:#475569;">Against White Background (#ffffff):</span>
+                  <strong id="contrastLightRatio" style="color:#0f172a;font-family:var(--font-mono), monospace;font-size:1.1rem;">1.78 : 1</strong>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <span class="contrast-badge fail" id="badgeLightAA">AA Normal ✕</span>
+                  <span class="contrast-badge fail" id="badgeLightAALarge">AA Large ✕</span>
+                  <span class="contrast-badge fail" id="badgeLightAAA">AAA Enhanced ✕</span>
+                </div>
+              </div>
+
+              <button class="btn-action" id="btnShareColors" style="margin-top:14px;width:100%;justify-content:center;" title="Copy shareable link for this palette">🔗 Share Color Palette</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Unix Epoch Timestamp Panel -->
+        <div class="tool-panel" id="panel-epoch">
+          <div class="timestamp-hero">
+            <div>
+              <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">Current Unix Epoch Time</div>
+              <div class="live-epoch-val" id="liveEpoch">1730673717</div>
+            </div>
+            <div>
+              <button class="btn-action" id="btnCopyLiveEpoch">📋 Copy Epoch</button>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="tool-card">
+              <div class="card-title">Convert Epoch to Human Date</div>
+              <div class="form-group">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label class="form-label" style="margin:0;">Unix Timestamp (Seconds or Milliseconds)</label>
+                  <button type="button" class="btn-action" style="padding:3px 10px;font-size:0.75rem;" data-sample-action="epoch">✨ Try a sample</button>
+                </div>
+                <input type="text" class="text-field" id="epochInput" placeholder="e.g. 1730673717" aria-label="Unix epoch timestamp">
+              </div>
+              <button class="btn-action btn-primary" id="btnConvertEpoch">Convert to Date</button>
+              <div class="result-row">
+                <span style="color:var(--text-dim);">Local Time:</span>
+                <strong id="resLocalTime">—</strong>
+              </div>
+              <div class="result-row">
+                <span style="color:var(--text-dim);">UTC (GMT):</span>
+                <strong id="resUtcTime">—</strong>
+              </div>
+              <div class="result-row">
+                <span style="color:var(--text-dim);">Relative:</span>
+                <strong id="resRelativeTime">—</strong>
+              </div>
+            </div>
+
+            <div class="tool-card">
+              <div class="card-title">Convert Human Date to Epoch</div>
+              <div class="form-group">
+                <label class="form-label">Pick Date & Time</label>
+                <input type="datetime-local" class="text-field" id="dateInput" aria-label="Human date and time">
+              </div>
+              <button class="btn-action btn-primary" id="btnConvertDate">Convert to Epoch</button>
+              <div class="result-row">
+                <span style="color:var(--text-dim);">Epoch (Seconds):</span>
+                <strong id="resEpochSec">—</strong>
+              </div>
+              <div class="result-row">
+                <span style="color:var(--text-dim);">Epoch (Milliseconds):</span>
+                <strong id="resEpochMs">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Base64 & URL Encoder/Decoder -->
+        <div class="tool-panel" id="panel-base64">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnBase64Encode">Base64 Encode</button>
+              <button class="btn-action" id="btnBase64Decode">Base64 Decode</button>
+              <button class="btn-action" id="btnUrlEncode">URL Encode</button>
+              <button class="btn-action" id="btnUrlDecode">URL Decode</button>
+            </div>
+            <div class="controls-right">
+              <button class="btn-action" id="btnCopyBase64">📋 Copy Result</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Input String</span>
+                <button type="button" class="btn-action" id="btnSampleBase64" style="padding:3px 10px;font-size:0.75rem;" data-sample-action="base64">✨ Try a sample</button>
+              </div>
+              <textarea class="code-textarea" id="base64Input" placeholder="Enter text to encode or decode..." aria-label="Base64 or URL input"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">Output</div>
+              <textarea class="code-textarea" id="base64Output" readonly placeholder="Result will appear here..." aria-label="Base64 or URL output"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6b. JSON to TypeScript Interface Generator -->
+        <div class="tool-panel" id="panel-ts">
+          <div class="tool-controls-row">
+            <div class="controls-left">
+              <button class="btn-action btn-primary" id="btnGenTs">Generate TypeScript</button>
+              <button class="btn-action" id="btnSampleTs">Load Sample</button>
+              <button class="btn-action" id="btnClearTs">Clear</button>
+              <button class="btn-action" id="btnShareTs" title="Copy shareable link with this JSON">🔗 Share Schema</button>
+            </div>
+            <div class="controls-right">
+              <input type="text" class="text-field" id="tsRootName" value="RootObject" placeholder="Root Name" style="width:130px;padding:6px 10px;font-size:0.8rem;height:auto;" title="Root Interface Name" aria-label="TypeScript root type name">
+              <select class="select-input" id="tsMode" aria-label="TypeScript output mode">
+                <option value="interface">TypeScript interface</option>
+                <option value="type">TypeScript type</option>
+                <option value="zod">Zod schema (z.object)</option>
+                <option value="go">Go struct</option>
+                <option value="pydantic">Python Pydantic</option>
+                <option value="sql">SQL CREATE TABLE</option>
+              </select>
+              <button class="btn-action" id="btnCopyTs">📋 Copy TypeScript</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Input JSON (Drag &amp; Drop Supported)</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="btn-action" style="padding:3px 10px;font-size:0.75rem;" data-click-id="btnSampleTs">✨ Try a sample</button>
+                  <span style="font-size:0.75rem;color:var(--text-dim);" id="tsStatus">Ready</span>
+                </div>
+              </div>
+              <textarea class="code-textarea" id="tsJsonInput" placeholder="Paste JSON payload here or drag &amp; drop a .json file..." aria-label="JSON input for TypeScript"></textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">
+                <span id="tsOutputTitle">Generated TypeScript Types</span>
+                <span style="font-size:0.75rem;color:var(--accent-cyan);">Strict Type-Safe</span>
+              </div>
+              <textarea class="code-textarea" id="tsOutput" readonly placeholder="Exported TypeScript interfaces and types will generate here..." aria-label="Generated TypeScript output"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Cron Expression Explainer -->
+        <div class="tool-panel" id="panel-cron">
+          <div class="tool-card">
+            <div class="card-title">Explain Cron Expression</div>
+            <div class="form-group">
+              <label class="form-label">Cron Expression (5 fields: Minute Hour Day Month Day-of-week)</label>
+              <input type="text" class="text-field" id="cronInput" value="*/15 * * * *" placeholder="*/15 * * * *" aria-label="Cron expression">
+            </div>
+            <div class="tool-controls-row">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-action btn-sm" data-cron-preset="*/5 * * * *">Every 5 mins</button>
+                <button class="btn-action btn-sm" data-cron-preset="0 9 * * 1-5">Weekdays at 9am</button>
+                <button class="btn-action btn-sm" data-cron-preset="0 0 * * 0">Weekly on Sun midnight</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="btn-action" id="btnShareCron" title="Copy shareable link with this cron">🔗 Share Cron</button>
+                <button class="btn-action btn-primary" id="btnExplainCron">Explain</button>
+              </div>
+            </div>
+            <div class="result-row" style="background:rgba(99,102,241,0.08);border-color:var(--accent-indigo);">
+              <span style="color:var(--text-dim);">Meaning:</span>
+              <strong id="cronMeaning" style="color:#fff;font-size:1.05rem;">Every 15 minutes</strong>
+            </div>
+            <div>
+              <div style="font-size:0.85rem;color:var(--text-muted);margin:8px 0;">Upcoming Execution Timestamps:</div>
+              <div id="cronUpcoming" style="display:flex;flex-direction:column;gap:6px;font-family:var(--font-mono), monospace;font-size:0.85rem;color:var(--accent-cyan);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. JWT Inspector -->
+        <div class="tool-panel" id="panel-jwt">
+          <div class="tool-card">
+            <div class="card-title">Paste Encoded JSON Web Token</div>
+            <textarea class="code-textarea" id="jwtInput" style="height:90px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);" placeholder="Paste eyJhbGciOi..." aria-label="JWT token input"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <button class="btn-action btn-primary" id="btnDecodeJwt">Decode JWT</button>
+              <button class="btn-action" id="btnSampleJwt">Load Sample Token</button>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="editor-box" style="min-height:260px;">
+              <div class="editor-header">
+                <span style="color:#f43f5e;">Header</span>
+                <span>Algorithm & Type</span>
+              </div>
+              <textarea class="code-textarea" id="jwtHeader" readonly aria-label="Decoded JWT header"></textarea>
+            </div>
+            <div class="editor-box" style="min-height:260px;">
+              <div class="editor-header">
+                <span style="color:#c084fc;">Payload</span>
+                <span id="jwtExpBadge" style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.08);">Claims</span>
+              </div>
+              <textarea class="code-textarea" id="jwtPayload" readonly aria-label="Decoded JWT payload"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. UUID & Hash Generator -->
+        <div class="tool-panel" id="panel-hash">
+          <div class="grid-cards">
+            <div class="tool-card">
+              <div class="card-title">UUID v4 Generator</div>
+              <div class="form-group">
+                <label class="form-label">Quantity</label>
+                <select class="select-input" id="uuidCount" aria-label="Number of UUIDs to generate">
+                  <option value="1">1 UUID</option>
+                  <option value="5">5 UUIDs</option>
+                  <option value="10">10 UUIDs</option>
+                </select>
+              </div>
+              <button class="btn-action btn-primary" id="btnGenUuid">Generate UUID</button>
+              <textarea class="code-textarea" id="uuidOutput" readonly style="height:140px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);" aria-label="Generated UUIDs output"></textarea>
+              <button class="btn-action" id="btnCopyUuid">📋 Copy UUIDs</button>
+            </div>
+
+            <div class="tool-card">
+              <div class="card-title">Text Hash Generator (SHA-256)</div>
+              <div class="form-group">
+                <label class="form-label">Input Plain Text</label>
+                <input type="text" class="text-field" id="hashInput" placeholder="Text to hash..." aria-label="Text to hash">
+              </div>
+              <button class="btn-action btn-primary" id="btnGenHash">Compute Hashes</button>
+              <div class="result-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <span style="color:var(--text-dim);font-size:0.75rem;">SHA-256:</span>
+                <span id="hashSha256" style="word-break:break-all;font-size:0.78rem;color:var(--accent-cyan);">—</span>
+              </div>
+              <div class="result-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <span style="color:var(--text-dim);font-size:0.75rem;">SHA-1:</span>
+                <span id="hashSha1" style="word-break:break-all;font-size:0.78rem;color:var(--text-muted);">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. Regex Sandbox -->
+        <div class="tool-panel" id="panel-regex">
+          <div class="tool-card">
+            <div class="card-title">Regular Expression Sandbox</div>
+            <div style="display:flex;gap:12px;">
+              <div class="form-group" style="flex:1;">
+                <label class="form-label">Pattern (RegEx)</label>
+                <input type="text" class="text-field" id="regexPattern" value="([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})" placeholder="e.g. \b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b" aria-label="Regular expression pattern">
+              </div>
+              <div class="form-group" style="width:120px;">
+                <label class="form-label">Flags</label>
+                <input type="text" class="text-field" id="regexFlags" value="gi" placeholder="gi" aria-label="Regular expression flags">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <div class="editor-box">
+              <div class="editor-header">Test String</div>
+              <textarea class="code-textarea" id="regexInput" placeholder="Enter text to match against..." aria-label="Text to test regex against">Hello user@example.com and contact@company.org. Please reach out to dev.team+filter@cloud.io anytime!</textarea>
+            </div>
+            <div class="editor-box">
+              <div class="editor-header">
+                <span>Match Results</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="btn-action" id="btnShareRegex" style="padding:3px 10px;font-size:0.75rem;" title="Copy shareable link with this regex">🔗 Share</button>
+                  <span id="regexCount" style="color:var(--accent-cyan);">0 matches</span>
+                </div>
+              </div>
+              <div id="regexOutput" style="padding:14px;font-family:var(--font-mono), monospace;font-size:0.88rem;line-height:1.6;overflow-y:auto;flex:1;white-space:pre-wrap;word-break:break-all;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15. Git Cheat Sheet -->
+        <div class="tool-panel" id="panel-git">
+          <div class="tool-card">
+            <div class="card-title">Quick Git Commands</div>
+            <input type="text" class="text-field" id="gitSearch" placeholder="Filter commands (e.g. undo, branch, stash, commit)..." aria-label="Filter Git commands">
+            
+            <div class="cheat-list" id="gitCheatList">
+              <div class="cheat-row" data-tags="undo reset commit">
+                <span class="cheat-desc">Undo last commit, keep changes unstaged:</span>
+                <code class="cheat-cmd" data-copy-text="git reset HEAD~1">git reset HEAD~1</code>
+              </div>
+              <div class="cheat-row" data-tags="undo discard changes file">
+                <span class="cheat-desc">Discard all local changes in working directory:</span>
+                <code class="cheat-cmd" data-copy-text="git restore .">git restore .</code>
+              </div>
+              <div class="cheat-row" data-tags="delete remote branch">
+                <span class="cheat-desc">Delete a remote branch:</span>
+                <code class="cheat-cmd" data-copy-text="git push origin --delete <branch_name>">git push origin --delete &lt;branch&gt;</code>
+              </div>
+              <div class="cheat-row" data-tags="rename branch current">
+                <span class="cheat-desc">Rename current branch:</span>
+                <code class="cheat-cmd" data-copy-text="git branch -m <new_name>">git branch -m &lt;new_name&gt;</code>
+              </div>
+              <div class="cheat-row" data-tags="stash include untracked">
+                <span class="cheat-desc">Stash all changes including untracked files:</span>
+                <code class="cheat-cmd" data-copy-text="git stash -u">git stash -u</code>
+              </div>
+              <div class="cheat-row" data-tags="log graph oneline">
+                <span class="cheat-desc">Pretty one-line commit log tree:</span>
+                <code class="cheat-cmd" data-copy-text="git log --graph --oneline --decorate --all">git log --graph --oneline --decorate --all</code>
+              </div>
+              <div class="cheat-row" data-tags="rebase squash interactive">
+                <span class="cheat-desc">Interactively rebase / squash last 3 commits:</span>
+                <code class="cheat-cmd" data-copy-text="git rebase -i HEAD~3">git rebase -i HEAD~3</code>
+              </div>
+              <div class="cheat-row" data-tags="commit amend staged">
+                <span class="cheat-desc">Add staged changes to previous commit:</span>
+                <code class="cheat-cmd" data-copy-text="git commit --amend --no-edit">git commit --amend --no-edit</code>
+              </div>
+              <div class="cheat-row" data-tags="cherry-pick commit">
+                <span class="cheat-desc">Apply specific commit onto current branch:</span>
+                <code class="cheat-cmd" data-copy-text="git cherry-pick <commit_hash>">git cherry-pick &lt;hash&gt;</code>
+              </div>
+              <div class="cheat-row" data-tags="clean untracked force">
+                <span class="cheat-desc">Force delete untracked files and folders:</span>
+                <code class="cheat-cmd" data-copy-text="git clean -fd">git clean -fd</code>
+              </div>
+              <div class="cheat-row" data-tags="diff staged staged-changes">
+                <span class="cheat-desc">View differences of staged changes:</span>
+                <code class="cheat-cmd" data-copy-text="git diff --staged">git diff --staged</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. JSON <-> CSV / YAML Converter -->
+        <div class="tool-panel" id="panel-csv">
+          <div class="tool-card">
+            <div class="action-bar" style="margin-bottom:12px;">
+              <label class="form-label" for="csvModeSelect" style="margin:0;">Mode</label>
+              <select class="select-input" id="csvModeSelect" aria-label="Conversion mode" style="max-width:220px;">
+                <option value="json2csv">JSON → CSV</option>
+                <option value="csv2json">CSV → JSON</option>
+                <option value="json2yaml">JSON → YAML</option>
+                <option value="yaml2json">YAML → JSON</option>
+              </select>
+              <label class="form-label" for="csvDelimiterSelect" style="margin:0;">Delimiter</label>
+              <select class="select-input" id="csvDelimiterSelect" aria-label="CSV delimiter" style="max-width:130px;">
+                <option value=",">Comma (,)</option>
+                <option value=";">Semicolon (;)</option>
+                <option value="\t">Tab (\t)</option>
+              </select>
+              <button class="btn-action primary" id="btnConvertCsv">Convert</button>
+              <button class="btn-action" id="btnSwapCsv">⇄ Swap</button>
+              <button class="btn-action" id="btnSampleCsv">Sample</button>
+              <button class="btn-action" id="btnCopyCsv">📋 Copy</button>
+              <button class="btn-action" id="btnShareCsv" title="Copy shareable link with this data">🔗 Share</button>
+              <button class="btn-action" id="btnDownloadCsv">⬇ Download</button>
+            </div>
+            <div class="split-editors">
+              <div class="editor-col">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label class="form-label" for="csvInput" style="margin:0;">Input Data (JSON, CSV, or YAML)</label>
+                  <button type="button" class="btn-action" style="padding:3px 10px;font-size:0.75rem;" data-click-id="btnSampleCsv">✨ Try a sample</button>
+                </div>
+                <textarea class="code-editor" id="csvInput" spellcheck="false" placeholder="Paste JSON array, CSV rows, or YAML..."></textarea>
+              </div>
+              <div class="editor-col">
+                <label class="form-label" for="csvOutput">Converted Output</label>
+                <textarea class="code-editor" id="csvOutput" readonly spellcheck="false" placeholder="Converted output will appear here..."></textarea>
+              </div>
+            </div>
+            <div id="csvStatus" class="status-msg" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- 17. Image Compressor & WebP/PNG Converter -->
+        <div class="tool-panel" id="panel-img">
+          <div class="tool-card">
+            <div class="card-title">100% Local Browser Image Compressor &amp; Converter</div>
+            <div class="action-bar" style="margin-bottom:14px;">
+              <label class="btn-action primary" for="imgFileInput" style="cursor:pointer;">📁 Choose Image</label>
+              <input type="file" id="imgFileInput" accept="image/*" aria-label="Choose image file" style="display:none;">
+              <label class="form-label" for="imgFormatSelect" style="margin:0;">Format</label>
+              <select class="select-input" id="imgFormatSelect" aria-label="Output image format" style="max-width:150px;">
+                <option value="image/webp">WebP (.webp)</option>
+                <option value="image/jpeg">JPEG (.jpg)</option>
+                <option value="image/png">PNG (.png)</option>
+              </select>
+              <label class="form-label" for="imgQualityRange" style="margin:0;">Quality: <span id="imgQualityVal">80%</span></label>
+              <input type="range" id="imgQualityRange" min="10" max="100" value="80" aria-label="Compression quality" style="width:130px;">
+              <label class="form-label" for="imgMaxWidth" style="margin:0;">Max Width (px)</label>
+              <input type="number" class="text-field" id="imgMaxWidth" placeholder="Original" min="16" max="8000" aria-label="Maximum width in pixels" style="width:110px;">
+              <button class="btn-action primary" id="btnCompressImg">Compress</button>
+              <button class="btn-action" id="btnDownloadImg" disabled>⬇ Download</button>
+            </div>
+            <div id="imgDropZone" style="border:2px dashed var(--border-subtle);border-radius:10px;padding:24px;text-align:center;color:var(--text-muted);margin-bottom:14px;cursor:pointer;">
+              Drop any PNG, JPG, WebP, or GIF here — zero server uploads, processed locally via HTML5 Canvas.
+            </div>
+            <div id="imgStats" class="status-msg" style="margin-bottom:10px;"></div>
+            <div id="imgPreviewWrap" style="display:none;text-align:center;">
+              <img id="imgPreview" alt="Compressed image preview" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border-subtle);">
+            </div>
+          </div>
+        </div>
+
+        <!-- 18. Password & API Key Generator -->
+        <div class="tool-panel" id="panel-pass">
+          <div class="tool-card">
+            <div class="card-title">Cryptographic Password &amp; API Key Generator (Web Crypto API)</div>
+            <div class="action-bar" style="margin-bottom:12px;">
+              <label class="form-label" for="passModeSelect" style="margin:0;">Type</label>
+              <select class="select-input" id="passModeSelect" aria-label="Secret generation mode" style="max-width:210px;">
+                <option value="password">Strong Password</option>
+                <option value="apikey">Hex API Key (256-bit)</option>
+                <option value="base64">Base64URL Secret Token</option>
+                <option value="passphrase">Memorable Passphrase</option>
+              </select>
+              <label class="form-label" for="passLengthRange" style="margin:0;">Length: <span id="passLengthVal">20</span></label>
+              <input type="range" id="passLengthRange" min="8" max="64" value="20" aria-label="Password length" style="width:140px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;"><input type="checkbox" id="passUpper" checked> A–Z</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;"><input type="checkbox" id="passLower" checked> a–z</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;"><input type="checkbox" id="passNums" checked> 0–9</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;"><input type="checkbox" id="passSyms" checked> !@#$</label>
+            </div>
+            <div class="action-bar" style="margin-bottom:12px;">
+              <button class="btn-action primary" id="btnGenPass">⚡ Generate</button>
+              <button class="btn-action" id="btnGenBatchPass">Generate 5</button>
+              <button class="btn-action" id="btnCopyPass">📋 Copy</button>
+            </div>
+            <label class="form-label" for="passOutput">Generated Secret(s)</label>
+            <textarea class="code-editor" id="passOutput" readonly spellcheck="false" style="min-height:140px;"></textarea>
+            <div id="passEntropy" class="status-msg" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- 19. About DevArmory & Contact -->
+        <div class="tool-panel" id="panel-about">
+          <div class="legal-card"><p><a href="/about/">Read the About DevArmory</a></p></div>
+        </div>
+
+        <!-- 17. Privacy Policy -->
+        <div class="tool-panel" id="panel-privacy">
+          <div class="legal-card"><p><a href="/privacy/">Read the Privacy Policy</a></p></div>
+        </div>
+
+        <!-- 18. Terms of Service -->
+        <div class="tool-panel" id="panel-terms">
+          <div class="legal-card"><p><a href="/terms/">Read the Terms of Service</a></p></div>
+        </div>
+
+        <!-- 19. CIDR / Subnet IP Calculator -->
+        <div class="tool-panel" id="panel-cidr">
+          <div class="tool-card">
+            <div class="card-title">CIDR / IPv4 Subnet Calculator</div>
+            <div class="tool-controls-row" style="gap:10px;">
+              <input type="text" class="text-field" id="cidrInput" value="192.168.1.0/24" placeholder="e.g. 10.0.0.0/16 or 192.168.1.0/24" style="max-width:340px;" aria-label="CIDR notation">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-action btn-sm" data-cidr-preset="192.168.1.0/24">/24 LAN</button>
+                <button class="btn-action btn-sm" data-cidr-preset="10.0.0.0/16">/16 VPC</button>
+                <button class="btn-action btn-sm" data-cidr-preset="172.16.0.0/20">/20 Subnet</button>
+                <button class="btn-action btn-sm" data-cidr-preset="192.168.10.4/30">/30 P2P</button>
+              </div>
+            </div>
+            <div class="v2-kv-grid" id="cidrOutput"></div>
+          </div>
+        </div>
+
+        <!-- 20. Linux Chmod Permissions Calculator -->
+        <div class="tool-panel" id="panel-chmod">
+          <div class="tool-card">
+            <div class="card-title">Linux chmod Permissions Calculator</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <button class="btn-action btn-sm" data-chmod-preset="755">755 (Scripts / Dirs)</button>
+              <button class="btn-action btn-sm" data-chmod-preset="644">644 (Standard Files)</button>
+              <button class="btn-action btn-sm" data-chmod-preset="600">600 (SSH Private Key)</button>
+              <button class="btn-action btn-sm" data-chmod-preset="777">777 (Full Access)</button>
+              <button class="btn-action btn-sm" data-chmod-preset="400">400 (Read-Only Owner)</button>
+            </div>
+            <div id="chmodMatrix">
+              <table class="chmod-table">
+                <thead>
+                  <tr><th>Scope</th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Owner (u)</strong></td>
+                    <td><input type="checkbox" id="ch_owner_r" checked aria-label="Owner read"></td>
+                    <td><input type="checkbox" id="ch_owner_w" checked aria-label="Owner write"></td>
+                    <td><input type="checkbox" id="ch_owner_x" checked aria-label="Owner execute"></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Group (g)</strong></td>
+                    <td><input type="checkbox" id="ch_group_r" checked aria-label="Group read"></td>
+                    <td><input type="checkbox" id="ch_group_w" aria-label="Group write"></td>
+                    <td><input type="checkbox" id="ch_group_x" checked aria-label="Group execute"></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Public (o)</strong></td>
+                    <td><input type="checkbox" id="ch_public_r" checked aria-label="Public read"></td>
+                    <td><input type="checkbox" id="ch_public_w" aria-label="Public write"></td>
+                    <td><input type="checkbox" id="ch_public_x" checked aria-label="Public execute"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="v2-kv-grid" style="margin-top:12px;">
+              <div class="v2-kv-card"><div class="v2-kv-label">Octal</div><div class="v2-kv-val" id="chmodOctal">755</div></div>
+              <div class="v2-kv-card"><div class="v2-kv-label">Symbolic</div><div class="v2-kv-val" id="chmodSymbolic">-rwxr-xr-x</div></div>
+              <div class="v2-kv-card"><div class="v2-kv-label">Command</div><div class="v2-kv-val" id="chmodCmd">chmod 755 file.sh</div></div>
+            </div>
+            <div>
+              <button class="btn-action btn-primary" id="chmodCopyBtn">📋 Copy chmod Command</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 21. CSS Gradient & Box-Shadow Generator -->
+        <div class="tool-panel" id="panel-cssgen">
+          <div class="grid-cards">
+            <div class="tool-card">
+              <div class="card-title">Live CSS Controls</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="cssColor1">Start Color</label>
+                  <input type="color" id="cssColor1" value="#6366f1" style="width:100%;height:42px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-input);cursor:pointer;">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cssColor2">End Color</label>
+                  <input type="color" id="cssColor2" value="#06b6d4" style="width:100%;height:42px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-input);cursor:pointer;">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cssAngle">Gradient Angle (deg)</label>
+                <input type="range" id="cssAngle" min="0" max="360" value="135" style="width:100%;">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cssBlur">Shadow Blur (px)</label>
+                <input type="range" id="cssBlur" min="0" max="80" value="32" style="width:100%;">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cssRadius">Border Radius (px)</label>
+                <input type="range" id="cssRadius" min="0" max="48" value="18" style="width:100%;">
+              </div>
+              <button class="btn-action btn-primary" id="cssGenCopyBtn">📋 Copy CSS</button>
+            </div>
+            <div class="tool-card">
+              <div class="card-title">Preview &amp; Generated CSS</div>
+              <div id="cssGenPreview" style="width:100%;height:180px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;">DevArmory Live Preview</div>
+              <textarea class="code-textarea" id="cssGenCode" readonly style="height:130px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);margin-top:8px;" aria-label="Generated CSS code"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 22. URL Parser & Query String Inspector -->
+        <div class="tool-panel" id="panel-urlparse">
+          <div class="tool-card">
+            <div class="card-title">URL Parser &amp; Query String Inspector</div>
+            <div class="form-group">
+              <label class="form-label">Paste Full URL</label>
+              <input type="text" class="text-field" id="urlParserInput" value="https://api.devarmory.org:8443/v2/tools/search?q=json+formatter&limit=25&offline=true#results" placeholder="https://example.com/path?key=value#hash" aria-label="URL to parse">
+            </div>
+            <div id="urlParserOutput"></div>
+          </div>
+        </div>
+
+        <!-- 23. Text Case, Slugify & Line Dedupe Studio -->
+        <div class="tool-panel" id="panel-textcase">
+          <div class="tool-card">
+            <div class="card-title">Text Case, Slugify &amp; Line Tools</div>
+            <div class="tool-controls-row">
+              <div class="controls-left">
+                <button class="btn-action btn-primary" id="btnTextDedupe">Dedupe Lines</button>
+                <button class="btn-action" id="btnTextSort">Sort Lines A→Z</button>
+              </div>
+              <span id="textCaseStats" style="font-size:0.8rem;color:var(--accent-cyan);font-family:var(--font-mono), monospace;">Ready</span>
+            </div>
+            <textarea class="code-textarea" id="textCaseInput" style="height:120px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);" aria-label="Text input for case conversion">DevArmory Developer Utility Studio</textarea>
+            <div class="v2-kv-grid" id="textCaseGrid" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- 24. HTTP Status Code Explorer -->
+        <div class="tool-panel" id="panel-httpstatus">
+          <div class="tool-card">
+            <div class="card-title">HTTP Status Code Reference</div>
+            <input type="text" class="text-field" id="httpStatusSearch" placeholder="Search status code or meaning (e.g. 404, 429, rate, cors, gateway, redirect)..." aria-label="Search HTTP status codes">
+            <div class="v2-kv-grid" id="httpStatusList" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <!-- 25. Number Base Converter -->
+        <div class="tool-panel" id="panel-numbase">
+          <div class="tool-card">
+            <div class="card-title">Number Base Converter (Dec / Hex / Bin / Oct)</div>
+            <div class="grid-cards">
+              <div class="form-group">
+                <label class="form-label">Decimal (Base 10)</label>
+                <input type="text" class="text-field" id="nbDec" value="255" placeholder="255" aria-label="Decimal value">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hexadecimal (Base 16)</label>
+                <input type="text" class="text-field" id="nbHex" value="FF" placeholder="FF" aria-label="Hexadecimal value">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Binary (Base 2)</label>
+                <input type="text" class="text-field" id="nbBin" value="11111111" placeholder="11111111" aria-label="Binary value">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Octal (Base 8)</label>
+                <input type="text" class="text-field" id="nbOct" value="377" placeholder="377" aria-label="Octal value">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 26. Interactive Developer Cheatsheets -->
+        <div class="tool-panel" id="panel-cheatsheets">
+          <div class="tool-card">
+            <div class="card-title">Interactive Developer Cheatsheets (Click Any Command to Copy)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-action btn-primary" data-cheat-tab="docker">🐳 Docker</button>
+              <button class="btn-action" data-cheat-tab="linux">🐧 Linux &amp; Bash</button>
+              <button class="btn-action" data-cheat-tab="sql">🗄️ SQL Patterns</button>
+              <button class="btn-action" data-cheat-tab="regex">🔎 RegEx Reference</button>
+            </div>
+            <div class="cheat-list" id="cheatsheetBody" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Developer Desk Gear (Amazon Associates) -->
+        <div style="margin-top:24px;padding:18px;border-radius:14px;background:rgba(255,255,255,0.025);border:1px solid var(--border-subtle);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-emerald);">Recommended Developer Desk Gear</span>
+            <span style="font-size:0.72rem;color:var(--text-dim);">As an Amazon Associate, DevArmory earns from qualifying purchases.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;font-size:0.82rem;">
+            <a href="https://www.amazon.com/s?k=thunderbolt+4+usb+c+docking+station+dual+monitor&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🔌 Thunderbolt / USB-C Dock</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=mechanical+keyboard+wireless+mac+windows+developer&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>⌨️ Mechanical Keyboard</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=4k+usb+c+monitor+programming+27+inch&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🖥️ 4K USB-C Dev Monitor</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=yubikey+5c+nfc+hardware+security+key&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🔐 Hardware Security Key</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=ergonomic+vertical+wireless+mouse+developer&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🖱️ Ergonomic Dev Mouse</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=aluminum+laptop+stand+macbook+pro&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>💻 Aluminum Laptop Stand</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=noise+cancelling+headphones+wireless+coding&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>🎧 ANC Focus Headphones</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+            <a href="https://www.amazon.com/s?k=nvme+external+ssd+2tb+usb+c&tag=supply4uapps-20" target="_blank" rel="noopener noreferrer sponsored" style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);color:var(--text-main);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>💾 Fast USB-C NVMe SSD</span><span style="color:var(--accent-cyan);font-weight:700;">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="s4u-citations" aria-label="References and standards" style="max-width:1060px;margin:20px auto 0;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);font-size:13px;line-height:1.55;opacity:.88;"><strong>References &amp; standards:</strong> <a href="https://datatracker.ietf.org/doc/html/rfc8259" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">IETF RFC 8259 (JSON Standard)</a> &middot; <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">IETF RFC 7519 (JSON Web Tokens)</a> &middot; <a href="https://datatracker.ietf.org/doc/html/rfc4648" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">IETF RFC 4648 (Base64 & Base64URL)</a> &middot; <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">W3C WCAG 2.1 Contrast Guidelines</a></section>
+<!-- SUPPLY4U_ECOSYSTEM_BAR -->
+<div class="s4u-apps s4u-apps-9 no-print" role="navigation" aria-label="Apps from Supply4u Studio" style="--s4u-ink:var(--text-main);--s4u-end:120px">
+  <p class="s4u-apps-title">More from Supply4u Studio</p>
+  <ul class="s4u-apps-list">
+    <li><a class="s4u-app" href="https://supply4uapps.com/instantinvoice/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/instantinvoice.webp?v=3" alt="Instant Invoice icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Instant Invoice</b><small>PDF invoices and estimates</small></span></a></li>
+    <li><a class="s4u-app" href="https://landlordproof.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/landlordproof.webp?v=3" alt="LandlordProof icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>LandlordProof</b><small>Rental condition photos</small></span></a></li>
+    <li><a class="s4u-app" href="https://slipstashapp.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/slipstash.webp?v=3" alt="SlipStash icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>SlipStash</b><small>Receipt and return tracker</small></span></a></li>
+    <li><a class="s4u-app" href="https://subwirepro.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/subwirepro.webp?v=3" alt="SubWire Pro icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>SubWire Pro</b><small>Subwoofer wiring diagrams</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/housewire/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/housewire.webp?v=3" alt="HouseWire icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>HouseWire</b><small>Home wiring guide</small></span></a></li>
+    <li><a class="s4u-app" href="https://serenityai.chat" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/serenity.webp?v=3" alt="Serenity AI icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Serenity AI</b><small>Mood journal and calm</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/wrenchguide/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/wrenchguide.webp?v=3" alt="WrenchGuide icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>WrenchGuide</b><small>Car repair and OBD2 codes</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com/dailyverse/" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/dailyverse.webp?v=3" alt="Daily Verse icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Daily Verse</b><small>A Bible verse for each day</small></span></a></li>
+    <li><a class="s4u-app" href="https://supply4uapps.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/supply4u.webp?v=3" alt="Supply4u Studio icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>Supply4u Studio</b><small>See every app and tool</small></span></a></li>
+  </ul>
+  <div class="s4u-channel">
+    <a class="s4u-app" href="https://appreleasebench.com" target="_blank" rel="noopener noreferrer"><img src="/s4u-apps/appreleasebench.webp?v=3" alt="App Release Bench icon" width="40" height="40" loading="lazy" decoding="async"><span class="s4u-app-text"><b>App Release Bench</b><small>Video tutorials for publishing Android and iPhone apps</small></span></a>
+    <a class="s4u-sub" href="https://www.youtube.com/@AppReleaseBench?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to App Release Bench on YouTube"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#c00"/></svg><span>Subscribe</span></a>
+  </div>
+</div>
+<!-- /SUPPLY4U_ECOSYSTEM_BAR -->
+<!-- S4U_LANG --><p style="text-align:center;margin:14px 0;font-size:14px"><a href="/es/" hreflang="es" lang="es" style="color:inherit;text-decoration:underline;display:inline-block;padding:6px 10px">Ver esta página en español</a></p><!-- /S4U_LANG -->
+    </div>
+    </main>
+  </div>
+
+  <!-- Raycast / Spotlight Style Command Palette Modal -->
+  <div class="command-palette-backdrop" id="commandPaletteBackdrop">
+    <div class="command-palette-dialog">
+      <div class="palette-input-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--text-dim);">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="palette-search-input" id="paletteSearchInput" placeholder="Type a tool name or action (e.g. curl, sql, markdown, diff)..." autocomplete="off" aria-label="Search DevArmory tools">
+        <span style="font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono), monospace;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;">ESC to close</span>
+      </div>
+
+      <div class="palette-results-list" id="paletteResultsList"></div>
+
+      <div class="palette-footer">
+        <span>Use <strong>↑</strong> <strong>↓</strong> to navigate</span>
+        <span>Press <strong>Enter</strong> to open tool</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal (?) -->
+  <div class="command-palette-backdrop" id="shortcutsModalBackdrop">
+    <div class="command-palette-dialog" style="max-width:480px;padding:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="color:#fff;font-size:1.15rem;">Keyboard Shortcuts</h3>
+        <button id="closeShortcutsBtn" style="background:none;border:none;color:var(--text-dim);font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Open Command Palette</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">⌘K / Ctrl+K</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Execute / Format Tool</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">⌘Enter / Ctrl+Enter</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+          <span>Show Shortcuts Guide</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">?</kbd>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+          <span>Close Active Modal</span>
+          <kbd style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;font-family:var(--font-mono), monospace;">Escape</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" style="color:var(--accent-emerald);">
+      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+    </svg>
+    <span id="toastMsg">Copied to clipboard!</span>
+  </div>
+
+  <script src="/qr-code.js" defer></script>
+  <script src="/app.js?v=3.7" defer></script>
+  <script src="/tools-v2.js?v=2.5" defer></script>
+  <script src="/enhancements.js?v=7" defer></script>
+  <script>
+    if (navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+      navigator.modelContext.registerTool({
+        name: "list_devarmory_tools",
+        description: "List available client-side developer tools on DevArmory",
+        inputSchema: { type: "object", properties: { query: { type: "string" } } },
+        execute: async ({ query = "" } = {}) => {
+          const q = String(query).toLowerCase();
+          const cards = [...document.querySelectorAll("#hubToolsGrid [data-tool], #hubToolsGrid a")];
+          return cards.map((el) => el.textContent.trim()).filter((t) => !q || t.toLowerCase().includes(q)).slice(0, 30);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

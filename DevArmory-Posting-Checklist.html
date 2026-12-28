@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevArmory posting checklist</title><style>
+body{font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px;color:#0f172a;background:#f8fafc}
+h1{font-size:28px} section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 20px 16px;margin:18px 0}
+section.is-done{opacity:.5} h2{font-size:20px} h2 input{transform:scale(1.4);margin-right:8px} h2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px} .go{background:#2563eb;color:#fff;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:8px;white-space:nowrap} .go:hover{background:#1d4ed8} .note{color:#475569;margin-top:-6px}
+a{color:#2563eb} code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:14px}
+.code{position:relative;margin:10px 0} pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;max-height:420px;overflow:auto}
+.copy{position:absolute;top:8px;right:8px;background:#2563eb;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.copy.ok{background:#16a34a} table{border-collapse:collapse;width:100%;margin:10px 0} td,th{border:1px solid #e2e8f0;padding:6px 10px;text-align:left;vertical-align:top} th{background:#f1f5f9}
+#progress{position:sticky;top:0;background:#f8fafc;padding:8px 0;font-weight:600;z-index:2}
+</style></head><body><div id="progress"></div><h1>DevArmory posting checklist</h1><p>Go down the list one site at a time. For each site you get: the address to open, then the exact text for each box. Tick a site off once it's posted.</p><p>Before you start:</p><ul><li>Post from your own accounts, and post no more than 1–2 sites a day.</li><li>Reply to every comment in the first few hours.</li><li>Never write "no ads" or "no tracking" (the site has AdSense). Say "nothing you paste leaves your browser" instead.</li></ul><section><h2><label><input type="checkbox" class="done" id="s1"> 1. dev.to — Article 1 (401 vs 403)</label><a class="go" href="https://dev.to/new" target="_blank">Open dev.to/new ↗</a></h2><table><tr><th>Box on the page</th><th>What to put</th></tr><tr><td><strong>New post title here…</strong></td><td><code>401 vs 403 — the one-line rule (and the 3 places APIs get it wrong)</code></td></tr><tr><td><strong>Add up to 4 tags…</strong></td><td>type each tag and press Enter: <code>webdev</code>, <code>api</code>, <code>http</code>, <code>beginners</code></td></tr><tr><td><strong>Write your post content here…</strong></td><td>click <strong>Copy</strong> on the block below and paste</td></tr><tr><td><strong>Advanced Options</strong> (bottom) → <strong>Canonical URL</strong></td><td><code><a href="https://devarmory.org/guides/http-401-vs-403/" target="_blank">https://devarmory.org/guides/http-401-vs-403/</a></code></td></tr><tr><td><strong>AI Disclosure</strong> (bottom)</td><td>tick it, since this article was written with AI help (dev.to's rules ask for this)</td></tr></table><p>Then click <strong>Preview</strong> at the top to check it, and click <strong>Publish</strong>.</p><p><strong>Post content:</strong></p><div class="code"><button class="copy" data-t="c1">Copy</button><pre id="c1">**401 Unauthorized** means &quot;I don&#x27;t know who you are.&quot;
+**403 Forbidden** means &quot;I know who you are, and the answer is still no.&quot;
+
+That&#x27;s the whole rule. The confusion comes from the name: 401 says *Unauthorized* but really means *unauthenticated*.
+
+## When to send 401
+- No credentials at all (missing `Authorization` header, no session cookie)
+- Credentials that don&#x27;t check out: expired JWT, bad signature, revoked API key
+- The fix is **retry with (new) credentials**: log in again, refresh the token
+
+A spec-correct 401 includes a `WWW-Authenticate` header telling the client how to authenticate, e.g. `WWW-Authenticate: Bearer`.
+
+## When to send 403
+- The user is logged in but lacks the role or scope (`viewer` trying to delete)
+- The action is blocked by policy no matter who asks (IP allow-list, feature disabled)
+- Logging in again **won&#x27;t help**, so the client shouldn&#x27;t loop on refresh
+
+## The 3 common mistakes
+1. **Returning 403 for an expired token.** The client thinks it&#x27;s a permissions problem and never refreshes. Expired = 401.
+2. **Returning 401 for &quot;wrong role.&quot;** The client refreshes the token, retries, gets 401 again — infinite loop.
+3. **Leaking existence.** If a user shouldn&#x27;t even know a resource exists (another tenant&#x27;s invoice), many APIs return **404** instead of 403. GitHub does this for private repos.
+
+## Quick decision table
+
+| Situation | Status |
+|---|---|
+| No token | 401 |
+| Expired / invalid token | 401 |
+| Valid token, missing scope/role | 403 |
+| Valid token, resource hidden from this user | 404 |
+
+I keep a longer write-up with more edge cases here: [401 vs 403 explained](https://devarmory.org/guides/http-401-vs-403/), plus a searchable [HTTP status code reference](https://devarmory.org/http-status-codes/).</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s2"> 2. AlternativeTo</label><a class="go" href="https://alternativeto.net" target="_blank">Open alternativeto.net ↗</a></h2><p class="note">sign in, then click <strong>Add application</strong>.</p><table><tr><th>Box</th><th>What to put</th></tr><tr><td>Name</td><td><code>DevArmory</code></td></tr><tr><td>Website</td><td><code><a href="https://devarmory.org" target="_blank">https://devarmory.org</a></code></td></tr><tr><td>Short description</td><td><code>27 free developer tools that run entirely in your browser.</code></td></tr><tr><td>Description</td><td>see below</td></tr><tr><td>Platforms</td><td>Online / Web, Chrome OS, Self-hosted: <strong>no</strong></td></tr><tr><td>License</td><td>Free</td></tr><tr><td>Tags</td><td><code>developer-tools</code>, <code>json</code>, <code>privacy-focused</code>, <code>offline</code>, <code>web-based</code></td></tr><tr><td>Alternative to</td><td><code>CyberChef</code>, <code>DevToys</code>, <code>IT-Tools</code>, <code>JSON Formatter</code></td></tr></table><p><strong>Description:</strong></p><div class="code"><button class="copy" data-t="c2">Copy</button><pre id="c2">Free collection of 27 developer tools that run entirely in the browser: JSON formatter and converters (TypeScript, Zod, Go, Pydantic, SQL), YAML/CSV conversion, cURL to code, JWT decoder, cron explainer, chmod and CIDR calculators, regex tester. Nothing you paste is uploaded. Works offline as a PWA.</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s3"> 3. SaaSHub</label><a class="go" href="https://www.saashub.com/submit" target="_blank">Open www.saashub.com/submit ↗</a></h2><table><tr><th>Box</th><th>What to put</th></tr><tr><td>Product name</td><td><code>DevArmory</code></td></tr><tr><td>URL</td><td><code><a href="https://devarmory.org" target="_blank">https://devarmory.org</a></code></td></tr><tr><td>Tagline</td><td><code>27 developer tools that never upload what you paste</code></td></tr><tr><td>Description</td><td>the same description as AlternativeTo (above)</td></tr><tr><td>Category</td><td>Developer Tools</td></tr><tr><td>Pricing</td><td>Free</td></tr></table></section><section><h2><label><input type="checkbox" class="done" id="s4"> 4. GitHub — free-for-dev list</label><a class="go" href="https://github.com/ripienaar/free-for-dev" target="_blank">Open github.com/ripienaar/free-for-dev ↗</a></h2><p class="note">then open <code>README.md</code> and click the ✏️ pencil icon. GitHub will make a copy of the repo for you.</p><p><strong>How:</strong> find the <strong>Miscellaneous</strong> section and add this line in alphabetical order. Then click <strong>Propose changes</strong> and <strong>Create pull request</strong>.</p><div class="code"><button class="copy" data-t="c3">Copy</button><pre id="c3">  * [DevArmory](https://devarmory.org) — 27 free developer tools that run fully in the browser (JSON → TS/Zod/Go/SQL, YAML, cURL → code, JWT, cron, regex, CIDR); no input is uploaded.</pre></div><p><strong>Pull request title:</strong> <code>Add DevArmory to Miscellaneous</code> <strong>Pull request description:</strong> <code>Free, browser-only developer utilities (no signup, nothing uploaded). Added one line in alphabetical order.</code></p></section><section><h2><label><input type="checkbox" class="done" id="s5"> 5. dev.to — Article 2 (YAML traps)</label><a class="go" href="https://dev.to/new" target="_blank">Open dev.to/new ↗</a></h2><table><tr><th>Box on the page</th><th>What to put</th></tr><tr><td><strong>New post title here…</strong></td><td><code>The YAML Norway problem and 4 other ways YAML silently changes your data</code></td></tr><tr><td><strong>Add up to 4 tags…</strong></td><td>type each tag and press Enter: <code>yaml</code>, <code>devops</code>, <code>kubernetes</code>, <code>python</code></td></tr><tr><td><strong>Write your post content here…</strong></td><td>click <strong>Copy</strong> on the block below and paste</td></tr><tr><td><strong>Advanced Options</strong> (bottom) → <strong>Canonical URL</strong></td><td><code><a href="https://devarmory.org/yaml-to-json/" target="_blank">https://devarmory.org/yaml-to-json/</a></code></td></tr><tr><td><strong>AI Disclosure</strong> (bottom)</td><td>tick it, since this article was written with AI help (dev.to's rules ask for this)</td></tr></table><p>Then click <strong>Preview</strong> at the top to check it, and click <strong>Publish</strong>.</p><p><strong>Post content:</strong></p><div class="code"><button class="copy" data-t="c4">Copy</button><pre id="c4">YAML looks like it has no types. It has lots of them — and older parsers guess them for you.
+
+Most of these traps come from **YAML 1.1** rules, which PyYAML and plenty of other tools still use. YAML 1.2 parsers (like js-yaml&#x27;s default schema) are stricter, so the *same file* can mean different things in different tools.
+
+## 1. The Norway problem
+```yaml
+countries: [GB, FR, NO]
+```
+A YAML 1.1 parser reads `NO` as boolean `false`. Same for `yes`, `no`, `on`, `off`, `y`, `n`.
+**Fix:** quote it — `&quot;NO&quot;`.
+
+## 2. Version numbers that lose a digit
+```yaml
+version: 1.10
+```
+That&#x27;s the float `1.1`. Your release just went backwards.
+**Fix:** `version: &quot;1.10&quot;`.
+
+## 3. File modes turning into decimals
+```yaml
+mode: 0755
+```
+In YAML 1.1 a leading zero means octal, so you get `493`. Some tools want that, most humans don&#x27;t expect it.
+**Fix:** quote it, or be explicit about what your tool expects.
+
+## 4. Times that become numbers
+```yaml
+port_map: 22:22
+```
+YAML 1.1 has base-60 integers, so `22:22` can become `1342`. This one bit Docker Compose users for years.
+**Fix:** `&quot;22:22&quot;`.
+
+## 5. Strings that are secretly null
+```yaml
+middle_name: ~
+nickname: null
+```
+Both are `null`, not the text &quot;~&quot; or &quot;null&quot;.
+
+## The habit that prevents all five
+Quote anything that&#x27;s meant to be a string but *looks* like a number, boolean, time or null. And when in doubt, convert the file to JSON and look at what you actually got — JSON has no guessing.
+
+I built a [YAML ↔ JSON converter](https://devarmory.org/yaml-to-json/) that runs entirely in your browser (nothing is uploaded), so it&#x27;s safe for config files with secrets in them.</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s6"> 6. Reddit — r/webdev (Saturdays only)</label><a class="go" href="https://www.reddit.com/r/webdev/submit" target="_blank">Open www.reddit.com/r/webdev/submit ↗</a></h2><p class="note">(Saturday only; other days the post gets removed)</p><p><strong>Title:</strong></p><div class="code"><button class="copy" data-t="c5">Copy</button><pre id="c5">[Showoff Saturday] I built 27 dev tools that run entirely in your browser — nothing you paste is uploaded</pre></div><p><strong>Body:</strong></p><div class="code"><button class="copy" data-t="c6">Copy</button><pre id="c6">I kept pasting JWTs, API payloads and cURL commands with bearer tokens into random online formatters, then realised many of them send your input to their server.
+
+So I built DevArmory: https://devarmory.org
+
+Everything runs client-side — you can open the Network tab and watch: your input never leaves the page.
+
+What&#x27;s in it:
+- JSON formatter/validator, JSON → TypeScript / Zod / Go / Pydantic / SQL
+- YAML ↔ JSON ↔ CSV, side-by-side diff
+- cURL → fetch / Axios / Python / Go / Rust / PHP
+- JWT decoder, cron explainer, chmod calculator, CIDR calculator, regex tester
+- ⌘K command palette, installable as an offline PWA
+
+It&#x27;s free and ad-supported. I&#x27;d genuinely like to know: which tool do you reach for weekly that isn&#x27;t here?</pre></div><p><strong>Flair:</strong> Showoff Saturday</p></section><section><h2><label><input type="checkbox" class="done" id="s7"> 7. Reddit — r/SideProject</label><a class="go" href="https://www.reddit.com/r/SideProject/submit" target="_blank">Open www.reddit.com/r/SideProject/submit ↗</a></h2><p><strong>Title:</strong></p><div class="code"><button class="copy" data-t="c7">Copy</button><pre id="c7">DevArmory: 27 developer tools in one tab, all client-side</pre></div><p><strong>Body:</strong></p><div class="code"><button class="copy" data-t="c8">Copy</button><pre id="c8">I kept pasting JWTs, API payloads and cURL commands with bearer tokens into random online formatters, then realised many of them send your input to their server.
+
+So I built DevArmory: https://devarmory.org
+
+Everything runs client-side — open the Network tab and watch: your input never leaves the page.
+
+What&#x27;s in it:
+- JSON formatter/validator, JSON → TypeScript / Zod / Go / Pydantic / SQL
+- YAML ↔ JSON ↔ CSV, side-by-side diff
+- cURL → fetch / Axios / Python / Go / Rust / PHP
+- JWT decoder, cron explainer, chmod calculator, CIDR calculator, regex tester
+- ⌘K command palette, installable as an offline PWA
+
+Stack is plain HTML/CSS/JS, no framework, with a statically generated page for each tool. It&#x27;s free and ad-supported.
+
+Happy to answer anything about building or ranking a tools site — and tell me which tool you&#x27;d want added next.</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s8"> 8. Reddit — r/Python</label><a class="go" href="https://www.reddit.com/r/Python/submit" target="_blank">Open www.reddit.com/r/Python/submit ↗</a></h2><p><strong>Title:</strong></p><div class="code"><button class="copy" data-t="c9">Copy</button><pre id="c9">PSA: requests has no default timeout — a converted curl command can hang forever</pre></div><p><strong>Body</strong> (use Reddit's Markdown editor so the code block shows correctly):</p><div class="code"><button class="copy" data-t="c10">Copy</button><pre id="c10">When you translate a curl command to `requests`, one thing silently disappears: **requests waits forever by default.** No timeout, no error, your worker just hangs.
+
+```python
+import requests
+
+resp = requests.post(
+    &quot;https://api.example.com/v1/users&quot;,
+    json={&quot;name&quot;: &quot;Ada&quot;},           # sets Content-Type: application/json for you
+    headers={&quot;Authorization&quot;: &quot;Bearer &lt;token&gt;&quot;},
+    timeout=(5, 30),                 # 5s to connect, 30s to read
+)
+resp.raise_for_status()              # curl -f equivalent; requests won&#x27;t raise on 4xx/5xx otherwise
+```
+
+Other things that get lost in translation:
+- `curl -k` → `verify=False` (don&#x27;t ship this)
+- `curl -L` → requests follows redirects by default, but drops the `Authorization` header when the redirect goes to another host
+- `-d &#x27;{&quot;a&quot;:1}&#x27;` → use `json=`, not `data=`, or you&#x27;ll send form data
+
+I wrote up the full curl-flag → requests mapping here if useful: https://devarmory.org/curl-to-python/ (it also converts a pasted command, all in-browser).</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s9"> 9. Reddit — r/devops</label><a class="go" href="https://www.reddit.com/r/devops/submit" target="_blank">Open www.reddit.com/r/devops/submit ↗</a></h2><p><strong>Title:</strong></p><div class="code"><button class="copy" data-t="c11">Copy</button><pre id="c11">5 ways YAML silently changes your config (the Norway problem and friends)</pre></div><p><strong>Body:</strong> copy the post content from step 5 (Article 2) and paste it.</p></section><section><h2><label><input type="checkbox" class="done" id="s10"> 10. Reddit — r/node</label><a class="go" href="https://www.reddit.com/r/node/submit" target="_blank">Open www.reddit.com/r/node/submit ↗</a></h2><p><strong>Title:</strong></p><div class="code"><button class="copy" data-t="c12">Copy</button><pre id="c12">Two fetch() gotchas when you port a curl command: it doesn&#x27;t fail on 404, and it never times out</pre></div><p><strong>Body:</strong></p><div class="code"><button class="copy" data-t="c13">Copy</button><pre id="c13">Porting `curl -f` to `fetch` is not a 1:1 swap:
+
+1. **fetch only rejects on network errors.** A 404 or 500 resolves normally, so check `res.ok` yourself.
+2. **There&#x27;s no default timeout.** Use `AbortSignal.timeout()` (Node 17.3+ and modern browsers).
+
+```js
+const res = await fetch(&quot;https://api.example.com/v1/users&quot;, {
+  method: &quot;POST&quot;,
+  headers: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    Authorization: &quot;Bearer &lt;token&gt;&quot;,
+  },
+  body: JSON.stringify({ name: &quot;Ada&quot; }),
+  signal: AbortSignal.timeout(30_000),
+});
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const data = await res.json();
+```
+
+Also: `body` must be a string — passing a plain object sends `[object Object]`.
+
+Full curl-flag → fetch mapping (and a converter that runs in the browser): https://devarmory.org/curl-to-fetch/</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s11"> 11. Hacker News — Show HN</label><a class="go" href="https://news.ycombinator.com/submit" target="_blank">Open news.ycombinator.com/submit ↗</a></h2><p class="note">(best Tue–Thu, 8–10am US Eastern)</p><table><tr><th>Box</th><th>What to put</th></tr><tr><td>title</td><td><code>Show HN: DevArmory – 27 browser-only dev tools (JSON→Zod/Go/SQL, cURL→code, JWT)</code></td></tr><tr><td>url</td><td><code><a href="https://devarmory.org" target="_blank">https://devarmory.org</a></code></td></tr><tr><td>text</td><td>leave empty</td></tr></table><p><strong>Then right away, post this as the first comment on your submission:</strong></p><div class="code"><button class="copy" data-t="c14">Copy</button><pre id="c14">Hi HN — I built DevArmory because I didn&#x27;t like pasting JWTs, API payloads and curl commands with bearer tokens into online tools that process input on their servers.
+
+Every tool runs client-side; you can check the Network tab while using it. It&#x27;s a static site (plain JS, no framework), installable as an offline PWA, with a ⌘K palette and share links that keep state in the URL hash rather than a database.
+
+Tools: JSON formatter + JSON → TypeScript/Zod/Go/Pydantic/SQL, YAML/JSON/CSV conversion, diff, cURL → fetch/Axios/Python/Go/Rust/PHP, JWT decoder, cron explainer, chmod and CIDR calculators, regex tester, hashes, UUIDs, image compression.
+
+It&#x27;s free and has ads to cover hosting. Feedback on the converters is especially welcome — edge cases in curl parsing are endless.</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s12"> 12. Product Hunt</label><a class="go" href="https://www.producthunt.com/posts/new" target="_blank">Open www.producthunt.com/posts/new ↗</a></h2><table><tr><th>Box</th><th>What to put</th></tr><tr><td>Name</td><td><code>DevArmory</code></td></tr><tr><td>Tagline</td><td><code>27 developer tools that never upload what you paste</code></td></tr><tr><td>Link</td><td><code><a href="https://devarmory.org" target="_blank">https://devarmory.org</a></code></td></tr><tr><td>Topics</td><td>Developer Tools, Privacy, Productivity</td></tr><tr><td>Pricing</td><td>Free</td></tr><tr><td>Description</td><td>the same description as AlternativeTo (step 2)</td></tr><tr><td>Images</td><td>3 screenshots: homepage with ⌘K palette open, cURL → Python, JSON → Zod</td></tr></table><p><strong>First comment (post it as the maker on launch day):</strong></p><div class="code"><button class="copy" data-t="c15">Copy</button><pre id="c15">Hi Product Hunt 👋
+
+I made DevArmory because I didn&#x27;t want to paste JWTs, API payloads and curl commands with bearer tokens into online tools that process them on a server.
+
+All 27 tools run in your browser — JSON to TypeScript/Zod/Go/SQL, cURL to code, JWT decoder, cron, chmod, CIDR, regex and more. It installs as an offline app and has a ⌘K palette to jump between tools.
+
+It&#x27;s free (ad-supported). What tool should I add next?</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s13"> 13. X (Twitter)</label><a class="go" href="https://x.com/compose/post" target="_blank">Open x.com/compose/post ↗</a></h2><p><strong>Post 1:</strong></p><div class="code"><button class="copy" data-t="c16">Copy</button><pre id="c16">Pasting a production JWT into a random online decoder = sending it to someone else&#x27;s server.
+
+DevArmory runs 27 dev tools entirely in your browser:
+• JSON → TypeScript / Zod / Go / SQL
+• cURL → fetch / Python / Go / Rust
+• JWT, cron, chmod, CIDR, regex
+
+Nothing you paste leaves the page. Free: https://devarmory.org</pre></div><p><strong>Post 2 (a few days later):</strong></p><div class="code"><button class="copy" data-t="c17">Copy</button><pre id="c17">YAML 1.1 reads `country: NO` as false.
+And `version: 1.10` as 1.1.
+And `22:22` as 1342.
+
+Quote your strings. Or paste the file into a YAML→JSON converter and see what you really have:
+https://devarmory.org/yaml-to-json/</pre></div></section><section><h2><label><input type="checkbox" class="done" id="s14"> 14. LinkedIn</label><a class="go" href="https://www.linkedin.com/feed/" target="_blank">Open www.linkedin.com/feed ↗</a></h2><p class="note">and click <strong>Start a post</strong>.</p><div class="code"><button class="copy" data-t="c18">Copy</button><pre id="c18">Pasting a production JWT or customer JSON into a random online formatter means sending it to someone else&#x27;s server.
+
+So I built DevArmory — 27 developer tools that run entirely in your browser:
+
+• JSON → TypeScript, Zod, Go, Pydantic and SQL
+• cURL → fetch, Axios, Python, Go, Rust and PHP
+• YAML ↔ JSON, side-by-side diff
+• JWT decoder, cron explainer, chmod and CIDR calculators, regex tester
+
+Nothing you paste leaves the page, and it works offline.
+
+Free to use: https://devarmory.org
+
+#webdev #developers #programming #privacy</pre></div><p>You can attach the video that's already in the Website folder: <code>DevArmory-cURL-to-Python-LinkedIn-More-Converters.mp4</code>.</p></section>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.t).innerText;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)});
+const boxes=[...document.querySelectorAll('.done')];
+function upd(){let d=0;boxes.forEach(x=>{x.closest('section').classList.toggle('is-done',x.checked);if(x.checked)d++;localStorage.setItem('da-'+x.id,x.checked?'1':'')});document.getElementById('progress').textContent=d+' of '+boxes.length+' sites posted'}
+boxes.forEach(x=>{x.checked=!!localStorage.getItem('da-'+x.id);x.onchange=upd});upd();
+</script></body></html>
