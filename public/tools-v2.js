@@ -95,10 +95,17 @@
     const grid = document.getElementById('hubToolsGrid');
     const search = document.getElementById('hubSearchInput');
     const catRow = document.getElementById('hubCatPills');
+    const sortSelect = document.getElementById('hubSortSelect');
+    const countLabel = document.getElementById('hubCountLabel');
     if (!grid) return;
 
+    const ALL_TOOLS = (Array.isArray(window.DEVARMORY_ALL_TOOLS) && window.DEVARMORY_ALL_TOOLS.length)
+      ? window.DEVARMORY_ALL_TOOLS
+      : HUB_TOOLS;
+
     let activeCat = 'All';
-    const cats = ['All', 'Code & Data', 'Web & API', 'DevOps & Network', 'Design & CSS', 'Security & Crypto', 'Cheatsheets'];
+    const cats = ['All', 'New', 'Code & Data', 'Web & API', 'DevOps & Network', 'Design & CSS', 'Security & Crypto', 'Cheatsheets'];
+    const catOrder = new Map(cats.slice(2).map((c, i) => [c, i]));
 
     const TOOL_SLUGS = {
       hub: '/', json: '/json-formatter/', diff: '/diff-checker/', curl: '/curl-to-code/',
@@ -112,15 +119,10 @@
       regex: '/regex-tester/', git: '/git-cheat-sheet/', cheatsheets: '/cheatsheets/'
     };
 
-    function renderGrid() {
-      const q = (search ? search.value : '').trim().toLowerCase();
-      const filtered = HUB_TOOLS.filter(t => {
-        const matchCat = activeCat === 'All' || t.cat === activeCat;
-        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      grid.innerHTML = filtered.map(t => `
-        <a href="${TOOL_SLUGS[t.id] || ('/#/' + t.id)}" class="hub-tool-card" data-open-tool="${t.id}" style="text-decoration:none;color:inherit;">
+    function cardHtml(t) {
+      const href = t.href || TOOL_SLUGS[t.id] || ('/#/' + (t.id || t.slug));
+      return `
+        <a href="${href}" class="hub-tool-card" data-open-tool="${t.id || t.slug}" style="text-decoration:none;color:inherit;">
           <div class="hub-card-top">
             <span class="hub-card-cat">${t.cat}</span>
             ${t.isNew ? '<span class="hub-new-badge">NEW</span>' : ''}
@@ -128,14 +130,61 @@
           <h4>${t.name}</h4>
           <p>${t.desc}</p>
         </a>
-      `).join('');
+      `;
+    }
+
+    function renderGrid() {
+      const q = (search ? search.value : '').trim().toLowerCase();
+      const sortMode = sortSelect ? sortSelect.value : 'category';
+
+      const filtered = ALL_TOOLS.filter(t => {
+        const matchCat = activeCat === 'All' || (activeCat === 'New' ? !!t.isNew : t.cat === activeCat);
+        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q) || (t.slug && t.slug.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortMode === 'az') return a.name.localeCompare(b.name);
+        if (sortMode === 'za') return b.name.localeCompare(a.name);
+        if (sortMode === 'newest') {
+          if (!!a.isNew !== !!b.isNew) return a.isNew ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        }
+        // 'category' default: category order -> newest first -> A-Z
+        const ca = catOrder.has(a.cat) ? catOrder.get(a.cat) : 99;
+        const cb = catOrder.has(b.cat) ? catOrder.get(b.cat) : 99;
+        if (ca !== cb) return ca - cb;
+        if (!!a.isNew !== !!b.isNew) return a.isNew ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${filtered.length} of ${ALL_TOOLS.length} tools`;
+      }
+
+      if (sortMode === 'category' && activeCat === 'All' && !q && filtered.length) {
+        let htmlOut = '';
+        let lastCat = '';
+        const catCounts = new Map();
+        filtered.forEach(t => catCounts.set(t.cat, (catCounts.get(t.cat) || 0) + 1));
+        filtered.forEach(t => {
+          if (t.cat !== lastCat) {
+            lastCat = t.cat;
+            htmlOut += `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);"><h3 style="margin:0;font-size:1rem;color:var(--accent-cyan);">${t.cat}</h3><span style="font-size:0.8rem;color:var(--text-muted);">${catCounts.get(t.cat)} tools</span></div>`;
+          }
+          htmlOut += cardHtml(t);
+        });
+        grid.innerHTML = htmlOut;
+      } else {
+        grid.innerHTML = filtered.map(cardHtml).join('');
+      }
 
       grid.querySelectorAll('[data-open-tool]').forEach(card => {
         card.addEventListener('click', function (e) {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           const href = card.getAttribute('href');
           if (window.location.protocol !== 'chrome-extension:' && href && href.startsWith('/')) {
-            return; // Follow real SEO URL directly
+            return;
           }
           e.preventDefault();
           const id = card.getAttribute('data-open-tool');
@@ -147,7 +196,12 @@
     }
 
     if (catRow) {
-      catRow.innerHTML = cats.map(c => `<button type="button" class="hub-cat-pill ${c === 'All' ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+      const counts = { All: ALL_TOOLS.length, New: ALL_TOOLS.filter(t => t.isNew).length };
+      ALL_TOOLS.forEach(t => { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+      catRow.innerHTML = cats.map(c => {
+        const label = c === 'New' ? `✨ New (${counts.New || 0})` : `${c} (${counts[c] || 0})`;
+        return `<button type="button" class="hub-cat-pill ${c === 'All' ? 'active' : ''}" data-cat="${c}">${label}</button>`;
+      }).join('');
       catRow.querySelectorAll('.hub-cat-pill').forEach(btn => {
         btn.addEventListener('click', function () {
           catRow.querySelectorAll('.hub-cat-pill').forEach(b => b.classList.remove('active'));
@@ -158,6 +212,7 @@
       });
     }
     if (search) search.addEventListener('input', renderGrid);
+    if (sortSelect) sortSelect.addEventListener('change', renderGrid);
     renderGrid();
   }
 

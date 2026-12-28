@@ -506,6 +506,18 @@
           <section class="da-web-ad" id="devArmoryWebAd" aria-label="DevArmory advertising">
             <div class="da-web-ad-slot"></div>
           </section>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px;">
+            <div id="hubCountLabel" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Showing all tools</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label for="hubSortSelect" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Sort:</label>
+              <select id="hubSortSelect" class="text-field" style="padding:6px 12px;font-size:0.85rem;border-radius:8px;width:auto;">
+                <option value="category">By Category (New First)</option>
+                <option value="newest">Newest First</option>
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+              </select>
+            </div>
+          </div>
           <div class="hub-grid" id="hubToolsGrid" style="min-height:1100px;"></div>
         
           <section class="seo-article-card">
@@ -1588,7 +1600,8 @@
 
   <script src="/qr-code.js" defer></script>
   <script src="/app.js?v=3.7" defer></script>
-  <script src="/tools-v2.js?v=2.5" defer></script>
+  <script src="/tools-catalog.js?v=1.0" defer></script>
+  <script src="/tools-v2.js?v=2.6" defer></script>
   <script src="/enhancements.js?v=7" defer></script>
   <script>
     if (navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
