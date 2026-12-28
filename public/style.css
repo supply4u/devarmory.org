@@ -1737,10 +1737,20 @@ body.light-mode .da-floating-dock {
 }
 
 .da-footer-links {
-  margin-top: 28px;
-  margin-bottom: 84px;
-  padding: 18px 16px 12px;
+  margin-top: 24px;
+  margin-bottom: 92px;
+  padding: 18px 12px 16px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.da-footer-links > div {
+  gap: 6px !important;
+}
+
+.da-footer-links a {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
 }
 
 .da-faq-list {
