@@ -621,7 +621,11 @@ cards_html = "\n".join(
         heading=f"All {len(all_dirs)} Developer Tools & References",
         desc="Browse every offline-ready developer tool, converter, and reference sheet on DevArmory.",
         slug="tools",
-        body=f'<div class="grid-cards">{cards_html}</div>',
+        body=f'''<section class="tool-card" style="margin-bottom:20px;">
+          <div class="card-title">About DevArmory &amp; Privacy</div>
+          <p style="margin:8px 0 0;color:var(--text-muted);line-height:1.6;">DevArmory is a suite of {len(all_dirs)} free developer utilities and reference sheets built for everyday coding workflows—formatting, converting, validating, debugging, and encoding data in seconds. Every tool runs 100% locally in your browser memory, so your JSON, JWTs, keys, and configs stay on your device and are never uploaded to external servers.</p>
+        </section>
+        <div class="grid-cards">{cards_html}</div>''',
         script="",
     ),
     encoding="utf-8",
