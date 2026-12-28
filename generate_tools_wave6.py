@@ -243,7 +243,7 @@ cards_html = "\n".join(
         script="",
     ).replace(
         "</body>",
-        '  <script src="/tools-catalog.js?v=1.1" defer></script>\n  <script src="/tools-v2.js?v=2.8" defer></script>\n  <script src="/enhancements.js?v=7" defer></script>\n  </body>',
+        '  <script src="/tools-catalog.js?v=1.1" defer></script>\n  <script src="/tools-v2.js?v=2.9" defer></script>\n  <script src="/enhancements.js?v=7" defer></script>\n  </body>',
     ),
     encoding="utf-8",
 )

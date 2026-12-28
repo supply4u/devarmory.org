@@ -162,18 +162,34 @@
       }
 
       if (sortMode === 'category' && activeCat === 'All' && !q && filtered.length) {
+        const isToolsPage = window.location.pathname.startsWith('/tools');
         let htmlOut = '';
         let lastCat = '';
+        let shownInCat = 0;
+        let totalShown = 0;
         const catCounts = new Map();
         filtered.forEach(t => catCounts.set(t.cat, (catCounts.get(t.cat) || 0) + 1));
         filtered.forEach(t => {
           if (t.cat !== lastCat) {
             lastCat = t.cat;
-            htmlOut += `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);"><h3 style="margin:0;font-size:1rem;color:var(--accent-cyan);">${t.cat}</h3><span style="font-size:0.8rem;color:var(--text-muted);">${catCounts.get(t.cat)} tools</span></div>`;
+            shownInCat = 0;
+            const totalCat = catCounts.get(t.cat);
+            const seeAllLink = (!isToolsPage && totalCat > 10)
+              ? `<a href="/tools/" style="color:var(--accent-cyan);text-decoration:none;font-weight:600;margin-left:10px;">See all ${totalCat} →</a>`
+              : '';
+            htmlOut += `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);"><h3 style="margin:0;font-size:1rem;color:var(--accent-cyan);">${t.cat}</h3><span style="font-size:0.8rem;color:var(--text-muted);">${(!isToolsPage && totalCat > 10) ? `10 of ${totalCat}` : `${totalCat} tools`}${seeAllLink}</span></div>`;
           }
+          if (!isToolsPage && shownInCat >= 10) return;
+          shownInCat++;
+          totalShown++;
           htmlOut += cardHtml(t);
         });
         grid.innerHTML = htmlOut;
+        if (countLabel) {
+          countLabel.textContent = isToolsPage
+            ? `Showing ${filtered.length} of ${ALL_TOOLS.length} tools`
+            : `Showing ${totalShown} featured tools (10 per category) · ${ALL_TOOLS.length} total`;
+        }
       } else {
         grid.innerHTML = filtered.map(cardHtml).join('');
       }
