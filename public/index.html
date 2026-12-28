@@ -490,10 +490,7 @@
             </div>
             <h2>The Developer's Everyday Utility Armory</h2>
             <p>Instant, offline-ready engineering tools that run 100% in your browser memory with no uploads of tool inputs and no required login. Press <kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;font-family:var(--font-mono), monospace;font-size:0.8rem;">⌘K</kbd> anytime to jump anywhere.</p>
-            <div class="hub-search-row">
-              <input type="text" class="text-field" id="hubSearchInput" placeholder="Search 150+ tools by name, category, or keyword (e.g. json, cidr, chmod, css, sql, docker)..." aria-label="Search all DevArmory tools">
-            </div>
-            <div style="width:100%;max-width:780px;margin:24px auto 22px;padding:14px 18px 16px;border-radius:14px;background:rgba(15,23,42,0.52);border:1px solid rgba(56,189,248,0.28);text-align:left;box-sizing:border-box;">
+            <div style="width:100%;max-width:780px;margin:20px auto 20px;padding:14px 18px 16px;border-radius:14px;background:rgba(15,23,42,0.52);border:1px solid rgba(56,189,248,0.28);text-align:left;box-sizing:border-box;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
                 <label for="daPasteDetectInput" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-cyan);">⚡ Quick-Detect Input</label>
                 <span style="font-size:0.78rem;color:var(--text-muted);">Drop in raw data to open the matching tool</span>
@@ -508,14 +505,17 @@
           </section>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px;">
             <div id="hubCountLabel" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Showing all tools</div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <label for="hubSortSelect" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Sort:</label>
-              <select id="hubSortSelect" class="text-field" style="padding:6px 12px;font-size:0.85rem;border-radius:8px;width:auto;">
-                <option value="category">By Category (New First)</option>
-                <option value="newest">Newest First</option>
-                <option value="az">A → Z</option>
-                <option value="za">Z → A</option>
-              </select>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1;justify-content:flex-end;">
+              <input type="text" class="text-field" id="hubSearchInput" style="flex:1;min-width:220px;max-width:380px;padding:7px 12px;font-size:0.85rem;border-radius:8px;" placeholder="Filter 159 tools (e.g. json, cidr, sql)..." aria-label="Filter all DevArmory tools">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="hubSortSelect" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Sort:</label>
+                <select id="hubSortSelect" class="text-field" style="padding:7px 12px;font-size:0.85rem;border-radius:8px;width:auto;">
+                  <option value="category">By Category (New First)</option>
+                  <option value="newest">Newest First</option>
+                  <option value="az">A → Z</option>
+                  <option value="za">Z → A</option>
+                </select>
+              </div>
             </div>
           </div>
           <div class="hub-grid" id="hubToolsGrid" style="min-height:1100px;"></div>
