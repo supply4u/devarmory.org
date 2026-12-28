@@ -1,8 +1,8 @@
-const CACHE_NAME = 'devarmory-v5.0';
+const CACHE_NAME = 'devarmory-v6.0';
 const ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=2.20',
+  '/style.css?v=2.25',
   '/app.js?v=3.7',
   '/consent.js?v=1.2',
   '/qr-code.js',
