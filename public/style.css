@@ -1920,3 +1920,52 @@ body.light-mode .da-home-pill {
 .seo-article-card a:not(.btn-action):not([class*="btn"]):hover { color: #7dd3fc; }
 body.light-mode .seo-article-card a:not(.btn-action):not([class*="btn"]) { color: #0369a1; }
 body.light-mode .seo-article-card a:not(.btn-action):not([class*="btn"]):hover { color: #075985; }
+
+/* Prevent CSS Grid / <pre> / <textarea> / #regexFlags / table horizontal overflows */
+.da-wrap,
+.da-grid > *,
+.tool-card > *,
+.seo-article-card,
+.seo-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.da-area,
+.da-input,
+pre.da-area,
+.seo-article-card pre {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+pre.da-area {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.seo-article-card code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .da-input,
+  .da-area,
+  table.da-table {
+    max-width: 100%;
+  }
+  table.da-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  table.da-table th,
+  table.da-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  #regexFlags {
+    width: 100% !important;
+  }
+  .form-group:has(#regexFlags) {
+    width: 84px !important;
+    flex: 0 1 84px !important;
+  }
+}
