@@ -1072,6 +1072,7 @@ body.light-mode {
   --accent: var(--accent-emerald);
 }
 body.light-mode .current-tool-title,
+body.light-mode .card-title,
 body.light-mode .legal-card h2,
 body.light-mode .legal-card h3,
 body.light-mode .seo-article-card h2,
@@ -1110,11 +1111,18 @@ body.light-mode .btn-action.btn-primary {
   min-height: 60px;
   height: auto !important;
   padding: 10px 24px !important;
-  gap: 14px !important;
+  gap: 10px 14px !important;
+  flex-wrap: wrap !important;
 }
-.current-tool-info {
+.current-tool-info,
+.top-bar-left {
   min-width: 0;
+  flex-wrap: wrap;
   gap: 10px !important;
+}
+.top-bar-left a,
+.current-tool-info a {
+  white-space: nowrap;
 }
 .current-tool-title {
   white-space: nowrap;
@@ -1128,8 +1136,11 @@ body.light-mode .btn-action.btn-primary {
 .top-bar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap !important;
+  justify-content: flex-end;
   gap: 8px !important;
-  flex-shrink: 0;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .btn-header {
   white-space: nowrap !important;
@@ -1589,6 +1600,13 @@ body.light-mode .top-bar {
 .da-pill-amber { color: #fef3c7; background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(217, 119, 6, 0.26)); border: 1px solid rgba(251, 191, 36, 0.55); }
 .da-pill-rose { color: #ffe4e6; background: linear-gradient(135deg, rgba(244, 63, 94, 0.32), rgba(225, 29, 72, 0.26)); border: 1px solid rgba(251, 113, 133, 0.55); }
 
+body.light-mode .da-pill-cyan { color: #075985; background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.12)); border-color: rgba(2, 132, 199, 0.38); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+body.light-mode .da-pill-indigo { color: #3730a3; background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.12)); border-color: rgba(79, 70, 229, 0.38); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+body.light-mode .da-pill-purple { color: #6b21a8; background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(126, 34, 206, 0.12)); border-color: rgba(147, 51, 234, 0.38); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+body.light-mode .da-pill-emerald { color: #065f46; background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.12)); border-color: rgba(5, 150, 105, 0.38); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+body.light-mode .da-pill-amber { color: #92400e; background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.12)); border-color: rgba(217, 119, 6, 0.42); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+body.light-mode .da-pill-rose { color: #9f1239; background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(225, 29, 72, 0.12)); border-color: rgba(225, 29, 72, 0.38); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+
 /* 3D Floating Bento Tool Cards + Icons + Watermark Graphics */
 .hub-grid {
   display: grid !important;
@@ -1851,6 +1869,14 @@ body.light-mode .da-card-watermark { color: #0f172a; opacity: 0.05; }
 }
 
 .da-dock-btn:hover { transform: translateY(-2px); background: rgba(56, 189, 248, 0.22); }
+body.light-mode .da-dock-btn:not(.da-dock-primary):not(.da-dock-home) {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+body.light-mode .da-dock-btn:not(.da-dock-primary):not(.da-dock-home):hover {
+  background: rgba(14, 165, 233, 0.14);
+}
 .da-dock-primary { background: linear-gradient(135deg, #4f46e5, #0ea5e9); border-color: rgba(125, 211, 252, 0.5); color: #ffffff; }
 
 @media (max-width: 640px) {
