@@ -1561,7 +1561,7 @@ body.light-mode .top-bar {
   padding: 24px 28px 104px !important;
 }
 .tool-viewport > .tool-panel {
-  max-width: 1280px;
+  max-width: min(94vw, 1760px);
   width: 100%;
   margin: 0 auto;
 }
