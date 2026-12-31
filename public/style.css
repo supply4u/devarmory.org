@@ -2061,3 +2061,94 @@ body.light-mode .da-tip-nudge:hover {
   font-size: 1.02rem;
   line-height: 1.7;
 }
+
+/* === Sleek Navbar Remake & Polished Tip Button (v2.27) === */
+.top-bar {
+  padding: 12px 32px !important;
+  gap: 12px 20px;
+}
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px !important;
+}
+.top-bar-actions > a.btn-header:not(.da-support-btn):not(.da-home-pill) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  padding: 7px 11px !important;
+  color: var(--text-muted) !important;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.top-bar-actions > a.btn-header:not(.da-support-btn):not(.da-home-pill):hover {
+  transform: none !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-main) !important;
+}
+body.light-mode .top-bar-actions > a.btn-header:not(.da-support-btn):not(.da-home-pill) {
+  color: #475569 !important;
+}
+body.light-mode .top-bar-actions > a.btn-header:not(.da-support-btn):not(.da-home-pill):hover {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+.btn-header.da-support-btn {
+  margin-left: 4px;
+  padding: 7px 15px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.16)) !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  color: #fde68a !important;
+  box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.35) !important;
+}
+.btn-header.da-support-btn:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.24)) !important;
+  border-color: #fbbf24 !important;
+  color: #ffffff !important;
+}
+body.light-mode .btn-header.da-support-btn {
+  background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+  border-color: #d97706 !important;
+  color: #78350f !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.18) !important;
+}
+
+/* Match .da-tip-nudge to .btn-action toolbar buttons */
+.da-tip-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  color: #fde68a !important;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.da-tip-nudge:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #fbbf24;
+  color: #ffffff !important;
+}
+body.light-mode .da-tip-nudge {
+  color: #78350f !important;
+  background: #fef3c7;
+  border-color: #d97706;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+body.light-mode .da-tip-nudge:hover {
+  background: #fde68a;
+  border-color: #b45309;
+  color: #451a03 !important;
+}
