@@ -2865,6 +2865,25 @@
     renderBatch(1);
   }
 
+  // Subtle in-tool Stripe tip nudge beside Copy Result buttons
+  (function injectToolTipNudge() {
+    if (typeof document === 'undefined') return;
+    var STRIPE_URL = 'https://buy.stripe.com/9B6bIT7iP8ot0bf6c90Fi00';
+    var copyBtns = document.querySelectorAll('[id^="btnCopy"], #cssGenCopyBtn');
+    copyBtns.forEach(function (btn) {
+      var parent = btn.parentElement;
+      if (!parent || parent.querySelector('.da-tip-nudge')) return;
+      var a = document.createElement('a');
+      a.href = STRIPE_URL;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'da-tip-nudge';
+      a.title = 'Support DevArmory with a voluntary tip';
+      a.textContent = 'Saved time? ☕ Tip';
+      btn.insertAdjacentElement('afterend', a);
+    });
+  })();
+
   // Expose pure converter & sanitizer hooks for zero-dependency automated testing (node --test)
   window.__DA_TEST__ = {
     parseCurl,
