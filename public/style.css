@@ -1969,3 +1969,53 @@ pre.da-area {
     flex: 0 1 84px !important;
   }
 }
+
+/* Voluntary Stripe Support pill (header & footer) */
+.btn-header.da-support-btn {
+  text-decoration: none;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fbbf24;
+  font-weight: 600;
+}
+.btn-header.da-support-btn:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fde68a;
+}
+body.light-mode .btn-header.da-support-btn {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+body.light-mode .btn-header.da-support-btn:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  color: #78350f;
+}
+.da-footer-links a.da-footer-support {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.da-footer-links a.da-footer-support:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.65);
+}
+body.light-mode .da-footer-links a.da-footer-support {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+body.light-mode .da-footer-links a.da-footer-support:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  color: #78350f;
+}
