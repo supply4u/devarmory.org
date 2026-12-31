@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Format JSON, compare code, convert cURL to JavaScript or Python, and generate TypeScript types. Free developer tools that process input in your browser.">
   <meta name="twitter:image" content="https://devarmory.org/og-banner.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/style.css?v=2.27">
+  <link rel="stylesheet" href="/style.css?v=2.29">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <script src="/consent.js?v=1.2" defer></script>
@@ -412,51 +412,33 @@
     <!-- Main Content Workspace -->
     <main class="workspace">
       <!-- Top App Bar -->
-      <div class="top-bar">
+      <div class="top-bar da-home-topbar">
         <div class="current-tool-info">
           <button type="button" id="daDrawerBtn" class="btn-header da-float-btn" title="Open Tools Menu"><span>☰ Tools</span></button>
-          <a href="/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-main);font-weight:800;font-size:1.22rem;letter-spacing:-0.015em;margin-right:4px;" title="DevArmory Home">
-            <img src="/icon.svg" alt="DevArmory" width="34" height="34" style="border-radius:8px;display:block;" />
+          <a href="/" class="da-topbar-brand" title="DevArmory Home">
+            <img src="/icon.svg" alt="DevArmory" width="32" height="32" />
             <span>DevArmory</span>
           </a>
-          <h1 class="current-tool-title" id="activeToolHeading">Free Developer Tools</h1>
+          <h1 class="current-tool-title da-sr-only" id="activeToolHeading">Free Developer Tools</h1>
           <span class="privacy-badge">
             <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
             100% Client-Side
           </span>
         </div>
 
+        <nav class="top-bar-nav" aria-label="Primary Navigation">
+          <a href="/tools/" class="da-nav-link" title="All 150+ Developer Tools &amp; References">Tools</a>
+          <a href="/cheatsheets/" class="da-nav-link" data-top-nav="cheatsheets" title="Docker, Linux, SQL &amp; Regex Cheatsheets">Cheatsheets</a>
+          <a href="/extensions/" class="da-nav-link" title="Chrome, VS Code &amp; Xcode Extensions">Extensions</a>
+          <a href="/errors/" class="da-nav-link" title="Developer Error Fixes">Errors</a>
+          <a href="/about/" class="da-nav-link" title="About DevArmory &amp; Frequently Asked Questions">About</a>
+          <a href="/contact/" class="da-nav-link" title="Contact DevArmory">Contact</a>
+        </nav>
+
         <div class="top-bar-actions">
-          <a href="https://buy.stripe.com/9B6bIT7iP8ot0bf6c90Fi00" target="_blank" rel="noopener noreferrer" class="btn-header da-support-btn" title="Support DevArmory with a voluntary tip"><span>☕ Support</span></a>
           <button type="button" id="daShareStateBtn" class="btn-header da-float-btn" title="Copy shareable link with current tool input"><span>🔗 Share</span></button>
-
-          <a href="/tools/" class="btn-header" style="text-decoration:none;color:inherit;" title="All 150+ Developer Tools &amp; References">
-            <span>🧰 All Tools</span>
-          </a>
-
-          <a href="/cheatsheets/" class="btn-header" data-top-nav="cheatsheets" style="text-decoration:none;color:inherit;" title="Docker, Linux, SQL & Regex Cheatsheets">
-            <span>📘 Cheats</span>
-          </a>
-
-          <a href="/extensions/" class="btn-header" style="text-decoration:none;color:inherit;" title="Chrome, VS Code & Xcode Extensions">
-            <span>🧩 Extensions</span>
-          </a>
-
-          <a href="/errors/" class="btn-header" style="text-decoration:none;color:inherit;" title="Developer Error Fixes">
-            <span>🔧 Error Fixes</span>
-          </a>
-
-          <a href="/about/" class="btn-header" style="text-decoration:none;color:inherit;" title="About DevArmory &amp; Frequently Asked Questions">
-            <span>ℹ️ About &amp; FAQs</span>
-          </a>
-
-          <a href="/contact/" class="btn-header" style="text-decoration:none;color:inherit;" title="Contact DevArmory">
-            <span>✉️ Contact</span>
-          </a>
-
-          <button class="btn-header" id="daThemeToggleBtn" title="Toggle Dark / Light Mode">
-            ☀️ Light
-          </button>
+          <button class="btn-header" id="daThemeToggleBtn" title="Toggle Dark / Light Mode">☀️ Light</button>
+          <a href="https://buy.stripe.com/9B6bIT7iP8ot0bf6c90Fi00" target="_blank" rel="noopener noreferrer" class="btn-header da-support-btn" title="Support DevArmory with a voluntary tip"><span>☕ Support</span></a>
 
           <div class="ad-refresh-pill" id="adRefreshStatus" style="display:none;">
             <strong id="adImpressionCount">1</strong>
